@@ -1,0 +1,31 @@
+title:
+  de: Kategorie
+  en: Category
+
+icon: tag
+
+status:
+  draft:
+    label:
+      de: Verborgen
+      en: Hidden
+  listed:
+    label:
+      de: Gelistet
+      en: Listed
+
+create:
+  title:
+    label:
+      de: Bezeichnung
+      en: Designation
+  fields:
+    - description
+  status: listed
+
+fields:
+  description:
+    label:
+      de: Beschreibung
+      en: Description
+    type: text
