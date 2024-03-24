@@ -1,0 +1,48 @@
+Title: 2651C
+
+----
+
+Image: - file://Pw8qrbmPW1wct4mt
+
+----
+
+Designation: Clairjet Universal
+
+----
+
+Manufacturer: Clairefontaine
+
+----
+
+Type: Plotterpapier auf Rollen
+
+----
+
+Format: 36"
+
+----
+
+Grammagevalue: 80
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Description: 
+
+----
+
+Productid: 2593C
+
+----
+
+Grammage:
+
+value: "180"
+unit: g/m³
+
+----
+
+Uuid: 62GimvF0Qvs5gl9N

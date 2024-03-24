@@ -1,0 +1,52 @@
+Title: 2593C
+
+----
+
+Image: - file://WQYP4iviMl0E8mQX
+
+----
+
+Designation: Clairjet Poster Color Matt
+
+----
+
+Manufacturer: Clairefontaine
+
+----
+
+Type: Plotterpapier auf Rollen (LFP)
+
+----
+
+Format: 36"
+
+----
+
+Grammagevalue: 180
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: Matt gestrichen
+
+----
+
+Description: 
+
+----
+
+Productid: 2593C
+
+----
+
+Grammage:
+
+value: "180"
+unit: g/m³
+
+----
+
+Uuid: qCduevevmOQy5etc

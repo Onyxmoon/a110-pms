@@ -4,6 +4,8 @@ title:
 
 icon: file
 
+num: zero
+
 status:
   draft:
     label:
@@ -17,22 +19,164 @@ status:
 create:
   title:
     label:
-      de: Bezeichnung
-      en: Designation
+      de: Produkt-ID
+      en: Product ID
+    help: Produkt bzw. Modellnummer des Herstellers
+  slug: "{{ page.title.slug }}"
   status: listed
+  fields:
+    - manufacturer
+    - designation
+    - type
+    - format
+    - grammageValue
+    - grammageUnit
+    - tags
 
-sections:
-  content:
-    type: fields
-    width: 2/3
-    fields:
-  grammages:
-    label:
-      de: Grammaturen
-      en: Grammages
-    type: pages
-    template: material-grammage
-    text: "{{ page.title }} {{ page.unit.slug }}"
-    empty:
-      de: Keine Grammaturen wurden für dieses Material angelegt
-      en: No grammages has been added to this material
+columns:
+  - sections:
+      header:
+        type: fields
+        fields:
+          metaHeadline:
+            label:
+              de: Metadaten
+              en: Meta data
+            type: headline
+  - width: 1/3
+    sections:
+      image:
+        type: fields
+        fields:
+          image:
+            label:
+              de: Bild
+              en: Image
+            type: files
+            empty:
+              de: Kein Material-Referenzbild gewählt
+              en: No material reference images selected
+            layout: cards
+            image:
+              cover: true
+            size: full
+            search: false
+            multiple: false
+            accept:
+              mime: image/*
+              type: image
+            translate: false
+  - width: 2/3
+    sections:
+      meta:
+        type: fields
+        fields:
+          designation:
+            label:
+              de: Bezeichnung
+              en: Designation
+            help:
+              de: Bezeichnung des Materials laut Hersteller
+              en: Designation of the material according to the manufacturer
+            type: tags
+            translate: false
+            layout: list
+            required: true
+            icon: blank
+            max: 1
+            options:
+              type: query
+              query: page.siblings.pluck("designation", ",", true)
+          manufacturer:
+            label:
+              de: Hersteller
+              en: Manufacturer
+            type: tags
+            translate: false
+            layout: list
+            required: true
+            icon: blank
+            max: 1
+            options:
+              type: query
+              query: page.siblings.pluck("manufacturer", ",", true)
+          type:
+            label:
+              de: Typ
+              en: Type
+            type: tags
+            translate: true
+            layout: list
+            required: true
+            icon: divider
+            max: 1
+            options:
+              type: query
+              query: page.siblings.pluck("type", ",", true)
+          format:
+            label:
+              de: Format
+              en: Format
+            type: tags
+            translate: false
+            layout: list
+            max: 1
+            required: true
+            icon: file
+            options:
+              type: query
+              query: page.siblings.pluck("format", ",", true)
+          grammageValue:
+            width: 3/4
+            label:
+              de: Grammatur
+              en: Grammage
+            type: tags
+            translate: false
+            layout: list
+            max: 1
+            required: true
+            icon: blank
+            options:
+              type: query
+              query: page.siblings.pluck("grammageValue", ",", true)
+          grammageUnit:
+            width: 1/4
+            label:
+              de: Einheit
+              en: Unit
+            type: tags
+            translate: false
+            layout: list
+            max: 1
+            required: true
+            icon: blank
+            options:
+              type: query
+              query: page.siblings.pluck("grammageUnit", ",", true)
+          tags:
+            label:
+              de: Tags
+              en: Tags
+            help:
+              de: Weitere oder besondere Eigenschaften des Materials
+              en: Other or special properties of the material
+            type: tags
+            translate: false
+            required: true
+            icon: blank
+            options:
+              type: query
+              query: page.siblings.pluck("tags", ",", true)
+  - sections:
+      content:
+        type: fields
+        fields:
+          description:
+            label:
+              de: Beschreibung
+              en: Description
+            type: textarea
+
+
+
