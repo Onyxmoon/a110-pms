@@ -19,7 +19,11 @@ Icon
 # (sensitive workspace files)
 # ---------------------------
 *.sublime-workspace
-/.vscode
+/.vscode/*
+
+# don't ignore recommended extensions
+!/.vscode/extensions.json
+
 /.idea
 
 # -------------SECURITY-------------
