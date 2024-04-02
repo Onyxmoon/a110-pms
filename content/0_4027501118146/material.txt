@@ -1,0 +1,41 @@
+Title: 4027501118146
+
+----
+
+Image: 
+
+----
+
+Designation: EFI Proof Paper ZP 55 (Newspaper)
+
+----
+
+Manufacturer: efi
+
+----
+
+Type: Plotterpapier auf Rollen
+
+----
+
+Format: 17"
+
+----
+
+Grammagevalue: 55
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: offen
+
+----
+
+Description: 
+
+----
+
+Uuid: 5ppJWVN5qgdErFgd

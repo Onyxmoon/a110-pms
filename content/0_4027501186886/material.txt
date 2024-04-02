@@ -1,0 +1,41 @@
+Title: 4027501186886
+
+----
+
+Image: 
+
+----
+
+Designation: EFI Production Premium Paper 1200XF/ADH Semiglossy
+
+----
+
+Manufacturer: efi
+
+----
+
+Type: Plotterpapier auf Rollen
+
+----
+
+Format: 17"
+
+----
+
+Grammagevalue: 280
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: semiglossy
+
+----
+
+Description: 
+
+----
+
+Uuid: EEgBbc98BkTLEUmQ

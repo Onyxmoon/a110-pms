@@ -1,0 +1,41 @@
+Title: 4027501125250
+
+----
+
+Image: 
+
+----
+
+Designation: EFI Production Premium Paper 1120 Matt
+
+----
+
+Manufacturer: efi
+
+----
+
+Type: Plotterpapier auf Rollen
+
+----
+
+Format: 17"
+
+----
+
+Grammagevalue: 120
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: Matt gestrichen
+
+----
+
+Description: 
+
+----
+
+Uuid: HTiavOeZ9A6p4eAq
