@@ -1,0 +1,41 @@
+Title: 131352
+
+----
+
+Image: 
+
+----
+
+Designation: spectra jet Duo Print Paper
+
+----
+
+Manufacturer: Tetenal
+
+----
+
+Type: Bogenpapier
+
+----
+
+Format: A2
+
+----
+
+Grammagevalue: 130
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: Matt gestrichen
+
+----
+
+Description: 
+
+----
+
+Uuid: HZGXf1xZMdL1bNCZ

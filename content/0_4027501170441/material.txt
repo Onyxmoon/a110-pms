@@ -1,0 +1,41 @@
+Title: 4027501170441
+
+----
+
+Image: 
+
+----
+
+Designation: EFI Production Premium Paper 1200XF
+
+----
+
+Manufacturer: efi
+
+----
+
+Type: Plotterpapier auf Rollen
+
+----
+
+Format: 17"
+
+----
+
+Grammagevalue: 200
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: semiglossy
+
+----
+
+Description: 
+
+----
+
+Uuid: dhCe86dv4XuQo7Fc

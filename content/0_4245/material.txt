@@ -1,0 +1,41 @@
+Title: 4245
+
+----
+
+Image: 
+
+----
+
+Designation: EFI Gravure Proof Paper 4245 Semimatt
+
+----
+
+Manufacturer: efi
+
+----
+
+Type: Plotterpapier auf Rollen
+
+----
+
+Format: 17"
+
+----
+
+Grammagevalue: 245
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: Semimatt
+
+----
+
+Description: 
+
+----
+
+Uuid: kg4dMyhdQPp2Rud1

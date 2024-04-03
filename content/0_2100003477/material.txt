@@ -1,0 +1,41 @@
+Title: 2100003477
+
+----
+
+Image: 
+
+----
+
+Designation: Munken Polar Rough
+
+----
+
+Manufacturer: Arctic Paper
+
+----
+
+Type: Bogenpapier
+
+----
+
+Format: 420 x 297 mm
+
+----
+
+Grammagevalue: 150
+
+----
+
+Grammageunit: g/m²
+
+----
+
+Tags: offen
+
+----
+
+Description: 
+
+----
+
+Uuid: Nis0Yo8UNlmExzwq
