@@ -1,0 +1,47 @@
+label:
+  de: Produkte
+  en: Products
+icon: search
+columns:
+  - width: 1/3
+    sections:
+      categories:
+        label:
+          de: Übersicht der Produktkategorien
+          en: Overview of product categories
+        type: pages
+        status: all
+        template: product-category
+        empty:
+          de: Bisher wurde keine Produktkategorien definiert
+          en: No product categories have been defined yet
+        sortable: true
+        search: true
+        parent: site.index(true).find('products')
+        sortBy: designation asc type asc format asc grammages desc
+  - width: 2/3
+    sections:
+      products:
+        label:
+          de: Übersicht der Produkte
+          en: Overview of products
+        type: pages
+        layout: table
+        status: all
+        template: product
+        empty:
+          de: Bisher wurde keine Produkte definiert
+          en: No products have been defined yet
+        sortable: true
+        search: true
+        parent: site.index(true).find('products')
+        query: page.index(true)
+        sortBy: "{{ page.parent.title }}"
+        columns:
+          category:
+            label:
+              de: Kategorie
+              en: Category
+            type: text
+            value: "{{ page.parent.title }}"
+            width: 1/3

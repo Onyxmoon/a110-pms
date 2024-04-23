@@ -1,0 +1,57 @@
+label:
+  de: Materialien
+  en: Materials
+icon: search
+columns:
+  - sections:
+      materials:
+        label:
+          de: Übersicht der Materialien
+          en: Overview of materials
+        type: pages
+        status: all
+        layout: table
+        template: material
+        empty:
+          de: Bisher wurde keine Materialien definiert
+          en: No materials have been defined yet
+        sortable: true
+        search: true
+        parent: site.index(true).find('materials')
+        sortBy: designation asc type asc format asc grammages desc
+        columns:
+          designation:
+            label:
+              de: Bezeichnung
+              en: Designation
+            type: text
+            width: 1/4
+          manufacturer:
+            label:
+              de: Hersteller
+              en: Manufacturer
+            type: text
+            width: 1/10
+          type:
+            label:
+              de: Typ
+              en: Type
+            type: text
+            width: 1/8
+          format:
+            label:
+              de: Format
+              en: Format
+            type: text
+            width: 1/10
+          grammage:
+            label:
+              de: Grammatur
+              en: Grammage
+            width: 1/10
+            value: "{{ page.grammageValue }} {{ page.grammageUnit }}"
+          tags:
+            label:
+              de: Tags
+              en: Tags
+            width: 1/8

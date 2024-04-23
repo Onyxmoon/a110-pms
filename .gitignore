@@ -53,3 +53,11 @@ Icon
 # ---------------
 /kirby
 /vendor
+
+/content/*
+!/content/products
+!/content/materials
+!/content/orders
+/content/products/*/**
+/content/materials/*/**
+/content/orders/*/**
