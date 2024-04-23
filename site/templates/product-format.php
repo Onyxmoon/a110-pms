@@ -1,0 +1,74 @@
+<?php snippet('layout', slots: true) ?>
+
+<?php snippet('breadcrumbs') ?>
+
+<h1><?= $page->title() ?></h1>
+
+<?php if ($success): ?>
+  <div class="alert success">
+    <p><?= $success ?></p>
+  </div>
+<?php else: ?>
+  <form action="<?= $page->url() ?>" method="POST" enctype="multipart/form-data">
+    <fieldset>
+      <legend>Material</legend>
+      <?php
+      $materials = $page->materials()->toPages();
+      foreach ($materials as $material): ?>
+      <div class="field field--radio">
+        <div class="radio">
+          <input type="radio" name="material" id="material-<?= $material->uuid() ?>" value="<?= $material->uuid() ?>" <?= e(isset($data['material']) ? $data['material'] == $material->uuid() : $materials->first() == $material, 'checked') ?>>
+          <div class="radio-indicator"></div>
+        </div>
+        <label for="material-<?= $material->uuid() ?>">
+          <span class="name"><?= $material->publicDesignation()->or($material->designation())->esc() ?> <?= $material->grammageValue() ?> <?= $material->grammageUnit() ?></span>
+          <?php if ($material->description()->isNotEmpty()): ?>
+          <span class="description"><?= $material->description()->esc() ?></span>
+          <?php endif ?>
+        </label>
+      </div>
+      <?php endforeach ?>
+    </fieldset>
+    <div class="field">
+      <label for="quantity">Menge</label>
+      <input type="number" name="quantity" id="quantity" value="<?= isset($data['quantity']) ? esc($data['quantity']) : '1' ?>" min="1" required>
+    </div>
+    <div class="field">
+      <label for="files">Datei(en)</label>
+      <input type="file" name="file[]" id="files" multiple required>
+    </div>
+    <div class="field">
+      <label for="comment">Kommentar</label>
+      <textarea name="comment" id="comment"><?= isset($data['comment']) ? esc($data['comment']) : null ?></textarea>
+    </div>
+    <fieldset>
+      <legend>Kontakt</legend>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name" required value="<?= isset($data['name']) ? esc($data['name']) : null ?>">
+      </div>
+      <div class="field">
+        <label for="department">Abteilung</label>
+        <input type="text" name="department" id="department" required value="<?= isset($data['department']) ? esc($data['department']) : null ?>">
+      </div>
+      <div class="field">
+        <label for="email">E-Mail-Adresse</label>
+        <input type="email" name="email" id="email" required value="<?= isset($data['email']) ? esc($data['email']) : null ?>">
+      </div>
+      <div class="field field--optional">
+        <label for="phone">Telefonnummer</label>
+        <input type="tel" name="phone" id="phone" value="<?= isset($data['phone']) ? esc($data['phone']) : null ?>">
+      </div>
+      <div class="field">
+        <label for="purpose">Verwendungszweck</label>
+        <input type="text" name="purpose" id="purpose" required value="<?= isset($data['purpose']) ? esc($data['purpose']) : null ?>">
+      </div>
+    </fieldset>
+    <div class="alert failure">
+      <?php foreach ($alerts as $alertId => $alert) : ?>
+      <p><?= $alert ?></p>
+      <?php endforeach ?>
+    </div>
+    <button type="submit" name="submit" value="Submit">Jetzt bestellen</button>
+  </form>
+<?php endif ?>

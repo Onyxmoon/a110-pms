@@ -1,0 +1,102 @@
+div.field {
+  padding: 0.8rem 0;
+  margin: 1rem 0;
+}
+
+div.field.field--radio {
+  border-top: 1px solid var(--hsfl-black);
+  display: flex;
+  align-items: center;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+fieldset legend {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  padding: 0;
+  font-size: 1.5rem;
+}
+
+fieldset div.field {
+  margin: 0;
+  padding: 0.4rem 0;
+}
+
+.radio {
+  position: relative;
+}
+
+input[type=radio] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.6rem 0 0;
+  opacity: 0;
+}
+
+.radio-indicator {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--hsfl-black);
+  background-color: var(--hsfl-white);
+  position: absolute;
+  border-radius: 0.5rem;
+  pointer-events: none;
+  top: 0;
+}
+
+input[type=radio]:checked + .radio-indicator {
+  border-width: 0.4rem;
+}
+
+div.field.field--radio span.name {
+  display: block;
+  font-weight: 700;
+}
+
+div.field.field--radio span.description {
+  display: block;
+  font-weight: 300;
+  font-style: italic;
+}
+
+label:first-child {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.field--optional label:first-child {
+  font-weight: 500;
+  font-style: italic;
+}
+
+.field--optional label:first-child::before {
+  content: "(";
+  opacity: 0.4;
+}
+
+.field--optional label:first-child::after {
+  content: ")";
+  opacity: 0.4;
+}
+
+fieldset label:first-child {
+  font-size: 1rem;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}

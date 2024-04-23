@@ -1,0 +1,120 @@
+<?php
+
+use Kirby\Cms\App as Kirby;
+use Kirby\Cms\Page;
+use Kirby\Filesystem\F;
+use Kirby\Uuid\Uuid;
+
+return function (Kirby $kirby, Page $page) {
+  $alerts  = [];
+  $success = '';
+  $data = false;
+
+  if ($kirby->request()->is('POST') && get('submit')) {
+    // // check the honeypot
+    // if (empty(get('website')) === false) {
+    //   go($page->url());
+    //   exit();
+    // }
+
+    // // we only want 3 files
+    // if (count($uploads) > 3) {
+    //   $alerts['exceedMax'] = 'You may only upload 3 files.';
+    //   return compact('alerts', 'success');
+    // }
+
+    // authenticate as almighty
+    $kirby->impersonate('kirby');
+
+    $orderId = Uuid::generate();
+
+    $data = [
+      'material'   => get('material'),
+      'quantity'   => get('quantity'),
+      'comment'    => get('comment'),
+      'name'       => get('name'),
+      'department' => get('department'),
+      'email'      => get('email'),
+      'phone'      => get('phone'),
+      'purpose'    => get('purpose'),
+    ];
+
+    $rules = [
+      'quantity'   => ['required', 'num'],
+      'name'       => ['required'],
+      'department' => ['required'],
+      'email'      => ['required', 'email'],
+      'phone'      => ['tel'],
+      'purpose'    => ['required'],
+    ];
+
+    $messages = [
+      'quantity'   => 'Bitte geben Sie eine <a href="#quantity">Menge</a> an.',
+      'name'       => 'Bitte geben Sie einen <a href="#name">Namen</a> an.',
+      'department' => 'Bitte geben Sie die <a href="#department">Abteilung</a> an, in der Sie arbeiten.',
+      'email'      => 'Bitte geben Sie eine gültige <a href="#email">E-Mail-Adresse</a> an.',
+      'phone'      => 'Bitte geben Sie eine gültige <a href="#phone">Telefonnummer</a> an.',
+      'purpose'    => 'Bitte geben Sie einen <a href="#purpose">Verwendungszweck</a> an.',
+    ];
+
+    if (invalid($data, $rules, $messages)) {
+      $alerts = invalid($data, $rules, $messages);
+    } else {
+      $order = page('page://SQgD6luczt9LmMwI')->createChild([
+        'slug'     => $orderId,
+        'template' => 'order',
+        'isDraft'  => false,
+        'content'  => array_merge($data, [
+          'uuid'   => $orderId,
+          'title'  => $orderId,
+          'date'   => date('Y-m-dTh:m'),
+          'format' => $page->uuid(),
+        ]),
+      ]);
+
+      $uploads = $kirby->request()->files()->get('file');
+
+      try {
+        foreach ($uploads as $upload) {
+          // check for duplicate
+          $files      = $order->files();
+          $duplicates = $files->filter(function ($file) use ($upload) {
+            // get original safename without prefix
+            $pos              = strpos($file->filename(), '_');
+            $originalSafename = substr($file->filename(), $pos + 1);
+
+            return $originalSafename === F::safeName($upload['name']) &&
+                   $file->mime() === $upload['type'] &&
+                   $file->size() === $upload['size'];
+          });
+
+          if ($duplicates->count() > 0) {
+            $alerts[$upload['name']] = "The file already exists";
+            break;
+          }
+
+          $name = crc32($upload['name'].microtime()) . '_' . $upload['name'];
+          $file = $order->createFile([
+            'source'   => $upload['tmp_name'],
+            'filename' => $name,
+            'template' => 'upload',
+            'content' => [
+              'date' => date('Y-m-d h:m')
+            ],
+          ]);
+        }
+      } catch (Exception $e) {
+        $alerts['file'] = $e->getMessage();
+      }
+
+      if (empty($alerts)) {
+        $success = 'Ihre Bestellung wurde erfolgreich aufgenommen.';
+        $data = false;
+      } else {
+        $order->delete(true);
+      }
+    }
+  }
+
+  return compact('alerts', 'success', 'data');
+};
