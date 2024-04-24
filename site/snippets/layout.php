@@ -8,7 +8,14 @@
   <?= $slots->head() ?>
 </head>
 <body>
-  <?= $slots->default() ?>
+  <main>
+    <?= $slots->default() ?>
+  </main>
+  <footer>
+    <?php if ($asset = asset('assets/images/logo.svg')): ?>
+      <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
+    <?php endif ?>
+  </footer>
   <?= js([
     'assets/js/form.js',
     '@auto',
