@@ -12,18 +12,24 @@
 
 body {
   font-family: 'Cargan', sans-serif;
-  padding: 1.125rem;
+  padding: 1.25rem 1.125rem;
   background-color: var(--hsfl-white);
+  font-variant-numeric: proportional-nums;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 5rem);
+  font-size: clamp(2.5rem, 6vw, 6rem);
   line-height: 1.15;
   color: var(--hsfl-black);
   border-top: 3px solid var(--hsfl-black);
   border-bottom: 6px solid var(--hsfl-black);
   padding: 2.4rem 0 0.6rem;
   margin: 0 0 3.6rem;
+}
+
+a {
+  color: var(--hsfl-black);
+  font-weight: 500;
 }
 
 nav.breadcrumbs {
@@ -61,6 +67,14 @@ nav.breadcrumbs ul li::after {
 
 nav.breadcrumbs + h1 {
   border-top: none;
+}
+
+.intro {
+  margin: -1.2rem 0 3.6rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-style: italic;
+  max-width: 50rem;
 }
 
 ul.pages {
