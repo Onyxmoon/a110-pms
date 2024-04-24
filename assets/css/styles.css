@@ -6,6 +6,11 @@
   --hsfl-white: #fff;
 }
 
+::selection {
+  background-color: var(--hsfl-black);
+  color: var(--hsfl-white);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
