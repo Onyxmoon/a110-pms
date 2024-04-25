@@ -2,5 +2,10 @@ title:
   de: Materialien
   en: Materials
 
+options:
+  create: false
+  delete: false
+  duplicate: false
+
 tabs:
   materials: tabs/materials
