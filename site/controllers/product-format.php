@@ -4,6 +4,7 @@ use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Page;
 use Kirby\Filesystem\F;
 use Kirby\Toolkit\Html;
+use Kirby\Toolkit\Str;
 use Kirby\Uuid\Uuid;
 
 return function (Kirby $kirby, Page $page) {
@@ -27,7 +28,11 @@ return function (Kirby $kirby, Page $page) {
     // authenticate as almighty
     $kirby->impersonate('kirby');
 
-    $orderId = Uuid::generate();
+    $orderId = '';
+
+    do {
+      $orderId = Str::upper(Uuid::generate(6));
+    } while (page('page://SQgD6luczt9LmMwI/')->findPageOrDraft($orderId) != null);
 
     $data = [
       'material'   => get('material'),
@@ -67,7 +72,6 @@ return function (Kirby $kirby, Page $page) {
         'template' => 'order',
         'isDraft'  => false,
         'content'  => array_merge($data, [
-          'uuid'   => $orderId,
           'title'  => $orderId,
           'date'   => date('c'),
           'format' => [
