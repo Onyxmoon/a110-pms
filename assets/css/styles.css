@@ -50,6 +50,10 @@ a {
   font-weight: 500;
 }
 
+p {
+  margin: 0.625rem 0;
+}
+
 nav.breadcrumbs {
   background-color: var(--hsfl-black);
   color: var(--hsfl-white);
@@ -138,7 +142,7 @@ ul.pages li a span.description {
   margin-top: 0.4rem;
   font-weight: 300;
   font-size: 1rem;
-  line-height: 1.25;
+  line-height: 1.35;
 }
 
 button, input, textarea {
