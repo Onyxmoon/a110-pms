@@ -27,7 +27,7 @@ columns:
             type: pages
             multiple: false
             query: site.index.filterBy('intendedTemplate', 'product-format').sortBy('title', 'asc')
-            text: "{{ page.title }} ← {{ page.parents.join(' ← ', 'title', true) }}"
+            text: "{{ page.fullName }}"
             subpages: false
             required: true
           material:
@@ -38,7 +38,7 @@ columns:
             type: pages
             multiple: false
             query: site.index.filterBy('intendedTemplate', 'material')
-            text: "{{ page.title }} – {{ page.designation }} {{ page.format }} ({{ page.grammageValue }} {{ page.grammageUnit }})"
+            text: "{{ page.fullName }}"
             subpages: false
           timestampDisplay:
             width: 1/2
@@ -46,7 +46,7 @@ columns:
               en: Timestamp
               de: Zeitstempel
             type: info
-            text: "{{ page.date.toDate('d.m.Y, H.i') }} Uhr"
+            text: "{{ page.formattedDate }}"
             theme: passive
           timestamp:
             type: hidden
