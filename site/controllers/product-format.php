@@ -111,6 +111,37 @@ return function (Kirby $kirby, Page $page) {
       }
 
       if (empty($alerts)) {
+        try {
+          $kirby->email([
+            'template' => 'customerEmail',
+            'from'     => 'noreply.a110@hs-flensburg.de',
+            'replyTo'  => 'a110@hs-flensburg.de',
+            'to'       => $data['email'],
+            'subject'  => '[A110] Ihre Bestellung ' . $orderId . ' ist eingegangen',
+            'data'     => [
+              'name'    => $data['name'],
+              'orderId' => $orderId,
+            ],
+          ]);
+
+          $kirby->email([
+            'template' => 'internalEmail',
+            'from'     => 'noreply.a110@hs-flensburg.de',
+            'replyTo'  => 'a110@hs-flensburg.de',
+            'to'       => 'a110@hs-flensburg.de',
+            'subject'  => 'Neue Bestellung ' . $orderId . ' von ' . $data['name'],
+            'data'     => [
+              'name'    => $data['name'],
+              'orderId' => $orderId,
+              'panelUrl' => $order->panel()->url(),
+            ],
+          ]);
+        } catch (Exception $error) {
+          $alerts['email'] = option('debug') === true ? $error->getMessage() : 'Ein Fehler beim Abschließen der Bestellung ist aufgetreten. Bitte wenden Sie sich direkt an a110@hs-flensburg.de mit der Fehlermeldung.';
+        }
+      }
+
+      if (empty($alerts)) {
         $success = 'Ihre Bestellung wurde erfolgreich aufgenommen.';
         $data = false;
       } else {
