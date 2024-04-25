@@ -8,6 +8,10 @@ tabs:
       - sections:
           pages:
             type: pages
+            template:
+              - default
+              - home
+              - error
   products: tabs/products
   materials: tabs/materials
   orders: tabs/orders
