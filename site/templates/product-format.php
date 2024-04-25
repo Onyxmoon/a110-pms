@@ -4,6 +4,12 @@
 
 <h1><?= $page->title() ?></h1>
 
+<?php if ($page->info()->isNotEmpty()): ?>
+  <div class="intro">
+    <?= $page->info()->kt() ?>
+  </div>
+<?php endif ?>
+
 <?php if ($success): ?>
   <div class="alert success">
     <p><?= $success ?></p>
