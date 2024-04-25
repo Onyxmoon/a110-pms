@@ -138,7 +138,11 @@ return function (Kirby $kirby, Page $page) {
             ],
           ]);
         } catch (Exception $error) {
-          $alerts['email'] = option('debug') ? $error->getMessage() : 'Ein Fehler beim Abschließen der Bestellung ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email('hs.a110@hs-flensburg.de', 'an A110') . ' mit der Fehlermeldung.';
+          if (option('debug')) {
+            $alerts['email'] = $error->getMessage();
+          } else {
+            $alerts['email'] = 'Ein Fehler beim Abschließen der Bestellung ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email('hs.a110@hs-flensburg.de', 'an A110') . ' mit der Fehlermeldung.';
+          }
         }
       }
 
