@@ -1,3 +1,7 @@
+<?php
+use Kirby\Toolkit\Html;
+?>
+
 Eine neue Bestellung von <?= esc($name) ?> ist eingegangen.
 
-Bestellnummer: <a href="<?= $panelUrl ?>"><?= $orderId ?></a>
+Bestellnummer: <?= Html::a($panelUrl, $orderId) ?>
