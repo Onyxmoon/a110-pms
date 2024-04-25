@@ -1,0 +1,98 @@
+title:
+  en: Order
+  de: Auftrag
+
+icon: cart
+
+options:
+  create: false
+
+columns:
+  - width: 2/3
+    sections:
+      config:
+        type: fields
+        fields:
+          config:
+            label:
+              en: Configuration
+              de: Konfiguration
+            type: headline
+            numbered: false
+          format:
+            width: 1/2
+            label:
+              en: Format
+              de: Format
+            type: pages
+            multiple: false
+            required: true
+          material:
+            width: 1/2
+            label:
+              en: Material
+              de: Material
+            type: pages
+            multiple: false
+            required: true
+          timestampDisplay:
+            width: 1/2
+            label:
+              en: Timestamp
+              de: Zeitstempel
+            type: info
+            text: "{{ page.date.toDate('d.m.Y, H.i') }} Uhr"
+            theme: passive
+          timestamp:
+            type: hidden
+          quantity:
+            width: 1/2
+            label:
+              en: Quantity
+              de: Menge
+            type: number
+            required: true
+            min: 1
+      files:
+        type: files
+      comment:
+        type: fields
+        fields:
+          comment:
+            label:
+              en: Comment
+              de: Kommentar
+            type: textarea
+            size: medium
+  - width: 1/3
+    fields:
+      contact:
+        label:
+          en: Contact
+          de: Kontakt
+        type: headline
+        numbered: false
+      name:
+        label:
+          en: Name
+          de: Name
+        type: text
+        required: true
+      email:
+        label:
+          en: E-Mail
+          de: E-Mail
+        type: email
+        required: true
+      phone:
+        label:
+          en: Phone
+          de: Telefon
+        type: tel
+      purpose:
+        label:
+          en: Purpose
+          de: Verwendungszweck
+        type: textarea
+        size: medium
+        required: true

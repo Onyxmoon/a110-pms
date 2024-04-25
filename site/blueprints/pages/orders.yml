@@ -1,0 +1,11 @@
+title:
+  de: Aufträge
+  en: Orders
+
+options:
+  create: false
+  delete: false
+  duplicate: false
+
+tabs:
+  materials: tabs/orders
