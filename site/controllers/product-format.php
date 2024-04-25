@@ -67,8 +67,10 @@ return function (Kirby $kirby, Page $page) {
         'content'  => array_merge($data, [
           'uuid'   => $orderId,
           'title'  => $orderId,
-          'date'   => date('Y-m-dTh:m'),
-          'format' => $page->uuid(),
+          'date'   => date('c'),
+          'format' => [
+            $page->uuid(),
+          ],
         ]),
       ]);
 
@@ -99,7 +101,7 @@ return function (Kirby $kirby, Page $page) {
             'filename' => $name,
             'template' => 'upload',
             'content' => [
-              'date' => date('Y-m-d h:m')
+              'date' => date('c')
             ],
           ]);
         }
