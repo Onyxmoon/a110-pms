@@ -114,9 +114,9 @@ return function (Kirby $kirby, Page $page) {
       if (empty($alerts)) {
         try {
           $kirby->email([
-            'template' => 'customerEmail',
+            'template' => 'customer-email',
             'from'     => 'noreply.a110@hs-flensburg.de',
-            'replyTo'  => 'hs.a110@hs-flensburg.de',
+            'replyTo'  => 'a110@hs-flensburg.de',
             'to'       => $data['email'],
             'subject'  => '[A110] Ihre Bestellung ' . $orderId . ' ist eingegangen',
             'data'     => [
@@ -126,10 +126,10 @@ return function (Kirby $kirby, Page $page) {
           ]);
 
           $kirby->email([
-            'template' => 'internalEmail',
+            'template' => 'internal-email',
             'from'     => 'noreply.a110@hs-flensburg.de',
-            'replyTo'  => 'hs.a110@hs-flensburg.de',
-            'to'       => 'hs.a110@hs-flensburg.de',
+            'replyTo'  => 'a110@hs-flensburg.de',
+            'to'       => 'a110@hs-flensburg.de',
             'subject'  => 'Neue Bestellung ' . $orderId . ' von ' . $data['name'],
             'data'     => [
               'name'    => $data['name'],
@@ -141,7 +141,7 @@ return function (Kirby $kirby, Page $page) {
           if (option('debug')) {
             $alerts['email'] = $error->getMessage();
           } else {
-            $alerts['email'] = 'Ein Fehler beim Abschließen der Bestellung ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email('hs.a110@hs-flensburg.de', 'an A110') . ' mit der Fehlermeldung.';
+            $alerts['email'] = 'Ein Fehler beim Abschließen der Bestellung ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email('a110@hs-flensburg.de', 'an A110') . ' mit der Fehlermeldung.';
           }
         }
       }
