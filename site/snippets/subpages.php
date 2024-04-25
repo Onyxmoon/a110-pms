@@ -1,5 +1,5 @@
 <ul class="pages">
-  <?php foreach ($pages as $page): ?>
+  <?php foreach ($pages->sortBy('title', 'asc') as $page): ?>
     <li>
       <a href="<?= $page->url() ?>">
         <span class="title"><?= $page->title()->esc() ?>&nbsp;→</span>
