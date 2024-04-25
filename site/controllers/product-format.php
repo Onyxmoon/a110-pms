@@ -117,9 +117,14 @@ return function (Kirby $kirby, Page $page) {
 
       if (empty($alerts)) {
         try {
+          $from = new \Kirby\Cms\User([
+            'email' => 'a110@hs-flensburg.de',
+            'name' => 'A110 – freundlich und hilfsbereit',
+          ]);
+
           $kirby->email([
             'template' => 'customer-email',
-            'from'     => 'a110@hs-flensburg.de',
+            'from'     => $from,
             'to'       => $data['email'],
             'subject'  => '[A110] Ihre Bestellung ' . $orderId . ' ist eingegangen',
             'data'     => [
@@ -130,7 +135,7 @@ return function (Kirby $kirby, Page $page) {
 
           $kirby->email([
             'template' => 'internal-email',
-            'from'     => 'a110@hs-flensburg.de',
+            'from'     => $from,
             'to'       => 'a110@hs-flensburg.de',
             'subject'  => 'Neue Bestellung ' . $orderId . ' von ' . $data['name'],
             'data'     => [
