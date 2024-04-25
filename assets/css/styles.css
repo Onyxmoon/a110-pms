@@ -168,6 +168,7 @@ input, textarea {
   color: var(--hsfl-black);
   font-size: 1rem;
   box-shadow: none;
+  border-radius: none;
 }
 
 footer {
