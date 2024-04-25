@@ -38,7 +38,7 @@
     </div>
     <div class="field">
       <label for="files">Datei(en)</label>
-      <input type="file" name="file[]" id="files" multiple required>
+      <input type="file" name="file[]" id="files" multiple required accept="application/pdf">
     </div>
     <div class="field">
       <label for="comment">Kommentar</label>
