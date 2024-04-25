@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fe31d5a0fb29334822e73b92d916b48a",
+    "content-hash": "6cce4ca1dd33c0963ae000debc43aecf",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -542,47 +542,6 @@
                 "source": "https://github.com/thephpleague/color-extractor/tree/0.4.0"
             },
             "time": "2022-09-24T15:57:16+00:00"
-        },
-        {
-            "name": "lukasbestle/kirby-versions",
-            "version": "2.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/lukasbestle/kirby-versions.git",
-                "reference": "41bfcba10dbd145775036869611a0ca16993999e"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/lukasbestle/kirby-versions/zipball/41bfcba10dbd145775036869611a0ca16993999e",
-                "reference": "41bfcba10dbd145775036869611a0ca16993999e",
-                "shasum": ""
-            },
-            "require": {
-                "getkirby/cms": "^4.0",
-                "getkirby/composer-installer": "^1.1",
-                "php": ">=8.1.0 <8.4.0"
-            },
-            "type": "kirby-plugin",
-            "extra": {
-                "installer-name": "versions",
-                "kirby-cms-path": false
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Lukas Bestle",
-                    "email": "project-kirbyversions@lukasbestle.com"
-                }
-            ],
-            "description": "Versions Plugin for Kirby",
-            "support": {
-                "issues": "https://github.com/lukasbestle/kirby-versions/issues",
-                "source": "https://github.com/lukasbestle/kirby-versions/tree/2.0.1"
-            },
-            "time": "2024-03-08T21:45:37+00:00"
         },
         {
             "name": "michelf/php-smartypants",
