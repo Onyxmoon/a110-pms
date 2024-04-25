@@ -26,6 +26,9 @@ columns:
               de: Format
             type: pages
             multiple: false
+            query: site.index.filterBy('intendedTemplate', 'product-format').sortBy('title', 'asc')
+            text: "{{ page.title }} ← {{ page.parents.join(' ← ', 'title', true) }}"
+            subpages: false
             required: true
           material:
             width: 1/2
@@ -34,6 +37,9 @@ columns:
               de: Material
             type: pages
             multiple: false
+            query: site.index.filterBy('intendedTemplate', 'material')
+            text: "{{ page.title }} – {{ page.designation }} {{ page.format }} ({{ page.grammageValue }} {{ page.grammageUnit }})"
+            subpages: false
             required: true
           timestampDisplay:
             width: 1/2
