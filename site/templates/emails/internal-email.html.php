@@ -2,6 +2,6 @@
 use Kirby\Toolkit\Html;
 ?>
 
-<p>Eine neue Bestellung von <?= esc($name) ?> ist eingegangen.</p>
+<p>Ein neuer Druckauftrag von <?= esc($name) ?> ist eingegangen.</p>
 
-<p>Bestellnummer: <?= Html::a($panelUrl, $orderId) ?></p>
+<p>Auftragsnummer: <?= Html::a($panelUrl, $orderId) ?></p>
