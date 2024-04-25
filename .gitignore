@@ -53,6 +53,8 @@ Icon
 # ---------------
 /kirby
 /vendor
+/site/plugins/*
+!/site/plugins/local
 
 /content/*
 !/content/products
