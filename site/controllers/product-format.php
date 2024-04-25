@@ -79,6 +79,7 @@ return function (Kirby $kirby, Page $page) {
           ],
         ]),
       ]);
+      $order->changeStatus('listed');
 
       $uploads = $kirby->request()->files()->get('file');
 

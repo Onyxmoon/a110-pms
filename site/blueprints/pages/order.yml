@@ -6,6 +6,22 @@ icon: cart
 
 options:
   create: false
+  changeSlug: false
+  changeTitle: false
+
+status:
+  draft:
+    label:
+      de: Abgebrochen
+      en: Cancelled
+  unlisted:
+    label:
+      de: Abgeschlossen
+      en: Completed
+  listed:
+    label:
+      de: Offen
+      en: Pending
 
 columns:
   - width: 2/3
