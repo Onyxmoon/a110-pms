@@ -10,4 +10,4 @@
   </div>
 <?php endif ?>
 
-<?php snippet('subpages', ['pages' => $page->children()->listed()]) ?>
+<?php snippet('subpages', ['pages' => $page->children()->listed(), 'field' => 'info']) ?>
