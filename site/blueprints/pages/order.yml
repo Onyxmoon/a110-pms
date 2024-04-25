@@ -40,7 +40,6 @@ columns:
             query: site.index.filterBy('intendedTemplate', 'material')
             text: "{{ page.title }} – {{ page.designation }} {{ page.format }} ({{ page.grammageValue }} {{ page.grammageUnit }})"
             subpages: false
-            required: true
           timestampDisplay:
             width: 1/2
             label:
