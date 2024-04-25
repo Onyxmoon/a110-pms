@@ -2,7 +2,10 @@
 
 <?php snippet('breadcrumbs') ?>
 
-<h1><?= $page->title() ?></h1>
+<h1>
+  <span><?= $page->parent()->title() ?></span>
+  <span class="subtitle"><?= $page->title() ?></span>
+</h1>
 
 <?php if ($page->info()->isNotEmpty()): ?>
   <div class="intro">
