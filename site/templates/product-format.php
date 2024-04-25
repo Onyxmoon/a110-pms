@@ -10,11 +10,13 @@
   </div>
 <?php else: ?>
   <form action="<?= $page->url() ?>" method="POST" enctype="multipart/form-data">
+    <?php
+    /** @var Kirby\Cms\Pages */
+    $materials = $page->materials()->toPages();
+    if ($materials->isNotEmpty()): ?>
     <fieldset>
       <legend>Material</legend>
-      <?php
-      $materials = $page->materials()->toPages();
-      foreach ($materials as $material): ?>
+      <?php foreach ($materials as $material): ?>
       <div class="field field--radio">
         <div class="radio">
           <input type="radio" name="material" id="material-<?= $material->uuid() ?>" value="<?= $material->uuid() ?>" <?= e(isset($data['material']) ? $data['material'] == $material->uuid() : $materials->first() == $material, 'checked') ?>>
@@ -29,6 +31,7 @@
       </div>
       <?php endforeach ?>
     </fieldset>
+    <?php endif ?>
     <div class="field">
       <label for="quantity">Menge</label>
       <input type="number" name="quantity" id="quantity" value="<?= isset($data['quantity']) ? esc($data['quantity']) : '1' ?>" min="1" required>

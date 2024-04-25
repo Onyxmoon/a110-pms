@@ -40,6 +40,7 @@ return function (Kirby $kirby, Page $page) {
     ];
 
     $rules = [
+      'material'   => $page->materials()->isEmpty() ? [] : ['required'],
       'quantity'   => ['required', 'num'],
       'name'       => ['required'],
       'department' => ['required'],
