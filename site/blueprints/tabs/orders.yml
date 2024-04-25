@@ -1,0 +1,28 @@
+label:
+  de: Aufträge
+  en: Orders
+icon: cart
+columns:
+  - sections:
+      pending:
+        extends: sections/orders
+        status: listed
+        label:
+          de: Offene Aufträge
+          en: Pending Orders
+  - sections:
+      completed:
+        extends: sections/orders
+        status: unlisted
+        label:
+          de: Abgeschlossene Aufträge
+          en: Completed Orders
+        sortBy: date desc title asc
+  - sections:
+      cancelled:
+        extends: sections/orders
+        status: draft
+        label:
+          de: Stornierte Aufträge
+          en: Cancelled Orders
+        sortBy: date desc title asc

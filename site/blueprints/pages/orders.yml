@@ -8,4 +8,4 @@ options:
   duplicate: false
 
 tabs:
-  materials: tabs/orders
+  orders: tabs/orders

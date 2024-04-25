@@ -10,3 +10,4 @@ tabs:
             type: pages
   products: tabs/products
   materials: tabs/materials
+  orders: tabs/orders
