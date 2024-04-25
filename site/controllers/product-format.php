@@ -147,7 +147,7 @@ return function (Kirby $kirby, Page $page) {
       }
 
       if (empty($alerts)) {
-        $success = 'Ihre Bestellung wurde erfolgreich aufgenommen.';
+        $success = 'Ihre Bestellung wurde erfolgreich aufgenommen. Sie erhalten in Kürze eine Bestätigung per E-Mail.';
         $data = false;
       } else {
         $order->delete(true);
