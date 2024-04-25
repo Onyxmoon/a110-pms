@@ -52,25 +52,27 @@
     </div>
     <fieldset>
       <legend>Kontakt</legend>
-      <div class="field">
-        <label for="name">Name</label>
-        <input type="text" name="name" id="name" required value="<?= isset($data['name']) ? esc($data['name']) : null ?>">
-      </div>
-      <div class="field">
-        <label for="department">Abteilung</label>
-        <input type="text" name="department" id="department" required value="<?= isset($data['department']) ? esc($data['department']) : null ?>">
-      </div>
-      <div class="field">
-        <label for="email">E-Mail-Adresse</label>
-        <input type="email" name="email" id="email" required value="<?= isset($data['email']) ? esc($data['email']) : null ?>">
-      </div>
-      <div class="field field--optional">
-        <label for="phone">Telefonnummer</label>
-        <input type="tel" name="phone" id="phone" value="<?= isset($data['phone']) ? esc($data['phone']) : null ?>">
-      </div>
-      <div class="field">
-        <label for="purpose">Verwendungszweck</label>
-        <input type="text" name="purpose" id="purpose" required value="<?= isset($data['purpose']) ? esc($data['purpose']) : null ?>">
+      <div class="field-grid">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" name="name" id="name" required value="<?= isset($data['name']) ? esc($data['name']) : null ?>">
+        </div>
+        <div class="field">
+          <label for="department">Abteilung</label>
+          <input type="text" name="department" id="department" required value="<?= isset($data['department']) ? esc($data['department']) : null ?>">
+        </div>
+        <div class="field">
+          <label for="email">E-Mail-Adresse</label>
+          <input type="email" name="email" id="email" required value="<?= isset($data['email']) ? esc($data['email']) : null ?>">
+        </div>
+        <div class="field field--optional">
+          <label for="phone">Telefonnummer</label>
+          <input type="tel" name="phone" id="phone" value="<?= isset($data['phone']) ? esc($data['phone']) : null ?>">
+        </div>
+        <div class="field">
+          <label for="purpose">Verwendungszweck</label>
+          <input type="text" name="purpose" id="purpose" required value="<?= isset($data['purpose']) ? esc($data['purpose']) : null ?>">
+        </div>
       </div>
     </fieldset>
     <div class="alert failure">

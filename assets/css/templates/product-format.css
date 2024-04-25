@@ -1,9 +1,32 @@
-div.field {
-  padding: 0.8rem 0;
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
   margin: 1rem 0;
+  gap: 1rem 1.625rem;
 }
 
-div.field.field--radio {
+@media (min-width: 45rem) {
+  .field-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+fieldset .field-grid {
+  margin: 0;
+  row-gap: 0;
+}
+
+.field-grid .field {
+  margin: 0;
+}
+
+.field {
+  padding: 0.8rem 0;
+  margin: 1rem 0;
+  max-width: 80rem;
+}
+
+.field.field--radio {
   border-top: 1px solid var(--hsfl-black);
   display: flex;
   align-items: center;
@@ -13,6 +36,7 @@ fieldset {
   border: none;
   padding: 0;
   margin: 1rem 0;
+  max-width: 80rem;
 }
 
 fieldset legend {
@@ -23,7 +47,7 @@ fieldset legend {
   font-size: 1.5rem;
 }
 
-fieldset div.field {
+fieldset .field {
   margin: 0;
   padding: 0.4rem 0;
 }
@@ -55,12 +79,12 @@ input[type=radio]:checked + .radio-indicator {
   border-width: 0.4rem;
 }
 
-div.field.field--radio span.name {
+.field.field--radio span.name {
   display: block;
   font-weight: 700;
 }
 
-div.field.field--radio span.description {
+.field.field--radio span.description {
   display: block;
   font-weight: 300;
   font-style: italic;
