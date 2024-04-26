@@ -8,20 +8,21 @@ options:
   create: false
   changeSlug: false
   changeTitle: false
+  changeStatus: false
+  move: false
+  duplicate: false
+
+num: '{{ page.timestamp }}'
 
 status:
   draft:
     label:
-      de: Abgebrochen
-      en: Cancelled
-  unlisted:
-    label:
-      de: Abgeschlossen
-      en: Completed
+      de: Verborgen
+      en: Hidden
   listed:
     label:
-      de: Offen
-      en: Pending
+      de: Aktiv
+      en: Active
 
 columns:
   - width: 2/3
@@ -29,6 +30,29 @@ columns:
       config:
         type: fields
         fields:
+          orderStatus:
+            type: toggles
+            label:
+              en: Status
+              de: Status
+            grow: false
+            required: true
+            options:
+              - value: pending
+                text:
+                  de: Offen
+                  en: Pending
+                icon: circle
+              - value: completed
+                text:
+                  de: Abgeschlossen
+                  en: Completed
+                icon: check
+              - value: cancelled
+                text:
+                  de: Storniert
+                  en: Canceled
+                icon: cancel
           config:
             label:
               en: Configuration

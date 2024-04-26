@@ -6,14 +6,18 @@ columns:
   - sections:
       pending:
         extends: sections/orders
-        status: listed
+        status: all
+        search: true
+        query: page.children.filterBy("orderStatus", "pending")
         label:
           de: Offene Aufträge
           en: Pending Orders
   - sections:
       completed:
         extends: sections/orders
-        status: unlisted
+        status: all
+        search: true
+        query: page.children.filterBy("orderStatus", "completed")
         label:
           de: Abgeschlossene Aufträge
           en: Completed Orders
@@ -21,7 +25,9 @@ columns:
   - sections:
       cancelled:
         extends: sections/orders
-        status: draft
+        status: all
+        search: true
+        query: page.children.filterBy("orderStatus", "cancelled")
         label:
           de: Stornierte Aufträge
           en: Cancelled Orders
