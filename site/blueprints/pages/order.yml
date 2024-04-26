@@ -30,12 +30,18 @@ columns:
       config:
         type: fields
         fields:
+          config:
+            label:
+              en: Configuration
+              de: Konfiguration
+            type: headline
+            numbered: false
           orderStatus:
             type: toggles
             label:
               en: Status
               de: Status
-            grow: false
+            grow: true
             required: true
             options:
               - value: pending
@@ -53,12 +59,6 @@ columns:
                   de: Storniert
                   en: Canceled
                 icon: cancel
-          config:
-            label:
-              en: Configuration
-              de: Konfiguration
-            type: headline
-            numbered: false
           format:
             width: 1/2
             label:
