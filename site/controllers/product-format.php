@@ -78,6 +78,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
           'format'    => [
             $page->uuid(),
           ],
+          'orderStatus' => 'pending',
         ]),
       ]);
       $order->changeStatus('listed');
