@@ -26,24 +26,28 @@ columns:
               en: Designation
             type: text
             width: 1/4
+            value: "{{ page.designation.first }}"
           manufacturer:
             label:
               de: Hersteller
               en: Manufacturer
             type: text
             width: 1/10
+            value: "{{ page.manufacturer.first }}"
           type:
             label:
               de: Typ
               en: Type
             type: text
             width: 1/8
+            value: "{{ page.type.first }}"
           format:
             label:
               de: Format
               en: Format
             type: text
             width: 1/10
+            value: "{{ page.format.first }}"
           grammage:
             label:
               de: Grammatur
