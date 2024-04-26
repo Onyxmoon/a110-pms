@@ -95,8 +95,8 @@ return function (Kirby $kirby, Site $site, Page $page) {
             $originalSafename = substr($file->filename(), $pos + 1);
 
             return $originalSafename === F::safeName($upload['name']) &&
-                   $file->mime() === $upload['type'] &&
-                   $file->size() === $upload['size'];
+              $file->mime() === $upload['type'] &&
+              $file->size() === $upload['size'];
           });
 
           if ($duplicates->count() > 0) {
@@ -104,7 +104,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
             break;
           }
 
-          $name = crc32($upload['name'].microtime()) . '_' . $upload['name'];
+          $name = crc32($upload['name'] . microtime()) . '_' . $upload['name'];
           $file = $order->createFile([
             'source'   => $upload['tmp_name'],
             'filename' => $name,
