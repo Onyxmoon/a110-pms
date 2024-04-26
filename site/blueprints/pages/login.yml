@@ -1,0 +1,10 @@
+title:
+  de: Anmeldung
+  en: Login
+
+options:
+  create: false
+  delete: false
+  move: false
+  changeSlug: false
+  changeStatus: false
