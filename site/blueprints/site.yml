@@ -9,6 +9,29 @@ tabs:
     icon: text
     columns:
       - sections:
+          fields:
+            type: fields
+            fields:
+              claimSeparator:
+                width: 1/6
+                label:
+                  de: Trennzeichen für Claim
+                  en: Claim Separator
+                type: text
+                required: true
+              claim:
+                width: 5/6
+                label:
+                  de: Claim
+                  en: Claim
+                type: text
+                required: true
+              email:
+                label:
+                  de: E-Mail-Adresse
+                  en: E-Mail Address
+                type: email
+                required: true
           pages:
             type: pages
             template:

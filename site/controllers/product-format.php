@@ -2,12 +2,13 @@
 
 use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Page;
+use Kirby\Cms\Site;
 use Kirby\Filesystem\F;
 use Kirby\Toolkit\Html;
 use Kirby\Toolkit\Str;
 use Kirby\Uuid\Uuid;
 
-return function (Kirby $kirby, Page $page) {
+return function (Kirby $kirby, Site $site, Page $page) {
   $alerts  = [];
   $success = '';
   $data = false;
@@ -119,15 +120,15 @@ return function (Kirby $kirby, Page $page) {
       if (empty($alerts)) {
         try {
           $from = new \Kirby\Cms\User([
-            'email' => 'a110@hs-flensburg.de',
-            'name' => 'A110 – freundlich und hilfsbereit',
+            'email' => $site->email()->value(),
+            'name' => $site->fullTitle(),
           ]);
 
           $kirby->email([
             'template' => 'customer-email',
             'from'     => $from,
             'to'       => $data['email'],
-            'subject'  => '[A110] Ihr/Dein Druckauftrag ' . $orderId . ' ist eingegangen',
+            'subject'  => '[' . $site->title() . '] Ihr/Dein Druckauftrag ' . $orderId . ' ist eingegangen',
             'data'     => [
               'name'    => $data['name'],
               'orderId' => $orderId,
@@ -137,7 +138,7 @@ return function (Kirby $kirby, Page $page) {
           $kirby->email([
             'template' => 'internal-email',
             'from'     => $from,
-            'to'       => 'a110@hs-flensburg.de',
+            'to'       => $site->email()->value(),
             'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $data['name'],
             'data'     => [
               'name'    => $data['name'],
@@ -149,7 +150,7 @@ return function (Kirby $kirby, Page $page) {
           if (option('debug')) {
             $alerts['email'] = $error->getMessage();
           } else {
-            $alerts['email'] = 'Ein Fehler beim Abschließen des Druckauftrags ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email('a110@hs-flensburg.de', 'an A110') . ' mit der Fehlermeldung.';
+            $alerts['email'] = 'Ein Fehler beim Abschließen des Druckauftrags ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email($site->email(), 'an ' . $site->title()) . ' mit der Fehlermeldung.';
           }
         }
       }
