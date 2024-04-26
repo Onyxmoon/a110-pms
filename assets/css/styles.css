@@ -22,13 +22,17 @@ html {
 
 body {
   font-family: 'Cargan', sans-serif;
-  padding: 1.8rem 1.625rem;
   margin: 0;
   background-color: var(--hsfl-white);
   font-variant-numeric: proportional-nums;
   height: 100%;
+}
+
+.full-height {
+  padding: 1.8rem 1.625rem 1.625rem;
   display: flex;
   flex-direction: column;
+  min-height: 100%;
 }
 
 .sr-only {
@@ -225,9 +229,13 @@ input, textarea {
   border-radius: none;
 }
 
-footer ul {
-  list-style-type: " ";
+footer {
   margin: 2.4rem 0 0;
+}
+
+footer ul {
+  list-style-type: none;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -241,13 +249,11 @@ footer ul {
     justify-content: flex-end;
     align-items: end;
     gap: 2rem;
-    padding-bottom: 2rem;
   }
 }
 
 footer ul li {
   text-align: right;
-  margin-top: 0.2rem;
 }
 
 footer ul li a {
@@ -259,16 +265,21 @@ footer ul li a:hover {
   text-decoration: underline;
 }
 
+footer span {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
 footer img {
   display: block;
   width: 10rem;
+  margin-top: 1rem;
   margin-right: -1.2rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: -1.2rem;
 }
 
 @media (min-width: 30rem) {
   footer img {
     margin-top: 0;
-    margin-bottom: -1.6rem;
   }
 }

@@ -8,31 +8,33 @@
   <?= $slots->head() ?>
 </head>
 <body>
-  <main>
-    <?= $slots->default() ?>
-  </main>
-  <footer>
-    <nav>
-      <ul>
-        <?php foreach ($site->children()->template('default') as $page): ?>
-        <li>
-          <a href="<?= $page->url() ?>">
-            <?= $page->title() ?>
-          </a>
-        </li>
-        <?php endforeach ?>
-        <li>
-          <a href="https://hs-flensburg.de">
-            <?php if ($asset = asset('assets/images/logo.svg')): ?>
-            <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
-            <?php else: ?>
-            Hochschule Flensburg
-            <?php endif ?>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </footer>
+  <div class="full-height">
+    <main>
+      <?= $slots->default() ?>
+    </main>
+    <footer>
+      <nav>
+        <ul>
+          <?php foreach ($site->children()->template('default') as $page): ?>
+          <li>
+            <a href="<?= $page->url() ?>">
+              <span><?= $page->title() ?></span>
+            </a>
+          </li>
+          <?php endforeach ?>
+          <li>
+            <a href="https://hs-flensburg.de">
+              <?php if ($asset = asset('assets/images/logo.svg')): ?>
+              <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
+              <?php else: ?>
+              <span>Hochschule Flensburg</span>
+              <?php endif ?>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
   <?= js([
     'assets/js/form.js',
     '@auto',
