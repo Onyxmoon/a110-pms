@@ -1,7 +1,7 @@
 label:
   de: Aufträge
   en: Orders
-icon: cart
+icon: import
 columns:
   - sections:
       pending:

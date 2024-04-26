@@ -1,6 +1,9 @@
 title: Site
 
 tabs:
+  orders: tabs/orders
+  products: tabs/products
+  materials: tabs/materials
   content:
     label: Content
     icon: text
@@ -12,6 +15,3 @@ tabs:
               - default
               - home
               - error
-  products: tabs/products
-  materials: tabs/materials
-  orders: tabs/orders
