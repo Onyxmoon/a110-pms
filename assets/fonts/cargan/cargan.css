@@ -1,191 +1,111 @@
 @font-face {
   font-family: 'Cargan';
-  src: url('carganthi-webfont.eot');
-  src: url('carganthi-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganthi-webfont.woff2') format('woff2'),
-       url('carganthi-webfont.woff') format('woff'),
-       url('carganthi-webfont.ttf') format('truetype'),
-       url('carganthi-webfont.svg#carganthin') format('svg');
+  src: url('./carganthi.otf') format('opentype');
   font-weight: 100;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganthiita-webfont.eot');
-  src: url('carganthiita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganthiita-webfont.woff2') format('woff2'),
-       url('carganthiita-webfont.woff') format('woff'),
-       url('carganthiita-webfont.ttf') format('truetype'),
-       url('carganthiita-webfont.svg#carganthin_italic') format('svg');
+  src: url('./carganthiita.otf') format('opentype');
   font-weight: 100;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganxlig-webfont.eot');
-  src: url('carganxlig-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganxlig-webfont.woff2') format('woff2'),
-       url('carganxlig-webfont.woff') format('woff'),
-       url('carganxlig-webfont.ttf') format('truetype'),
-       url('carganxlig-webfont.svg#carganextralight') format('svg');
+  src: url('./carganxlig.otf') format('opentype');
   font-weight: 200;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganxligita-webfont.eot');
-  src: url('carganxligita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganxligita-webfont.woff2') format('woff2'),
-       url('carganxligita-webfont.woff') format('woff'),
-       url('carganxligita-webfont.ttf') format('truetype'),
-       url('carganxligita-webfont.svg#carganextralight_italic') format('svg');
+  src: url('./carganxligita.otf') format('opentype');
   font-weight: 200;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganlig-webfont.eot');
-  src: url('carganlig-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganlig-webfont.woff2') format('woff2'),
-       url('carganlig-webfont.woff') format('woff'),
-       url('carganlig-webfont.ttf') format('truetype'),
-       url('carganlig-webfont.svg#carganlight') format('svg');
+  src: url('./carganlig.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganligita-webfont.eot');
-  src: url('carganligita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganligita-webfont.woff2') format('woff2'),
-       url('carganligita-webfont.woff') format('woff'),
-       url('carganligita-webfont.ttf') format('truetype'),
-       url('carganligita-webfont.svg#carganlight_italic') format('svg');
+  src: url('./carganligita.otf') format('opentype');
   font-weight: 300;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganreg-webfont.eot');
-  src: url('carganreg-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganreg-webfont.woff2') format('woff2'),
-       url('carganreg-webfont.woff') format('woff'),
-       url('carganreg-webfont.ttf') format('truetype'),
-       url('carganreg-webfont.svg#carganregular') format('svg');
+  src: url('./carganreg.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganita-webfont.eot');
-  src: url('carganita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganita-webfont.woff2') format('woff2'),
-       url('carganita-webfont.woff') format('woff'),
-       url('carganita-webfont.ttf') format('truetype'),
-       url('carganita-webfont.svg#carganitalic') format('svg');
+  src: url('./carganita.otf') format('opentype');
   font-weight: 400;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganmed-webfont.eot');
-  src: url('carganmed-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganmed-webfont.woff2') format('woff2'),
-       url('carganmed-webfont.woff') format('woff'),
-       url('carganmed-webfont.ttf') format('truetype'),
-       url('carganmed-webfont.svg#carganmedium') format('svg');
+  src: url('./carganmed.otf') format('opentype');
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganmedita-webfont.eot');
-  src: url('carganmedita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganmedita-webfont.woff2') format('woff2'),
-       url('carganmedita-webfont.woff') format('woff'),
-       url('carganmedita-webfont.ttf') format('truetype'),
-       url('carganmedita-webfont.svg#carganmedium_italic') format('svg');
+  src: url('./carganmedita.otf') format('opentype');
   font-weight: 500;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganbol-webfont.eot');
-  src: url('carganbol-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganbol-webfont.woff2') format('woff2'),
-       url('carganbol-webfont.woff') format('woff'),
-       url('carganbol-webfont.ttf') format('truetype'),
-       url('carganbol-webfont.svg#carganbold') format('svg');
+  src: url('./carganbol.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganbolita-webfont.eot');
-  src: url('carganbolita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganbolita-webfont.woff2') format('woff2'),
-       url('carganbolita-webfont.woff') format('woff'),
-       url('carganbolita-webfont.ttf') format('truetype'),
-       url('carganbolita-webfont.svg#carganbold_italic') format('svg');
+  src: url('./carganbolita.otf') format('opentype');
   font-weight: 700;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganxbol-webfont.eot');
-  src: url('carganxbol-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganxbol-webfont.woff2') format('woff2'),
-       url('carganxbol-webfont.woff') format('woff'),
-       url('carganxbol-webfont.ttf') format('truetype'),
-       url('carganxbol-webfont.svg#carganextrabold') format('svg');
+  src: url('./carganxbol.otf') format('opentype');
   font-weight: 800;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganxbolita-webfont.eot');
-  src: url('carganxbolita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganxbolita-webfont.woff2') format('woff2'),
-       url('carganxbolita-webfont.woff') format('woff'),
-       url('carganxbolita-webfont.ttf') format('truetype'),
-       url('carganxbolita-webfont.svg#carganextrabold_italic') format('svg');
+  src: url('./carganxbolita.otf') format('opentype');
   font-weight: 800;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganbla-webfont.eot');
-  src: url('carganbla-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganbla-webfont.woff2') format('woff2'),
-       url('carganbla-webfont.woff') format('woff'),
-       url('carganbla-webfont.ttf') format('truetype'),
-       url('carganbla-webfont.svg#carganblack') format('svg');
+  src: url('./carganbla.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Cargan';
-  src: url('carganblaita-webfont.eot');
-  src: url('carganblaita-webfont.eot?#iefix') format('embedded-opentype'),
-       url('carganblaita-webfont.woff2') format('woff2'),
-       url('carganblaita-webfont.woff') format('woff'),
-       url('carganblaita-webfont.ttf') format('truetype'),
-       url('carganblaita-webfont.svg#carganblack_italic') format('svg');
+  src: url('./carganblaita.otf') format('opentype');
   font-weight: 900;
   font-style: italic;
 }
