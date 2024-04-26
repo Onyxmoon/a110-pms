@@ -6,7 +6,7 @@ columns:
   - sections:
       pending:
         extends: sections/orders
-        status: all
+        status: listed
         search: true
         query: page.children.filterBy("orderStatus", "pending")
         label:
@@ -15,7 +15,7 @@ columns:
   - sections:
       completed:
         extends: sections/orders
-        status: all
+        status: listed
         search: true
         query: page.children.filterBy("orderStatus", "completed")
         label:
@@ -25,7 +25,7 @@ columns:
   - sections:
       cancelled:
         extends: sections/orders
-        status: all
+        status: listed
         search: true
         query: page.children.filterBy("orderStatus", "cancelled")
         label:
