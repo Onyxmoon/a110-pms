@@ -68,13 +68,34 @@ h1 span.subtitle {
   font-weight: 300;
 }
 
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 2.6rem 0 1.2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.5rem 0 1rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.25rem 0 0.75rem;
+}
+
 a {
   color: var(--hsfl-black);
   font-weight: 500;
 }
 
 p {
-  margin: 0.625rem 0;
+  margin: 0.4rem 0;
 }
 
 nav.breadcrumbs {
@@ -120,6 +141,16 @@ nav.breadcrumbs + h1 {
   line-height: 1.35;
   font-style: italic;
   max-width: 50rem;
+}
+
+.intro p {
+  margin: 0.625rem 0;
+}
+
+.text {
+  max-width: 50rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 ul.pages {
@@ -194,14 +225,50 @@ input, textarea {
   border-radius: none;
 }
 
-footer {
+footer ul {
+  list-style-type: " ";
+  margin: 2.4rem 0 0;
+  padding: 0;
   display: flex;
-  justify-content: flex-end;
-  margin-top: 2.4rem;
+  flex-direction: column;
+  align-items: end;
+}
+
+@media (min-width: 30rem) {
+  footer ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: end;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+footer ul li {
+  text-align: right;
+  margin-top: 0.2rem;
+}
+
+footer ul li a {
+  text-decoration: none;
+  display: block;
+}
+
+footer ul li a:hover {
+  text-decoration: underline;
 }
 
 footer img {
+  display: block;
   width: 10rem;
   margin-right: -1.2rem;
-  margin-bottom: -1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 30rem) {
+  footer img {
+    margin-top: 0;
+    margin-bottom: -1.6rem;
+  }
 }

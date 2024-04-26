@@ -1,0 +1,55 @@
+Title: Impressum
+
+----
+
+Text:
+
+## Anbieterin i.S.d. § 5 TMG
+
+Hochschule Flensburg
+Flensburg University of Applied Sciences
+Kanzleistraße 91–93
+24943 Flensburg
+
+Telefon: +49 (0)461 805-01
+Telefax: +49 (0)461 805-1300
+
+E-Mail: praesidium.office@hs-flensburg.de
+
+## Rechtsform
+
+Die Hochschule Flensburg ist eine Körperschaft des öffentlichen Rechts (K. d. ö. R.). Sie wird durch das Präsidium vertreten. Dieses besteht aus
+
+- dem Präsidenten, Dr. Sven Tode,
+- dem Vizepräsidenten, Prof. Dr. Peter John,
+- der Kanzlerin Maren Brechtefeld.
+
+## Umsatzsteuer-Identifikationsnummer gemäß §27a UStG
+
+DE 164958659
+
+## Redaktionell verantwortlich gemäß § 18 Abs. 2 MStV
+
+Uwe Zimmermann
+Hochschule Flensburg, Kommunikation & Hochschulmarketing
+Kanzleistraße 91–93
+24943 Flensburg
+
+## Zuständige Aufsichtsbehörde
+
+Ministerium für Bildung, Wissenschaft und Kultur des Landes Schleswig-Holstein
+Wissenschaftsabteilung
+Brunswiker Str. 16 – 22
+D-24105 Kiel
+
+## Design und Umsetzung
+
+Philipp Borucki
+Mia Klatt
+Jeanne-Florence Lerch
+Lukas Obermann
+Uwe Zimmermann
+
+----
+
+Uuid: MwREgUja7O1vvItA

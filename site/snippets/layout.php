@@ -12,9 +12,26 @@
     <?= $slots->default() ?>
   </main>
   <footer>
-    <?php if ($asset = asset('assets/images/logo.svg')): ?>
-      <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
-    <?php endif ?>
+    <nav>
+      <ul>
+        <?php foreach ($site->children()->template('default') as $page): ?>
+        <li>
+          <a href="<?= $page->url() ?>">
+            <?= $page->title() ?>
+          </a>
+        </li>
+        <?php endforeach ?>
+        <li>
+          <a href="https://hs-flensburg.de">
+            <?php if ($asset = asset('assets/images/logo.svg')): ?>
+            <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
+            <?php else: ?>
+            Hochschule Flensburg
+            <?php endif ?>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </footer>
   <?= js([
     'assets/js/form.js',
