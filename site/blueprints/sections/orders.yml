@@ -16,12 +16,12 @@ columns:
       de: Auftrags-ID
       en: Order ID
     width: 1/4
-  date:
+  timestamp:
     label:
       de: Zeitstempel
       en: Timestamp
     width: 1/4
-    value: "{{ page.formattedDate }}"
+    value: "{{ page.formattedTimestamp }}"
   format:
     label:
       de: Format

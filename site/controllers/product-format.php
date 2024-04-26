@@ -73,9 +73,9 @@ return function (Kirby $kirby, Site $site, Page $page) {
         'template' => 'order',
         'isDraft'  => false,
         'content'  => array_merge($data, [
-          'title'  => $orderId,
-          'date'   => date('c'),
-          'format' => [
+          'title'     => $orderId,
+          'timestamp' => date('c'),
+          'format'    => [
             $page->uuid(),
           ],
         ]),

@@ -86,7 +86,7 @@ columns:
               en: Timestamp
               de: Zeitstempel
             type: info
-            text: "{{ page.formattedDate }}"
+            text: "{{ page.formattedTimestamp }}"
             theme: passive
           timestamp:
             type: hidden
