@@ -33,6 +33,7 @@
           </li>
         </ul>
       </nav>
+      <?= snippet('debugbar') ?>
     </footer>
   </div>
   <?= js([

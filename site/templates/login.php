@@ -2,16 +2,23 @@
 
 <h1><?= $page->title() ?></h1>
 
+<?php if ($page->text()->isNotEmpty()): ?>
+  <div class="intro">
+    <?= $page->text()->kt() ?>
+  </div>
+<?php endif ?>
+
 <div class="form-wrapper">
   <form action="<?= $page->url() ?>" method="POST">
     <div class="field">
-      <label for="email">E-Mail-Adresse</label>
-      <input type="email" name="email" id="email" value="<?= isset($data['email']) ? esc($data['email']) : '' ?>" required>
+      <label for="username">Benutzerkennung</label>
+      <input type="text" name="username" id="username" value="<?= isset($data['username']) ? esc($data['username']) : '' ?>" required>
     </div>
     <div class="field">
       <label for="password">Passwort</label>
       <input type="password" name="password" id="password" required>
     </div>
+    <input type="hidden" name="csrf" value="<?= csrf() ?>">
     <button type="submit" name="submit" value="Submit">Anmelden</button>
   </form>
 </div>
