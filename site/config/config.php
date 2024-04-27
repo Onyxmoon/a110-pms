@@ -9,7 +9,11 @@ date_default_timezone_set('Europe/Berlin');
 
 return [
     'hooks' => [
-        'route:after' => function (Kirby\Http\Route $route, string $path, string $method, mixed $result, bool $final) {
+        'route:after' => function (Kirby\Http\Route $route, string $path, string $method, mixed $result) {
+            if (str_starts_with($path, 'panel') && !kirby()->user()) {
+                kirby()->session()->data()->set("loginRedirectDestination", $path);
+                go('/login');
+            }
             if ($result instanceof Page
                 && !in_array($result?->intendedTemplate(), ['default', 'home', 'error', 'login'])
                 && !kirby()->user()) {

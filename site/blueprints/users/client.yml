@@ -1,0 +1,14 @@
+title:
+  de: Klient
+  en: Client
+
+permissions:
+  access:
+    panel: false
+
+fields:
+  hsfl:
+    label:
+      de: HSFL-ID
+      en: HSFL-ID
+    type: text
