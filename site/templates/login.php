@@ -1,5 +1,7 @@
 <?php snippet('layout', slots: true) ?>
 
+<?php snippet('breadcrumbs') ?>
+
 <h1><?= $page->title() ?></h1>
 
 <?php if ($page->text()->isNotEmpty()): ?>
@@ -19,6 +21,6 @@
       <input type="password" name="password" id="password" required>
     </div>
     <input type="hidden" name="csrf" value="<?= csrf() ?>">
-    <button type="submit" name="submit" value="Submit">Anmelden</button>
+    <button type="submit" name="login" value="login">Anmelden</button>
   </form>
 </div>

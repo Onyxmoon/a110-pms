@@ -1,15 +1,24 @@
 <?php
 
+use Kirby\Cms\File;
+use Kirby\Cms\Page;
+use Kirby\Toolkit\Date;
+use Kirby\Uuid\Uuid;
+
 date_default_timezone_set('Europe/Berlin');
 
 return [
     'hooks' => [
         'route:after' => function (Kirby\Http\Route $route, string $path, string $method, mixed $result, bool $final) {
-            if ($result instanceof \Kirby\Cms\Page
+            if ($result instanceof Page
                 && !in_array($result?->intendedTemplate(), ['default', 'home', 'error', 'login'])
                 && !kirby()->user()) {
+                kirby()->session()->data()->set("loginRedirectDestination", $path);
+                kirby()->session()->commit();
                 go('/login');
-            } elseif ($result instanceof \Kirby\Cms\File && !kirby()->user()) {
+            } elseif ($result instanceof File && !kirby()->user()) {
+                kirby()->session()->data()->set("loginRedirectDestination", $path);
+                kirby()->session()->commit();
                 go('/login');
             }
         },
@@ -18,6 +27,7 @@ return [
         [
             'pattern' => 'login',
             'language' => '*',
+            'method' => 'GET|POST',
             'action' => function () {
                 return Page::factory([
                     'slug' => 'login',
@@ -25,9 +35,9 @@ return [
                     'model' => 'login',
                     'content' => [
                         'title' => 'Anmeldung',
-                        'date' => \Kirby\Toolkit\Date::now(),
-                        'text' => 'Für den Zugang bzw. die Verwendung dieses Bereiches wird eine Autorisierung benötigt. Die Authentisierung kann anhand eines zentralen Accounts der Hochschule Flensburg oder alternativer Zugangsdaten erfolgen.',
-                        'uuid' => \Kirby\Uuid\Uuid::generate(),
+                        'date' => Date::now()->toString(),
+                        'text' => "Für den Zugang bzw. die Verwendung dieses Bereiches wird eine Autorisierung benötigt.\n\n Die Authentisierung kann mit einem zentralen Account der Hochschule Flensburg oder alternativen Zugangsdaten erfolgen.",
+                        'uuid' => Uuid::generate(),
                     ]
                 ]);
             }
