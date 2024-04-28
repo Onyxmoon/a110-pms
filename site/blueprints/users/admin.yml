@@ -1,6 +1,20 @@
+title:
+  de: Administration
+  en: Administration
+
+description:
+  de: Nutzende mit vollumfänglichen Zugang zum Verwaltungsbereich
+  en: Users with full access to the administration area
+
 fields:
+  hsfl-info:
+    type: info
+    text: '{{ user.hsfl }}'
+    label:
+      de: Hochschul-Account
+      en: University account
   hsfl:
     label:
       de: HSFL-ID
       en: HSFL-ID
-    type: text
+    type: hidden

@@ -4,14 +4,20 @@ use Kirby\Cms\File;
 use Kirby\Cms\Page;
 use Kirby\Toolkit\Date;
 use Kirby\Uuid\Uuid;
+use Kirby\Http\Route;
 
 date_default_timezone_set('Europe/Berlin');
 
 return [
     'hooks' => [
-        'route:after' => function (Kirby\Http\Route $route, string $path, string $method, mixed $result) {
+        'route:after' => function (Route $route, string $path, string $method, mixed $result) {
             if (str_starts_with($path, 'panel') && !kirby()->user()) {
-                kirby()->session()->data()->set("loginRedirectDestination", $path);
+                if (str_starts_with($path, 'panel/logout')) {
+                    kirby()->session()->data()->set("loginRedirectDestination", '/panel');
+                } else {
+                    kirby()->session()->data()->set("loginRedirectDestination", $path);
+                }
+                kirby()->session()->commit();
                 go('/login');
             }
             if ($result instanceof Page

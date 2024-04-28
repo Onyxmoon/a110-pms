@@ -1,0 +1,18 @@
+title:
+  de: Klientel (Extern)
+  en: Clientele (External)
+
+description:
+  de: Externes Klientel, welches über eine manuelle Zugangsberechtigung verfügt
+  en: External clients with manual access authorization
+
+permissions:
+  access:
+    panel: false
+
+fields:
+  hsfl:
+    label:
+      de: HSFL-ID
+      en: HSFL-ID
+    type: hidden

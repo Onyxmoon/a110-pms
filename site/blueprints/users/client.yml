@@ -1,14 +1,24 @@
 title:
-  de: Klient
-  en: Client
+  de: Klientel
+  en: Clientele
+
+description:
+  de: Internes Klientel an der Hochschule Flensburg
+  en: Internal clientele at Flensburg University of Applied Sciences
 
 permissions:
   access:
     panel: false
 
 fields:
+  hsfl-info:
+    type: info
+    text: '{{ user.hsfl }}'
+    label:
+      de: Hochschul-Account
+      en: University account
   hsfl:
     label:
       de: HSFL-ID
       en: HSFL-ID
-    type: text
+    type: hidden
