@@ -121,6 +121,7 @@ function updateUserAvatar(User $user, string $url): void
                 'template' => 'avatar',
                 'source'   => $path
             ]);
+            F::remove($path);
         }
     } catch (Exception $e) {
 
