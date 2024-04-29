@@ -8,6 +8,11 @@
         <?php endif ?>
         <span>Moin, <?= $user->name() ?></span>
       </li>
+      <?php if ($user->isAdmin()): ?>
+        <li>
+          <a href="<?= url('panel') ?>">Panel</a>
+        </li>
+      <?php endif ?>
       <li>
         <a href="<?= url('logout') ?>">Abmelden</a>
       </li>
