@@ -10,13 +10,13 @@ use Kirby\Uuid\Uuid;
 const STUDIP_URL = 'https://elearning.hs-flensburg.de/api.php/user';
 
 return function (Kirby $kirby) {
+    if ($kirby->user()) {
+        go();
+    }
+
     if (get('redirect') !== null) {
         $kirby->session()->data()->set('loginRedirectDestination', get('redirect'));
         $kirby->session()->commit();
-    }
-
-    if ($kirby->user()) {
-        go($kirby->session()->data()->get('loginRedirectDestination', '/'));
     }
 
     $error = false;

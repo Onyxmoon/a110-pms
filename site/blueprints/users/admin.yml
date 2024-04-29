@@ -6,15 +6,59 @@ description:
   de: Nutzende mit vollumfänglichen Zugang zum Verwaltungsbereich
   en: Users with full access to the administration area
 
-fields:
-  hsfl-info:
-    type: info
-    text: '{{ user.hsfl }}'
-    label:
-      de: Hochschul-Account
-      en: University account
-  hsfl:
-    label:
-      de: HSFL-ID
-      en: HSFL-ID
-    type: hidden
+columns:
+  - sections:
+      fields-left:
+        type: fields
+        fields:
+          headline-left:
+            type: headline
+            label:
+              de: Aufträge
+              en: Orders
+      pending:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page("orders").children.filterBy("client", user).filterBy("orderStatus", "pending")
+        empty:
+          de: Es existieren keine Aufträge mit diesem Status für diesen Nutzenden
+          en: There are no orders with this status for this user
+        label:
+          de: Offene Aufträge
+          en: Pending Orders
+      completed:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page("SQgD6luczt9LmMwI").children.filterBy("client", user).filterBy("orderStatus", "completed")
+        empty:
+          de: Es existieren keine Aufträge mit diesem Status für diesen Nutzenden
+          en: There are no orders with this status for this user
+        label:
+          de: Abgeschlossene Aufträge
+          en: Completed Orders
+        sortBy: date desc title asc
+      cancelled:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page("orders").children.filterBy("client", user).filterBy("orderStatus", "cancelled")
+        empty:
+          de: Es existieren keine Aufträge mit diesem Status für diesen Nutzenden
+          en: There are no orders with this status for this user
+        label:
+          de: Stornierte Aufträge
+          en: Cancelled Orders
+        sortBy: date desc title asc
+    width: 2/3
+  - fields:
+      hsfl-info:
+        type: info
+        text: '{{ user.hsfl }}'
+        label:
+          de: Hochschul-Account
+          en: University account
+      hsfl:
+        type: hidden
+    width: 1/3
