@@ -84,8 +84,9 @@ return function (Kirby $kirby) {
                     }
                 }
                 // redirect to the original destination if the login was successful
-                go($kirby->session()->data()->get('loginRedirectDestination', '/'));
-
+                $destination = $kirby->session()->data()->get('loginRedirectDestination', '/');
+                $kirby->session()->data()->remove('loginRedirectDestination');
+                go($destination);
 
             } catch (Exception $e) {
                 $error = true;
