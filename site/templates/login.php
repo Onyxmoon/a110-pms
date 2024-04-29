@@ -14,11 +14,11 @@
   <form action="<?= $page->url() ?>" method="POST">
     <div class="field">
       <label for="username">Benutzerkennung</label>
-      <input type="text" name="username" id="username" value="<?= isset($data['username']) ? esc($data['username']) : '' ?>" required>
+      <input type="text" name="username" id="username" value="<?= isset($data['username']) ? esc($data['username']) : '' ?>" required autocomplete="username">
     </div>
     <div class="field">
       <label for="password">Passwort</label>
-      <input type="password" name="password" id="password" required>
+      <input type="password" name="password" id="password" required autocomplete="current-password">
     </div>
     <input type="hidden" name="csrf" value="<?= csrf() ?>">
     <button type="submit" name="login" value="login">Anmelden</button>

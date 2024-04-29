@@ -58,7 +58,7 @@
       <div class="field-grid">
         <div class="field">
           <label for="name">Name</label>
-          <input type="text" name="name" id="name" required value="<?= isset($data['name']) ? esc($data['name']) : null ?>">
+          <input type="text" name="name" id="name" required value="<?= isset($data['name']) ? esc($data['name']) : null ?>" autocomplete="name">
         </div>
         <div class="field">
           <label for="department">Abteilung</label>
@@ -66,11 +66,11 @@
         </div>
         <div class="field">
           <label for="email">E-Mail-Adresse</label>
-          <input type="email" name="email" id="email" required value="<?= isset($data['email']) ? esc($data['email']) : null ?>">
+          <input type="email" name="email" id="email" required value="<?= isset($data['email']) ? esc($data['email']) : null ?>" autocomplete="email">
         </div>
         <div class="field field--optional">
           <label for="phone">Telefonnummer</label>
-          <input type="tel" name="phone" id="phone" value="<?= isset($data['phone']) ? esc($data['phone']) : null ?>">
+          <input type="tel" name="phone" id="phone" value="<?= isset($data['phone']) ? esc($data['phone']) : null ?>" autocomplete="tel-national">
         </div>
         <div class="field">
           <label for="purpose">Verwendungszweck</label>
