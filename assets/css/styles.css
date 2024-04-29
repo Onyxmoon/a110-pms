@@ -11,7 +11,9 @@
   color: var(--hsfl-white);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -21,7 +23,7 @@ html {
 }
 
 body {
-  font-family: 'Cargan', sans-serif;
+  font-family: "Cargan", sans-serif;
   margin: 0;
   background-color: var(--hsfl-white);
   font-variant-numeric: proportional-nums;
@@ -203,8 +205,10 @@ ul.pages li a span.description {
   line-height: 1.35;
 }
 
-button, input, textarea {
-  font-family: 'Cargan', sans-serif;
+button,
+input,
+textarea {
+  font-family: "Cargan", sans-serif;
 }
 
 button {
@@ -218,7 +222,8 @@ button {
   cursor: pointer;
 }
 
-input, textarea {
+input,
+textarea {
   padding: 0.4rem;
   border: none;
   border-bottom: 1px solid var(--hsfl-black);
@@ -293,7 +298,7 @@ fieldset .field {
   position: relative;
 }
 
-input[type=radio] {
+input[type="radio"] {
   width: 1rem;
   height: 1rem;
   margin: 0 0.6rem 0 0;
@@ -312,7 +317,7 @@ input[type=radio] {
   top: 0;
 }
 
-input[type=radio]:checked + .radio-indicator {
+input[type="radio"]:checked + .radio-indicator {
   border-width: 0.4rem;
 }
 
