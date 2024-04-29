@@ -10,6 +10,7 @@
 <body>
   <div class="full-height">
     <main>
+      <?php snippet('user-controls') ?>
       <?= $slots->default() ?>
     </main>
     <footer>

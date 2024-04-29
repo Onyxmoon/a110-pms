@@ -116,10 +116,7 @@ nav.breadcrumbs ul {
   list-style-type: " ";
   padding: 0;
   margin: 0;
-  gap: 0.25rem 0.75rem;
-}
-
-nav.breadcrumbs ul li {
+  gap: 0.2rem 0.75rem;
 }
 
 nav.breadcrumbs ul a {
@@ -139,6 +136,46 @@ nav.breadcrumbs ul li::after {
 
 nav.breadcrumbs + h1 {
   border-top: none;
+}
+
+nav.user {
+  padding: 0.5rem 0.5rem;
+  border-top: 1.5px solid var(--hsfl-black);
+}
+
+nav.user ul {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  list-style-type: " ";
+  padding: 0;
+  margin: 0;
+  gap: 0.2rem 1rem;
+  font-weight: 300;
+}
+
+nav.user .profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+nav.user img {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: -0.1rem 0;
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+
+nav.user ul a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+nav.user ul a:hover {
+  text-decoration: underline;
 }
 
 .intro {
