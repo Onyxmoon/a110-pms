@@ -56,6 +56,10 @@ Icon
 /site/plugins/*
 !/site/plugins/local
 
+/content/*
+!/content/products
+!/content/materials
+!/content/orders
 /content/products/*/**
 /content/materials/*/**
 /content/orders/*/**
