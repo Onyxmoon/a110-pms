@@ -117,6 +117,13 @@ columns:
           de: Kontakt
         type: headline
         numbered: false
+      client:
+        label:
+          en: Client User
+          de: Client-Benutzer
+        type: users
+        required: true
+        multiple: false
       name:
         label:
           en: Name

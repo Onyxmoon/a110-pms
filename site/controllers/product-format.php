@@ -26,143 +26,148 @@ return function (Kirby $kirby, Site $site, Page $page) {
     //   return compact('alerts', 'success');
     // }
 
+    $user = $kirby->user();
+
     // authenticate as almighty
-    $kirby->impersonate('kirby');
+    $kirby->impersonate('kirby', function() use ($kirby, $site, $page, $user, &$alerts, &$success, &$data) {
+      $orderId = '';
 
-    $orderId = '';
+      do {
+        $orderId = Str::upper(Uuid::generate(6));
+      } while (page('page://SQgD6luczt9LmMwI/')->findPageOrDraft($orderId) != null);
 
-    do {
-      $orderId = Str::upper(Uuid::generate(6));
-    } while (page('page://SQgD6luczt9LmMwI/')->findPageOrDraft($orderId) != null);
+      $data = [
+        'material'   => get('material'),
+        'quantity'   => get('quantity'),
+        'comment'    => get('comment'),
+        'name'       => get('name'),
+        'department' => get('department'),
+        'email'      => get('email'),
+        'phone'      => get('phone'),
+        'purpose'    => get('purpose'),
+      ];
 
-    $data = [
-      'material'   => get('material'),
-      'quantity'   => get('quantity'),
-      'comment'    => get('comment'),
-      'name'       => get('name'),
-      'department' => get('department'),
-      'email'      => get('email'),
-      'phone'      => get('phone'),
-      'purpose'    => get('purpose'),
-    ];
+      $rules = [
+        'material'   => $page->materials()->isEmpty() ? [] : ['required'],
+        'quantity'   => ['required', 'num'],
+        'name'       => ['required'],
+        'department' => ['required'],
+        'email'      => ['required', 'email'],
+        'phone'      => ['tel'],
+        'purpose'    => ['required'],
+      ];
 
-    $rules = [
-      'material'   => $page->materials()->isEmpty() ? [] : ['required'],
-      'quantity'   => ['required', 'num'],
-      'name'       => ['required'],
-      'department' => ['required'],
-      'email'      => ['required', 'email'],
-      'phone'      => ['tel'],
-      'purpose'    => ['required'],
-    ];
+      $messages = [
+        'quantity'   => 'Bitte geben Sie eine <a href="#quantity">Menge</a> an.',
+        'name'       => 'Bitte geben Sie einen <a href="#name">Namen</a> an.',
+        'department' => 'Bitte geben Sie die <a href="#department">Abteilung</a> an, in der Sie arbeiten.',
+        'email'      => 'Bitte geben Sie eine gültige <a href="#email">E-Mail-Adresse</a> an.',
+        'phone'      => 'Bitte geben Sie eine gültige <a href="#phone">Telefonnummer</a> an.',
+        'purpose'    => 'Bitte geben Sie einen <a href="#purpose">Verwendungszweck</a> an.',
+      ];
 
-    $messages = [
-      'quantity'   => 'Bitte geben Sie eine <a href="#quantity">Menge</a> an.',
-      'name'       => 'Bitte geben Sie einen <a href="#name">Namen</a> an.',
-      'department' => 'Bitte geben Sie die <a href="#department">Abteilung</a> an, in der Sie arbeiten.',
-      'email'      => 'Bitte geben Sie eine gültige <a href="#email">E-Mail-Adresse</a> an.',
-      'phone'      => 'Bitte geben Sie eine gültige <a href="#phone">Telefonnummer</a> an.',
-      'purpose'    => 'Bitte geben Sie einen <a href="#purpose">Verwendungszweck</a> an.',
-    ];
-
-    if (invalid($data, $rules, $messages)) {
-      $alerts = invalid($data, $rules, $messages);
-    } else {
-      $order = page('page://SQgD6luczt9LmMwI')->createChild([
-        'slug'     => $orderId,
-        'template' => 'order',
-        'isDraft'  => false,
-        'content'  => array_merge($data, [
-          'title'     => $orderId,
-          'timestamp' => date('c'),
-          'format'    => [
-            $page->uuid(),
-          ],
-          'orderStatus' => 'pending',
-        ]),
-      ]);
-      $order->changeStatus('listed');
-
-      $uploads = $kirby->request()->files()->get('file');
-
-      try {
-        foreach ($uploads as $upload) {
-          // check for duplicate
-          $files      = $order->files();
-          $duplicates = $files->filter(function ($file) use ($upload) {
-            // get original safename without prefix
-            $pos              = strpos($file->filename(), '_');
-            $originalSafename = substr($file->filename(), $pos + 1);
-
-            return $originalSafename === F::safeName($upload['name']) &&
-              $file->mime() === $upload['type'] &&
-              $file->size() === $upload['size'];
-          });
-
-          if ($duplicates->count() > 0) {
-            $alerts[$upload['name']] = "The file already exists";
-            break;
-          }
-
-          $name = crc32($upload['name'] . microtime()) . '_' . $upload['name'];
-          $file = $order->createFile([
-            'source'   => $upload['tmp_name'],
-            'filename' => $name,
-            'template' => 'upload',
-            'content' => [
-              'date' => date('c')
-            ],
-          ]);
-        }
-      } catch (Exception $e) {
-        $alerts['file'] = $e->getMessage();
-      }
-
-      if (empty($alerts)) {
-        try {
-          $from = new \Kirby\Cms\User([
-            'email' => $site->email()->value(),
-            'name' => $site->fullTitle(),
-          ]);
-
-          $kirby->email([
-            'template' => 'customer-email',
-            'from'     => $from,
-            'to'       => $data['email'],
-            'subject'  => '[' . $site->title() . '] Ihr/Dein Druckauftrag ' . $orderId . ' ist eingegangen',
-            'data'     => [
-              'name'    => $data['name'],
-              'orderId' => $orderId,
-            ],
-          ]);
-
-          $kirby->email([
-            'template' => 'internal-email',
-            'from'     => $from,
-            'to'       => $site->email()->value(),
-            'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $data['name'],
-            'data'     => [
-              'name'    => $data['name'],
-              'orderId' => $orderId,
-              'panelUrl' => $order->panel()->url(),
-            ],
-          ]);
-        } catch (Exception $error) {
-          if (option('debug')) {
-            $alerts['email'] = $error->getMessage();
-          } else {
-            $alerts['email'] = 'Ein Fehler beim Abschließen des Druckauftrags ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email($site->email(), 'an ' . $site->title()) . ' mit der Fehlermeldung.';
-          }
-        }
-      }
-
-      if (empty($alerts)) {
-        $success = 'Ihr/Dein Druckauftrag wurde erfolgreich aufgenommen. In Kürze folgt eine Bestätigung per E-Mail.';
-        $data = false;
+      if (invalid($data, $rules, $messages)) {
+        $alerts = invalid($data, $rules, $messages);
       } else {
-        $order->delete(true);
+        $order = page('page://SQgD6luczt9LmMwI')->createChild([
+          'slug'     => $orderId,
+          'template' => 'order',
+          'isDraft'  => false,
+          'content'  => array_merge($data, [
+            'title'       => $orderId,
+            'timestamp'   => date('c'),
+            'format'      => [
+              $page->uuid(),
+            ],
+            'orderStatus' => 'pending',
+            'client'      => [
+              $user->uuid(),
+            ],
+          ]),
+        ]);
+        $order->changeStatus('listed');
+
+        $uploads = $kirby->request()->files()->get('file');
+
+        try {
+          foreach ($uploads as $upload) {
+            // check for duplicate
+            $files      = $order->files();
+            $duplicates = $files->filter(function ($file) use ($upload) {
+              // get original safename without prefix
+              $pos              = strpos($file->filename(), '_');
+              $originalSafename = substr($file->filename(), $pos + 1);
+
+              return $originalSafename === F::safeName($upload['name']) &&
+                $file->mime() === $upload['type'] &&
+                $file->size() === $upload['size'];
+            });
+
+            if ($duplicates->count() > 0) {
+              $alerts[$upload['name']] = "The file already exists";
+              break;
+            }
+
+            $name = crc32($upload['name'] . microtime()) . '_' . $upload['name'];
+            $file = $order->createFile([
+              'source'   => $upload['tmp_name'],
+              'filename' => $name,
+              'template' => 'upload',
+              'content' => [
+                'date' => date('c')
+              ],
+            ]);
+          }
+        } catch (Exception $e) {
+          $alerts['file'] = $e->getMessage();
+        }
+
+        if (empty($alerts)) {
+          try {
+            $from = new \Kirby\Cms\User([
+              'email' => $site->email()->value(),
+              'name' => $site->fullTitle(),
+            ]);
+
+            $kirby->email([
+              'template' => 'customer-email',
+              'from'     => $from,
+              'to'       => $data['email'],
+              'subject'  => '[' . $site->title() . '] Ihr/Dein Druckauftrag ' . $orderId . ' ist eingegangen',
+              'data'     => [
+                'name'    => $data['name'],
+                'orderId' => $orderId,
+              ],
+            ]);
+
+            $kirby->email([
+              'template' => 'internal-email',
+              'from'     => $from,
+              'to'       => $site->email()->value(),
+              'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $data['name'],
+              'data'     => [
+                'name'    => $data['name'],
+                'orderId' => $orderId,
+                'panelUrl' => $order->panel()->url(),
+              ],
+            ]);
+          } catch (Exception $error) {
+            if (option('debug')) {
+              $alerts['email'] = $error->getMessage();
+            } else {
+              $alerts['email'] = 'Ein Fehler beim Abschließen des Druckauftrags ist aufgetreten. Bitte wenden Sie sich direkt ' . Html::email($site->email(), 'an ' . $site->title()) . ' mit der Fehlermeldung.';
+            }
+          }
+        }
+
+        if (empty($alerts)) {
+          $success = 'Ihr/Dein Druckauftrag wurde erfolgreich aufgenommen. In Kürze folgt eine Bestätigung per E-Mail.';
+          $data = false;
+        } else {
+          $order->delete(true);
+        }
       }
-    }
+    });
   }
 
   return compact('alerts', 'success', 'data');
