@@ -74,6 +74,10 @@ columns:
         display:
           de: DD.MM.YYYY
           en: MM/DD/YYYY
-        time: true
+        time:
+          step:
+            unit: second
+            size: 1
+          display: HH:mm:ss
         disabled: true
     width: 1/3
