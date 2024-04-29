@@ -89,6 +89,7 @@ return function (Kirby $kirby) {
                     }
                 }
                 // redirect to the original destination if the login was successful
+                $destination = $kirby->session()->data()->get('loginRedirectDestination', '/');
                 $kirby->session()->data()->remove('loginRedirectDestination');
                 $kirby->session()->commit();
                 go($destination);
