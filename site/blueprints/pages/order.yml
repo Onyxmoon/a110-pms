@@ -119,8 +119,8 @@ columns:
         numbered: false
       client:
         label:
-          en: Client User
-          de: Client-Benutzer
+          en: Authorized by account
+          de: Eingereicht über Account
         type: users
         required: true
         multiple: false
