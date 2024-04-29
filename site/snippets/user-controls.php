@@ -20,7 +20,7 @@
       </li>
     <?php else: ?>
       <li>
-        <a href="<?= url('login') ?>">Anmelden</a>
+        <a href="<?= url('login', ['query' => ['redirect' => $page->id() === 'login' ? $kirby->request()->query()->get('redirect') ?? $site->url() : $page->url()]]) ?>">Anmelden</a>
       </li>
     <?php endif ?>
   </ul>
