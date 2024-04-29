@@ -48,7 +48,9 @@ return function (Kirby $kirby) {
                             } else {
                                 $existingUser->changeEmail(generateFallbackMail($hsflData['perms'], $username));
                             }
-                            $existingUser->changeName($hsflData['name']['formatted']);
+                            $existingUser->changeName(sprintf("%s %s",
+                                $hsflData['name']['given'],
+                                $hsflData['name']['family']));
                             $existingUser->update([
                                 'hsfl' => $username
                             ]);
@@ -65,7 +67,8 @@ return function (Kirby $kirby) {
                                 'email' => $hsflData['email'],
                                 'role' => 'client',
                                 'language' => 'de',
-                                'name' => $hsflData['name']['formatted'],
+                                'name' => sprintf("%s %s", $hsflData['name']['given'],
+                                    $hsflData['name']['family']),
                                 'password' => Uuid::generate(),
                                 'content'   => [
                                     'hsfl' => $username
