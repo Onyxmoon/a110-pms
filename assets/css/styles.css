@@ -141,23 +141,39 @@ nav.breadcrumbs + h1 {
 nav.user {
   padding: 0.5rem 0.5rem;
   border-top: 1.5px solid var(--hsfl-black);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+
+@media (min-width: 40rem) {
+  nav.user {
+    justify-content: flex-end;
+    gap: 0.2rem 2rem;
+  }
+}
+
+nav.user .profile,
+nav.user ul {
+  flex: 1 0 auto;
+}
+
+@media (min-width: 40rem) {
+  nav.user .profile,
+  nav.user ul {
+    flex: none;
+  }
 }
 
 nav.user ul {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: flex-end;
   list-style-type: " ";
   padding: 0;
   margin: 0;
   gap: 0.2rem 1rem;
   font-weight: 300;
-}
-
-@media (min-width: 30rem) {
-  nav.user ul {
-    justify-content: flex-end;
-  }
 }
 
 nav.user .profile {
