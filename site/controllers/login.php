@@ -4,6 +4,7 @@ use Kirby\Cms\App as Kirby;
 use Kirby\Cms\User;
 use Kirby\Filesystem\F;
 use Kirby\Http\Remote;
+use Kirby\Toolkit\Date;
 use Kirby\Toolkit\V;
 use Kirby\Uuid\Uuid;
 
@@ -57,12 +58,12 @@ return function (Kirby $kirby) {
                                 $hsflData['name']['given'],
                                 $hsflData['name']['family']));
                             $existingUser->update([
-                                'hsfl' => $username
+                                'hsfl' => $username,
+                                'lastLogin' => Date::now()->toString()
                             ]);
                             if (!empty($hsflData['avatar_original'])) {
                                 updateUserAvatar($existingUser, $hsflData['avatar_original']);
                             }
-
 
                             // login user passwordless
                             $existingUser->loginPasswordless();
@@ -76,7 +77,8 @@ return function (Kirby $kirby) {
                                     $hsflData['name']['family']),
                                 'password' => Uuid::generate(),
                                 'content'   => [
-                                    'hsfl' => $username
+                                    'hsfl' => $username,
+                                    'lastLogin' => Date::now()->toString()
                                 ]
                             ]);
                             if (!empty($hsflData['avatar_original'])) {
@@ -88,6 +90,7 @@ return function (Kirby $kirby) {
                         $error = true;
                     }
                 }
+
                 // redirect to the original destination if the login was successful
                 $destination = $kirby->session()->data()->get('loginRedirectDestination', '/');
                 $kirby->session()->data()->remove('loginRedirectDestination');

@@ -53,6 +53,11 @@ columns:
         sortBy: date desc title asc
     width: 2/3
   - fields:
+      headline-right:
+        type: headline
+        label:
+          de: Informationen
+          en: Information
       hsfl-info:
         type: info
         text: '{{ user.hsfl }}'
@@ -61,4 +66,14 @@ columns:
           en: University account
       hsfl:
         type: hidden
+      lastLogin:
+        label:
+          de: Letzter Login
+          en: Last login
+        type: date
+        display:
+          de: DD.MM.YYYY
+          en: MM/DD/YYYY
+        time: true
+        disabled: true
     width: 1/3
