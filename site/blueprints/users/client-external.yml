@@ -24,7 +24,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page("orders").children.filterBy("client", user).filterBy("orderStatus", "pending")
+        query: page("orders").children.filterByUser("client", user).filterBy("orderStatus", "pending")
         empty:
           de: Es existieren keine Aufträge mit diesem Status für diesen Nutzenden
           en: There are no orders with this status for this user
@@ -35,7 +35,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page("SQgD6luczt9LmMwI").children.filterBy("client", user).filterBy("orderStatus", "completed")
+        query: page("orders").children.filterByUser("client", user).filterBy("orderStatus", "completed")
         empty:
           de: Es existieren keine Aufträge mit diesem Status für diesen Nutzenden
           en: There are no orders with this status for this user
@@ -47,7 +47,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page("orders").children.filterBy("client", user).filterBy("orderStatus", "cancelled")
+        query: page("orders").children.filterByUser("client", user).filterBy("orderStatus", "cancelled")
         empty:
           de: Es existieren keine Aufträge mit diesem Status für diesen Nutzenden
           en: There are no orders with this status for this user
