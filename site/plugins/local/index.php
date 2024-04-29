@@ -1,6 +1,7 @@
 <?php
 
 use Kirby\Cms\App as Kirby;
+use Kirby\Cms\User;
 use Kirby\Filesystem\F;
 
 Kirby::plugin('a110/local', [
@@ -27,6 +28,11 @@ Kirby::plugin('a110/local', [
 				$fields = array_reverse($fields);
 			}
 			return join($separator, $fields);
-		}
+		},
+        'filterByUser' => function (string $field, User $user) {
+            return $this->filter(function($page) use ($field, $user) {
+                return $page->content()->get($field)->toUsers()->has($user);
+            });
+        }
 	]
 ]);
