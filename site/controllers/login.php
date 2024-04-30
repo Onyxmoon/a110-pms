@@ -27,15 +27,17 @@ return function (Kirby $kirby) {
             try {
                 $username = get('username');
                 $password = get('password');
+                $long = get('long') === "on";
 
                 // when mail address use integrated auth
                 if (V::email($username)) {
                     // try to log the user in with the provided credentials
-                    $kirby->auth()->login($username, $password);
+                    $kirby->auth()->login($username, $password, $long);
                 } else {
                     $response = Remote::get(STUDIP_URL, ['basicAuth' => "$username:$password"]);
 
                     if ($response->code() === 200) {
+                        $sessionOptions = ['long' => $long];
                         $kirby->impersonate('kirby');
 
                         $hsflData = $response->json();
@@ -66,7 +68,7 @@ return function (Kirby $kirby) {
                             }
 
                             // login user passwordless
-                            $existingUser->loginPasswordless();
+                            $existingUser->loginPasswordless($sessionOptions);
                         } else {
                             // user does not exist: create the user and login
                             $user = $kirby->users()->create([
@@ -84,7 +86,7 @@ return function (Kirby $kirby) {
                             if (!empty($hsflData['avatar_original'])) {
                                 updateUserAvatar($user, $hsflData['avatar_original']);
                             }
-                            $user->loginPasswordless();
+                            $user->loginPasswordless($sessionOptions);
                         }
                     } else {
                         $error = true;
