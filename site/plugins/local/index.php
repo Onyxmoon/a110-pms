@@ -1,6 +1,7 @@
 <?php
 
 use Kirby\Cms\App as Kirby;
+use Kirby\Cms\Pages;
 use Kirby\Cms\User;
 use Kirby\Filesystem\F;
 
@@ -34,5 +35,19 @@ Kirby::plugin('a110/local', [
                 return $page->content()->get($field)->toUsers()->has($user);
             });
         }
-	]
+	],
+    'userMethods' => [
+        'join' => function (string $separator = ', ', string $field = 'title', bool $reverse = false) {
+            $fields = $this->pluck($field);
+            if ($reverse) {
+                $fields = array_reverse($fields);
+            }
+            return join($separator, $fields);
+        },
+        'filterPagesByCurrentUser' => function (Pages $pages, string $field) {
+            return $pages->filter(function($page) use ($field) {
+                return $page->content()->get($field)->toUsers()->has($this);
+            });
+        }
+    ]
 ]);
