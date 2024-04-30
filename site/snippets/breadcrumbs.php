@@ -1,6 +1,6 @@
 <nav class="breadcrumbs">
   <ul>
-    <?php foreach ($site->breadcrumb()->slice(2, -1)->prepend($site->homePage()) as $crumb): ?>
+    <?php foreach ($site->breadcrumb()->slice(0, -1)->notTemplate(['products', 'materials']) as $crumb): ?>
       <li>
         <a href="<?= $crumb->url() ?>"><?= $crumb->title()->esc() ?></a>
       </li>

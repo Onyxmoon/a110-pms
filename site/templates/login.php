@@ -20,6 +20,13 @@
       <label for="password">Passwort</label>
       <input type="password" name="password" id="password" required autocomplete="current-password">
     </div>
+    <div class="field field--checkbox">
+      <div class="checkbox">
+        <input type="checkbox" name="long" id="long">
+        <div class="checkbox-indicator"></div>
+      </div>
+      <label for="long">Angemeldet bleiben</label>
+    </div>
     <input type="hidden" name="csrf" value="<?= csrf() ?>">
     <button type="submit" name="login" value="login">Anmelden</button>
   </form>
