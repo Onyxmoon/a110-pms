@@ -8,8 +8,14 @@ snippet('layout', slots: true) ?>
 
 <h1><?= $page->title() ?></h1>
 
+<?php
+$orders = $page->children()->filter(fn (Page $order) => $order->client()->toUser()?->is($kirby->user()) ?? false)->sortBy('timestamp', 'desc');
+
+if ($orders->isEmpty()): ?>
+  <p>Es sind keine Aufträge vorhanden.</p>
+<?php else: ?>
 <ul class="orders">
-  <?php foreach ($page->children()->filter(fn (Page $order) => $order->client()->toUser()?->is($kirby->user()) ?? false)->sortBy('timestamp', 'desc') as $order) : ?>
+  <?php foreach ($orders as $order) : ?>
     <li>
       <dl class="order-details">
         <div class="order-id">
@@ -28,3 +34,4 @@ snippet('layout', slots: true) ?>
     </li>
   <?php endforeach ?>
 </ul>
+<?php endif ?>
