@@ -67,6 +67,84 @@ columns:
             type: textarea
   - width: 1/1
     sections:
+      sectionConfiguratorHeadline:
+        type: fields
+        fields:
+          headlineConfigurator:
+            label:
+              de: Konfiguratoroptionen
+              en: Configurator options
+            type: headline
+            help:
+              de: Verfügbare Optionen für den Produktkonfigurator anpassen
+              en: Customize available options for the product configurator
+  - width: 1/2
+    sections:
+      sectionConfiguratorDimensioning:
+        type: fields
+        fields:
+          dimensioningEnabled:
+            type: toggle
+            label:
+              de: Bemaßung erforderlich
+              en: Dimensioning required
+            text:
+              - de: Deaktiviert
+                en: Disabled
+              - de: Aktiviert
+                en: Enabled
+            help:
+              de: Das Auftragsformular erhält Optionen für die Bemaßung
+              en: The order form contains options for dimensioning
+          dimensioningX:
+            type: number
+            width: 1/3
+            label:
+              de: Breite
+              en: Width
+            help:
+              de: Vorbesetzer Wert
+              en: Preset value
+            when:
+              dimensioningEnabled: true
+          dimensioningY:
+            type: number
+            width: 1/3
+            label:
+              de: Höhe
+              en: Height
+            help:
+              de: Vorbesetzer Wert
+              en: Preset value
+            when:
+              dimensioningEnabled: true
+          dimensioningUnit:
+            type: tags
+            max: 1
+            required: true
+            width: 1/3
+            label:
+              de: Einheit
+              en: Unit
+            when:
+              dimensioningEnabled: true
+          dimensioningFixed:
+            type: toggle
+            label:
+              de: Vorbesetzte Werte fixiert
+              en: Pre-populated values fixed
+            text:
+              - de: Deaktiviert
+                en: Disabled
+              - de: Aktiviert
+                en: Enabled
+            help:
+              de: Vorbesetzer Werte können nicht geändert werden, zum Beispiel bei einer festen Breite mit variabler Höhe
+              en: Pre-populated values cannot be changed, for example in the case of a fixed width with variable height
+            when:
+              dimensioningEnabled: true
+  - width: 1/2
+    sections:
       - type: fields
         fields:
           materials:
