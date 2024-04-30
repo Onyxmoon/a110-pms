@@ -116,6 +116,10 @@ columns:
             label:
               de: Einheit
               en: Unit
+            icon: blank
+            translate: false
+            layout: list
+            query: site.index.filterBy("intendedTemplate", "product-format").pluck("dimensioningUnit", ",", true)
             when:
               dimensioningEnabled: true
           dimensioningFixed:
