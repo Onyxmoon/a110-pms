@@ -10,6 +10,9 @@
   <?php endif ?>
   <ul>
     <?php if ($user = $kirby->user()): ?>
+      <li>
+        <a href="<?= url('orders') ?>">Aufträge</a>
+      </li>
       <?php if ($user->isAdmin()): ?>
       <li>
         <a href="<?= url('panel') ?>" target="_blank">Panel</a>
