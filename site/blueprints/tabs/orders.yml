@@ -4,31 +4,47 @@ label:
 icon: import
 columns:
   - sections:
-      pending:
+      pendingSection:
         extends: sections/orders
         status: listed
         search: true
         query: page.children.filterBy("orderStatus", "pending")
         label:
           de: Offene Aufträge
-          en: Pending Orders
+          en: Pending orders
   - sections:
-      completed:
+      readySection:
         extends: sections/orders
         status: listed
         search: true
-        query: page.children.filterBy("orderStatus", "completed")
+        query: page.children.filterBy("orderStatus", "ready")
         label:
-          de: Abgeschlossene Aufträge
-          en: Completed Orders
+          de: Abholbereite Aufträge
+          en: Ready for pickup
         sortBy: date desc title asc
   - sections:
-      cancelled:
+      spacer:
+        type: fields
+        fields:
+          lineOrderOverview:
+            type: line
+  - sections:
+      collectedSection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.children.filterBy("orderStatus", "collected")
+        label:
+          de: Abgeschlossene Aufträge
+          en: Picked up and completed orders
+        sortBy: date desc title asc
+  - sections:
+      cancelledSection:
         extends: sections/orders
         status: listed
         search: true
         query: page.children.filterBy("orderStatus", "cancelled")
         label:
           de: Stornierte Aufträge
-          en: Cancelled Orders
+          en: Cancelled orders
         sortBy: date desc title asc

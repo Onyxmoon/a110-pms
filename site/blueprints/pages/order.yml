@@ -41,20 +41,38 @@ columns:
             label:
               en: Status
               de: Status
+            help:
+              de: Bei der Speicherung von Änderungen des Auftragsstatus wird automatisch eine Benachrichtigung versendet
+              en: A notification is automatically sent for saved changes to the order status
             grow: true
             required: true
             options:
-              - value: pending
+              pending:
+                value: pending
                 text:
                   de: Offen
                   en: Pending
                 icon: circle
-              - value: completed
+              inProgress:
+                value: inProgress
                 text:
-                  de: Abgeschlossen
-                  en: Completed
+                  de: In Bearbeitung
+                  en: In progress
+                icon: circle-half
+              ready:
+                value: ready
+                text:
+                  de: Abholbereit
+                  en: Ready for pickup
+                icon: circle-filled
+              collected:
+                value: collected
+                text:
+                  de: Abgeholt
+                  en: Collected
                 icon: check
-              - value: cancelled
+              cancelled:
+                value: cancelled
                 text:
                   de: Storniert
                   en: Canceled

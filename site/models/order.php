@@ -11,15 +11,9 @@ class OrderPage extends Page
 
   public function formattedStatus(): string
   {
-    switch ($this->orderStatus()->value()) {
-      case 'pending':
-        return 'Offen';
-      case 'completed':
-        return 'Abgeschlossen';
-      case 'cancelled':
-        return 'Storniert';
-      default:
-        return '';
-    }
+      $field = $this->blueprint()->field('orderStatus');
+      $value = $this->orderStatus()->value();
+
+      return $field['options'][$value]['text']['de'] ?? $value;
   }
 }

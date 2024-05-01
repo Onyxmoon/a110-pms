@@ -2,6 +2,7 @@
 
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
+use Kirby\Cms\User;
 use Kirby\Toolkit\Date;
 use Kirby\Uuid\Uuid;
 use Kirby\Http\Route;
@@ -11,6 +12,7 @@ date_default_timezone_set('Europe/Berlin');
 return [
     'hooks' => [
         'route:after' => function (Route $route, string $path, string $method, mixed $result) {
+            #region Login interceptions
             if (str_starts_with($path, 'panel') && !kirby()->user()) {
                 if (str_starts_with($path, 'panel/logout')) {
                     kirby()->session()->data()->set("loginRedirectDestination", '/panel');
@@ -31,7 +33,48 @@ return [
                 kirby()->session()->commit();
                 go('/login');
             }
+            #endregion
         },
+        'page.update:after' => function (Page $newPage, Page $oldPage) {
+            #region Order update
+            if ($newPage->intendedTemplate()->name() === 'order') {
+                // Mail notification: Order status changed
+                if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
+                    $name = $newPage->name()->value();
+                    $email = $newPage->email()->value();
+                    $newStatus = $newPage->orderStatus()->value();
+                    $oldStatus = $oldPage->orderStatus()->value();
+                    $newStatusLabel = $newPage->blueprint()->field('orderStatus')['options'][$newStatus]['text']['de'] ?? $newStatus;
+
+                    $from = new User([
+                        'email' => site()->email()->value(),
+                        'name' => site()->fullTitle(),
+                    ]);
+
+                    $to = new User([
+                        'email' => $email,
+                        'name' => $name
+                    ]);
+
+                    kirby()->email([
+                        'template' => 'customer-email-status-update',
+                        'from'     => $from,
+                        'to'       => $to,
+                        'subject'  => '[' . site()->title() . '] Druckauftrag '
+                            . $newPage->title() . ' – ' . $newStatusLabel,
+                        'data'     => [
+                            'name' => $name,
+                            'newStatus'    => $newStatus,
+                            'newStatusLabel' => $newStatusLabel,
+                            'oldStatus' => $oldStatus,
+                            'orderId' => $newPage->title(),
+                            'orderURL' => $newPage->url(),
+                        ],
+                    ]);
+                }
+            }
+            #endregion
+        }
     ],
     'routes' => [
         [

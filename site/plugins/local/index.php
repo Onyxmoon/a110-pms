@@ -44,9 +44,10 @@ Kirby::plugin('a110/local', [
             }
             return join($separator, $fields);
         },
-        'filterPagesByCurrentUser' => function (Pages $pages, string $field) {
-            return $pages->filter(function($page) use ($field) {
-                return $page->content()->get($field)->toUsers()->has($this);
+        'filterPagesByCurrentUser' => function (Pages $pages, string $field, string $email) {
+            $user = \kirby()->user($email);
+            return $pages->filter(function($page) use ($field, $user) {
+                return $page->content()->get($field)->toUsers()->has($user);
             });
         }
     ]
