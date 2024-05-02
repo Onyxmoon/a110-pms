@@ -11,5 +11,5 @@
     </div>
   <?php endif ?>
 
-  <?php snippet('subpages', ['pages' => $site->find('page://ZYeN7IKWBInPBq69')->children()->listed()]) ?>
+  <?php snippet('subpages', ['title' => 'Produktkategorien', 'pages' => $site->find('page://ZYeN7IKWBInPBq69')->children()->listed()]) ?>
 <?php endslot() ?>

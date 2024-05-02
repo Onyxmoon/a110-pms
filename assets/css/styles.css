@@ -245,49 +245,54 @@ aside.alert p:last-child {
   max-width: 50rem;
 }
 
-ul.pages {
+section.subpages {
+  margin: 3.6rem 0;
+}
+
+section.subpages:last-child {
+  margin-bottom: 0;
+}
+
+section.subpages ul {
   display: grid;
   list-style-type: " ";
   grid-template-columns: 1fr;
   gap: 1.2rem 1.2rem;
   padding: 0;
-  margin: 3.6rem 0;
+  margin: 0;
 }
 
 @media (min-width: 20rem) {
-  ul.pages {
+  section.subpages ul {
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
     max-width: initial;
   }
 }
 
-ul.pages:last-child {
-  margin-bottom: 0;
-}
-
-ul.pages li {
+section.subpages ul li {
   border-top: 3px solid var(--hsfl-foreground);
 }
 
-ul.pages li a {
+section.subpages ul li a {
   display: block;
   color: var(--hsfl-foreground);
   text-decoration: none;
   padding: 0.8rem 0 1.2rem;
 }
 
-ul.pages li a:hover {
+section.subpages ul li a:hover {
   text-decoration: underline;
 }
 
-ul.pages li a span.title {
+section.subpages ul li a .title {
   display: block;
   font-weight: 700;
   font-size: 1.618rem;
   line-height: 1.2;
+  margin: 0;
 }
 
-ul.pages li a span.description {
+section.subpages ul li a .description {
   display: block;
   margin-top: 0.4rem;
   font-weight: 300;

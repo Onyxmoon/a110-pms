@@ -6,4 +6,4 @@
   </div>
 <?php endif ?>
 
-<?php snippet('subpages', ['pages' => $page->children()->listed(), 'field' => 'info']) ?>
+<?php snippet('subpages', ['title' => 'Formate', 'pages' => $page->children()->listed(), 'field' => 'info']) ?>
