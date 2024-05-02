@@ -13,6 +13,15 @@ columns:
           de: Offene Aufträge
           en: Pending orders
   - sections:
+      inProgressSection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.children.filterBy("orderStatus", "inProgress")
+        label:
+          de: Aufträge in Bearbeitung
+          en: Orders in Progress
+  - sections:
       readySection:
         extends: sections/orders
         status: listed
