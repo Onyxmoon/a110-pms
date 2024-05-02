@@ -201,6 +201,23 @@ nav.user ul a:hover {
   text-decoration: underline;
 }
 
+aside.alert {
+  background-color: var(--hsfl-red);
+  color: var(--hsfl-white);
+  padding: 1.125rem 1.225rem;
+  margin: -1.2rem 0 3.6rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+aside.alert p:first-child {
+  margin-top: 0;
+}
+
+aside.alert p:last-child {
+  margin-bottom: 0;
+}
+
 .intro {
   margin: -1.2rem 0 3.6rem;
   font-size: 1.2rem;

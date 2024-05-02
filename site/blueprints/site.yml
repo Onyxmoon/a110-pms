@@ -4,6 +4,18 @@ tabs:
   orders: tabs/orders
   products: tabs/products
   materials: tabs/materials
+  options:
+    label:
+      de: Optionen
+      en: Options
+    icon: cog
+    fields:
+      globalAlert:
+        label:
+          de: Globale Benachrichtigung
+          en: Global Alert
+        type: textarea
+        size: small
   content:
     label: Content
     icon: text

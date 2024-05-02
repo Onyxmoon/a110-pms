@@ -15,6 +15,7 @@
       <?php snippet('breadcrumbs') ?>
       <?php endif ?>
       <h1><?= $slots->displayTitle() ?? $page->title()->esc() ?></h1>
+      <?php snippet('global-alert') ?>
       <?= $slots->default() ?>
     </main>
     <footer>
