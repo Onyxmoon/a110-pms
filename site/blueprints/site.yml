@@ -17,7 +17,9 @@ tabs:
         type: textarea
         size: small
   content:
-    label: Content
+    label:
+      de: Inhalt
+      en: Content
     icon: text
     columns:
       - sections:
