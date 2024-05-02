@@ -14,6 +14,14 @@
       <?= $slots->default() ?>
     </main>
     <footer>
+      <section class="kirby">
+        <div class="text">
+          <?= $site->kirbySponsorText()->kt() ?>
+        </div>
+        <?php if ($file = $site->kirbySponsorLogo()->toFile()): ?>
+        <img src="<?= $file->url() ?>" alt="Kirby CMS">
+        <?php endif ?>
+      </section>
       <nav>
         <ul>
           <?php foreach ($site->children()->template('default') as $page): ?>

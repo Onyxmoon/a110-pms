@@ -433,7 +433,15 @@ footer {
   margin: 2.4rem 0 0;
 }
 
-footer ul {
+@media (min-width: 64rem) {
+  footer {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+  }
+}
+
+footer nav ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
@@ -443,7 +451,7 @@ footer ul {
 }
 
 @media (min-width: 30rem) {
-  footer ul {
+  footer nav ul {
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
@@ -452,25 +460,25 @@ footer ul {
   }
 }
 
-footer ul li {
+footer nav ul li {
   text-align: right;
 }
 
-footer ul li a {
+footer nav ul li a {
   text-decoration: none;
   display: block;
 }
 
-footer ul li a:hover {
+footer nav ul li a:hover {
   text-decoration: underline;
 }
 
-footer span {
+footer nav span {
   display: block;
   margin-bottom: 0.4rem;
 }
 
-footer img {
+footer nav img {
   display: block;
   width: 10rem;
   margin-top: 1rem;
@@ -479,8 +487,49 @@ footer img {
 }
 
 @media (min-width: 30rem) {
-  footer img {
+  footer nav img {
     margin-top: 0;
+  }
+}
+
+footer section.kirby {
+  margin: 1rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 30rem) {
+  footer section.kirby {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.625rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  footer section.kirby {
+    flex-direction: row-reverse;
+    text-align: left;
+    margin: 0 0 0.1rem;
+  }
+}
+
+footer section.kirby .text {
+  max-width: 23rem;
+}
+
+footer section.kirby img {
+  margin: 0.6rem 0 0;
+}
+
+@media (min-width: 30rem) {
+  footer section.kirby img {
+    margin: 0;
   }
 }
 

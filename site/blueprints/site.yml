@@ -38,3 +38,27 @@ tabs:
               - default
               - home
               - error
+          kirbySponsor:
+            type: fields
+            fields:
+              kirbySponsorHeadline:
+                type: headline
+                label:
+                  de: Kirby-Sponsoring
+                  en: Kirby Sponsorship
+              kirbySponsorText:
+                width: 1/2
+                label:
+                  de: Text
+                  en: Text
+                type: textarea
+                size: tiny
+                required: true
+              kirbySponsorLogo:
+                width: 1/2
+                label:
+                  de: Logo
+                  en: Logo
+                type: files
+                multiple: false
+                required: true
