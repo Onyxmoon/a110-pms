@@ -318,13 +318,15 @@ button {
 }
 
 input,
-textarea {
+textarea,
+select {
   padding: 0.4rem;
   border: none;
   border-bottom: 1px solid var(--hsfl-foreground);
   background-color: var(--hsfl-background);
   color: var(--hsfl-foreground);
   font-size: 1rem;
+  font-family: "Cargan", sans-serif;
   box-shadow: none;
   border-radius: 0;
   display: block;
@@ -338,6 +340,34 @@ button:disabled, input:disabled, textarea:disabled {
 
 textarea {
   resize: vertical;
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.35rem);
+  right: 1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-width: 0 0.2rem 0.2rem 0;
+  border-style: solid;
+  border-color: var(--hsfl-black);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.select-wrapper:has(> select:disabled)::after {
+  opacity: 0.4;
 }
 
 .field-grid {

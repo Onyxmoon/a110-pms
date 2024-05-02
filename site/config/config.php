@@ -43,8 +43,9 @@ return [
             if ($newPage->intendedTemplate()->name() === 'order') {
                 // Mail notification: Order status changed
                 if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
-                    $name = $newPage->name()->value();
-                    $email = $newPage->email()->value();
+                    $client = $newPage->client()->toUser();
+                    $name = $client->name();
+                    $email = $client->email();
                     $newStatus = $newPage->orderStatus()->value();
                     $oldStatus = $oldPage->orderStatus()->value();
                     $newStatusLabel = $newPage->blueprint()->field('orderStatus')['options'][$newStatus]['text']['de'] ?? $newStatus;

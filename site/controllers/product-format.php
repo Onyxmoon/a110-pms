@@ -37,33 +37,31 @@ return function (Kirby $kirby, Site $site, Page $page) {
       } while (page('page://SQgD6luczt9LmMwI/')->findPageOrDraft($orderId) != null);
 
       $data = [
-        'material'   => get('material'),
-        'quantity'   => get('quantity'),
-        'comment'    => get('comment'),
-        'name'       => get('name'),
-        'department' => get('department'),
-        'email'      => get('email'),
-        'phone'      => get('phone'),
-        'purpose'    => get('purpose'),
+        'material'           => get('material'),
+        'quantity'           => get('quantity'),
+        'comment'            => get('comment'),
+        'phone'              => get('phone'),
+        'purpose'            => get('purpose'),
+        'organizationalType' => get('organizationalType'),
+        'organizationalUnit' => get('organizationalUnit'),
       ];
 
       $rules = [
-        'material'   => $page->materials()->isEmpty() ? [] : ['required'],
-        'quantity'   => ['required', 'num'],
-        'name'       => ['required'],
-        'department' => ['required'],
-        'email'      => ['required', 'email'],
-        'phone'      => ['tel'],
-        'purpose'    => ['required'],
+        'material'           => $page->materials()->isEmpty() ? [] : ['required'],
+        'quantity'           => ['required', 'num'],
+        'phone'              => ['tel'],
+        'purpose'            => ['required'],
+        'organizationalType' => ['required'],
+        'organizationalUnit' => ['required'],
       ];
 
       $messages = [
-        'quantity'   => 'Bitte geben Sie eine <a href="#quantity">Menge</a> an.',
-        'name'       => 'Bitte geben Sie einen <a href="#name">Namen</a> an.',
-        'department' => 'Bitte geben Sie die <a href="#department">Abteilung</a> an, in der Sie arbeiten.',
-        'email'      => 'Bitte geben Sie eine gültige <a href="#email">E-Mail-Adresse</a> an.',
-        'phone'      => 'Bitte geben Sie eine gültige <a href="#phone">Telefonnummer</a> an.',
-        'purpose'    => 'Bitte geben Sie einen <a href="#purpose">Verwendungszweck</a> an.',
+        'material'           => 'Bitte wählen Sie ein <a href="#material-' . ($page->materials()->toPages()->first()?->uuid() ?? '') . '">Material</a> aus.',
+        'quantity'           => 'Bitte geben Sie eine <a href="#quantity">Menge</a> an.',
+        'phone'              => 'Bitte geben Sie eine gültige <a href="#phone">Telefonnummer</a> an.',
+        'purpose'            => 'Bitte geben Sie einen <a href="#purpose">Verwendungszweck</a> an.',
+        'organizationalType' => 'Bitte geben Sie den <a href="#organizationalType">Organisationstyp</a> an, in dem Sie arbeiten.',
+        'organizationalUnit' => 'Bitte geben Sie den Namen der <a href="#organizationalUnit">Organisationseinheit</a> an, in der Sie arbeiten.',
       ];
 
       if (invalid($data, $rules, $messages)) {
@@ -109,7 +107,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
             }
 
             $name = crc32($upload['name'] . microtime()) . '_' . $upload['name'];
-            $file = $order->createFile([
+            $order->createFile([
               'source'   => $upload['tmp_name'],
               'filename' => $name,
               'template' => 'upload',
@@ -130,13 +128,14 @@ return function (Kirby $kirby, Site $site, Page $page) {
               'name' => $site->fullTitle(),
             ]);
 
+            $client = $order->client()->toUser();
             $kirby->email([
               'template' => 'customer-email',
               'from'     => $from,
-              'to'       => $data['email'],
+              'to'       => $client->email(),
               'subject'  => '[' . $site->title() . '] Ihr/Dein Druckauftrag ' . $orderId . ' ist eingegangen',
               'data'     => [
-                'name'    => $data['name'],
+                'name'    => $client->name(),
                 'orderId' => $orderId,
               ],
             ]);
@@ -145,9 +144,9 @@ return function (Kirby $kirby, Site $site, Page $page) {
               'template' => 'internal-email',
               'from'     => $from,
               'to'       => $site->email()->value(),
-              'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $data['name'],
+              'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $client->name(),
               'data'     => [
-                'name'    => $data['name'],
+                'name'    => $client->name(),
                 'orderId' => $orderId,
                 'panelUrl' => $order->panel()->url(),
               ],

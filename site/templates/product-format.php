@@ -1,4 +1,9 @@
-<?php snippet('layout', slots: true) ?>
+<?php
+use Kirby\Cms\Blueprint;
+use Kirby\Cms\Page;
+use Kirby\Cms\PageBlueprint;
+
+snippet('layout', slots: true) ?>
 
 <?php slot('displayTitle') ?>
   <span><?= $page->parent()->title() ?></span>
@@ -21,6 +26,7 @@
   <?php else: ?>
     <form action="<?= $page->url() ?>" method="POST" enctype="multipart/form-data">
       <?php
+      $orderBlueprint = new PageBlueprint(array_merge(Blueprint::find('pages/order'), ['model' => new Page(['slug' => ''])]));
       /** @var Kirby\Cms\Pages */
       $materials = $page->materials()->toPages();
       if ($materials->isNotEmpty()): ?>
@@ -59,15 +65,11 @@
         <div class="field-grid">
           <div class="field">
             <label for="name">Name</label>
-            <input type="text" name="name" id="name" required value="<?= isset($data['name']) ? esc($data['name']) : null ?>" autocomplete="name" <?= $disabledAttr ?>>
-          </div>
-          <div class="field">
-            <label for="department">Abteilung</label>
-            <input type="text" name="department" id="department" required value="<?= isset($data['department']) ? esc($data['department']) : null ?>" <?= $disabledAttr ?>>
+            <input type="text" name="name" id="name" required value="<?= $kirby->user()->name() ?>" autocomplete="name" disabled>
           </div>
           <div class="field">
             <label for="email">E-Mail-Adresse</label>
-            <input type="email" name="email" id="email" required value="<?= isset($data['email']) ? esc($data['email']) : null ?>" autocomplete="email" <?= $disabledAttr ?>>
+            <input type="email" name="email" id="email" required value="<?= $kirby->user()->email() ?>" autocomplete="email" disabled>
           </div>
           <div class="field field--optional">
             <label for="phone">Telefonnummer</label>
@@ -76,6 +78,23 @@
           <div class="field">
             <label for="purpose">Verwendungszweck</label>
             <input type="text" name="purpose" id="purpose" required value="<?= isset($data['purpose']) ? esc($data['purpose']) : null ?>" <?= $disabledAttr ?>>
+          </div>
+          <div class="field">
+            <?php $organizationalType = $orderBlueprint->field('organizationalType') ?>
+            <label for="organizationalType"><?= $organizationalType['label']['de'] ?></label>
+            <div class="select-wrapper">
+              <select name="organizationalType" id="organizationalType" required <?= $disabledAttr ?>>
+                <option value="" disabled>Bitte auswählen</option>
+                <?php foreach ($organizationalType['options'] as $option): ?>
+                <option value="<?= $option['value'] ?>" <?= e(isset($data['organizationalType']) && $data['organizationalType'] == $option['value'], ' selected') ?>><?= $option['text']['de'] ?></option>
+                <?php endforeach ?>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <?php $organizationalUnit = $orderBlueprint->field('organizationalUnit') ?>
+            <label for="organizationalUnit"><?= $organizationalUnit['label']['de'] ?></label>
+            <input type="text" name="organizationalUnit" id="organizationalUnit" required value="<?= isset($data['organizationalUnit']) ? esc($data['organizationalUnit']) : null ?>" <?= $disabledAttr ?>>
           </div>
         </div>
       </fieldset>
