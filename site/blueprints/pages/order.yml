@@ -56,8 +56,8 @@ columns:
               inProgress:
                 value: inProgress
                 text:
-                  de: In Bearbeitung
-                  en: In progress
+                  de: In Produktion
+                  en: In production
                 icon: circle-half
               ready:
                 value: ready
@@ -142,6 +142,42 @@ columns:
         type: users
         required: true
         multiple: false
+      organizationalType:
+        label:
+          en: Organizational type
+          de: Organisationstyp
+        options:
+          - value: workingGroup
+            text:
+              de: Arbeitsgemeinschaft
+              en: Working group
+          - value: department
+            text:
+              de: Abteilung
+              en: Deparment
+          - value: universityDepartment
+            text:
+              de: Fachbereich
+              en: University faculty
+          - value: researchProject
+            text:
+              de: Forschungprojekt
+              en: Research project
+          - value: institute
+            text:
+              de: Institut
+              en: Institute
+          - value: other
+            text:
+              de: Sonstiges
+              en: Other
+        type: select
+      organizationalUnit:
+        type: text
+        required: true
+        label:
+          de: Organisationseinheit
+          en: Organizational unit
       name:
         label:
           en: Name

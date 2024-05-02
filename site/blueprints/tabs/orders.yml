@@ -19,8 +19,8 @@ columns:
         search: true
         query: page.children.filterBy("orderStatus", "inProgress")
         label:
-          de: Aufträge in Bearbeitung
-          en: Orders in Progress
+          de: Aufträge in Produktion
+          en: Orders in production
   - sections:
       readySection:
         extends: sections/orders
