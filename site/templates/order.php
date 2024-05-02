@@ -5,9 +5,7 @@
   ?>
 <?php else: ?>
   <?php snippet('layout', slots: true) ?>
-  <?php snippet('breadcrumbs') ?>
 
-  <h1><?= $page->title() ?></h1>
     <dl class="order-details">
       <div class="order-id">
         <dt>Auftrags-ID</dt>

@@ -11,6 +11,10 @@
   <div class="full-height">
     <main>
       <?php snippet('user-controls') ?>
+      <?php if (!$page->isHomePage()): ?>
+      <?php snippet('breadcrumbs') ?>
+      <?php endif ?>
+      <h1><?= $slots->displayTitle() ?? $page->title()->esc() ?></h1>
       <?= $slots->default() ?>
     </main>
     <footer>
