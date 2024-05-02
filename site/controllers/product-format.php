@@ -114,7 +114,8 @@ return function (Kirby $kirby, Site $site, Page $page) {
               'filename' => $name,
               'template' => 'upload',
               'content' => [
-                'date' => date('c')
+                'date' => date('c'),
+                'originalName' => $upload['name'],
               ],
             ]);
           }
