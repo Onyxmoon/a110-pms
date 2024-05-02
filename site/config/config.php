@@ -89,7 +89,7 @@ return [
                     'content' => [
                         'title' => 'Anmeldung',
                         'date' => Date::now()->toString(),
-                        'text' => "Für den Zugang bzw. die Verwendung dieses Bereiches wird eine Autorisierung benötigt.\n\n Die Authentisierung kann mit einem zentralen Account der Hochschule Flensburg oder alternativen Zugangsdaten erfolgen.",
+                        'text' => "Für den Zugang bzw. die Verwendung dieses Bereiches wird eine Autorisierung benötigt.\n\n Die Authentisierung kann mit einem zentralen Account der Hochschule Flensburg oder von uns ausgestellten alternativen Zugangsdaten erfolgen.",
                         'uuid' => Uuid::generate(),
                     ]
                 ]);
