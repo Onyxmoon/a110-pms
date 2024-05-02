@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="white" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="black" />
   <title><?= e($site->homePage()->is($page), $site->fullTitle(), $page->title()->esc() . ' | ' . $site->fullTitle()) ?></title>
   <?= css(['assets/css/styles.css', '@auto']) ?>
   <?= $slots->head() ?>

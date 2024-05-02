@@ -4,11 +4,21 @@
   --hsfl-black: #000;
   --hsfl-red: #e30613;
   --hsfl-white: #fff;
+
+  --hsfl-foreground: var(--hsfl-black);
+  --hsfl-background: var(--hsfl-white);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hsfl-foreground: var(--hsfl-white);
+    --hsfl-background: var(--hsfl-black);
+  }
 }
 
 ::selection {
-  background-color: var(--hsfl-black);
-  color: var(--hsfl-white);
+  background-color: var(--hsfl-foreground);
+  color: var(--hsfl-background);
 }
 
 *,
@@ -26,7 +36,8 @@ body {
   font-family: "Cargan", sans-serif;
   line-height: 1.45;
   margin: 0;
-  background-color: var(--hsfl-white);
+  background-color: var(--hsfl-background);
+  color: var(--hsfl-foreground);
   font-variant-numeric: proportional-nums;
   height: 100%;
 }
@@ -57,9 +68,9 @@ main {
 h1 {
   font-size: clamp(2.5rem, 6vw, 6rem);
   line-height: 1.15;
-  color: var(--hsfl-black);
-  border-top: 3px solid var(--hsfl-black);
-  border-bottom: 6px solid var(--hsfl-black);
+  color: var(--hsfl-foreground);
+  border-top: 3px solid var(--hsfl-foreground);
+  border-bottom: 6px solid var(--hsfl-foreground);
   padding: 2.4rem 0 0.6rem;
   margin: 0 0 3.6rem;
   font-weight: 700;
@@ -97,7 +108,7 @@ h4 {
 }
 
 a {
-  color: var(--hsfl-black);
+  color: var(--hsfl-foreground);
   font-weight: 500;
 }
 
@@ -106,8 +117,8 @@ p {
 }
 
 nav.breadcrumbs {
-  background-color: var(--hsfl-black);
-  color: var(--hsfl-white);
+  background-color: var(--hsfl-foreground);
+  color: var(--hsfl-background);
   padding: 0.5rem 0.5rem;
 }
 
@@ -121,7 +132,7 @@ nav.breadcrumbs ul {
 }
 
 nav.breadcrumbs ul a {
-  color: var(--hsfl-white);
+  color: var(--hsfl-background);
   font-weight: 500;
   padding-right: 0.5rem;
   text-decoration: none;
@@ -141,7 +152,7 @@ nav.breadcrumbs + h1 {
 
 nav.user {
   padding: 0.5rem 0.5rem;
-  border-top: 1.5px solid var(--hsfl-black);
+  border-top: 1.5px solid var(--hsfl-foreground);
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 1rem;
@@ -255,12 +266,12 @@ ul.pages:last-child {
 }
 
 ul.pages li {
-  border-top: 3px solid var(--hsfl-black);
+  border-top: 3px solid var(--hsfl-foreground);
 }
 
 ul.pages li a {
   display: block;
-  color: var(--hsfl-black);
+  color: var(--hsfl-foreground);
   text-decoration: none;
   padding: 0.8rem 0 1.2rem;
 }
@@ -293,8 +304,8 @@ textarea {
 button {
   margin: 1rem 0 0;
   padding: 0.4rem 1.2rem;
-  background-color: var(--hsfl-black);
-  color: var(--hsfl-white);
+  background-color: var(--hsfl-foreground);
+  color: var(--hsfl-background);
   border: none;
   box-shadow: none;
   font-size: 1rem;
@@ -305,9 +316,9 @@ input,
 textarea {
   padding: 0.4rem;
   border: none;
-  border-bottom: 1px solid var(--hsfl-black);
-  background-color: var(--hsfl-white);
-  color: var(--hsfl-black);
+  border-bottom: 1px solid var(--hsfl-foreground);
+  background-color: var(--hsfl-background);
+  color: var(--hsfl-foreground);
   font-size: 1rem;
   box-shadow: none;
   border-radius: none;
@@ -354,7 +365,7 @@ fieldset .field-grid {
 }
 
 .field.field--radio {
-  border-top: 1px solid var(--hsfl-black);
+  border-top: 1px solid var(--hsfl-foreground);
 }
 
 fieldset {
@@ -393,8 +404,8 @@ input[type="radio"], input[type="checkbox"] {
   display: block;
   width: 1rem;
   height: 1rem;
-  border: 1px solid var(--hsfl-black);
-  background-color: var(--hsfl-white);
+  border: 1px solid var(--hsfl-foreground);
+  background-color: var(--hsfl-background);
   position: absolute;
   pointer-events: none;
   top: 0;
@@ -455,6 +466,12 @@ footer {
     display: flex;
     align-items: end;
     justify-content: space-between;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  footer img {
+    filter: invert();
   }
 }
 
@@ -570,7 +587,7 @@ ul.orders li {
 }
 
 dl.order-details {
-  border-top: 1.5px solid var(--hsfl-black);
+  border-top: 1.5px solid var(--hsfl-foreground);
   padding: 0.75rem 0;
   display: grid;
   gap: 0.6rem 1.2rem;
