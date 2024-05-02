@@ -326,9 +326,14 @@ textarea {
   color: var(--hsfl-foreground);
   font-size: 1rem;
   box-shadow: none;
-  border-radius: none;
+  border-radius: 0;
   display: block;
   width: 100%;
+}
+
+button:disabled, input:disabled, textarea:disabled {
+  opacity: 0.4;
+  cursor: auto;
 }
 
 textarea {
@@ -418,6 +423,10 @@ input[type="radio"], input[type="checkbox"] {
 
 .radio-indicator {
   border-radius: 0.5rem;
+}
+
+input[type="radio"]:disabled + .radio-indicator, input[type="checkbox"]:disabled + .checkbox-indicator {
+  opacity: 0.4;
 }
 
 input[type="radio"]:checked + .radio-indicator,

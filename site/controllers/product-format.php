@@ -13,7 +13,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
   $success = '';
   $data = false;
 
-  if ($kirby->request()->is('POST') && get('submit')) {
+  if ($kirby->request()->is('POST') && get('submit') && !$site->disableOrders()->toBool()) {
     // // check the honeypot
     // if (empty(get('website')) === false) {
     //   go($page->url());

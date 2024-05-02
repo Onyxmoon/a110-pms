@@ -16,6 +16,11 @@ tabs:
           en: Global Alert
         type: textarea
         size: small
+      disableOrders:
+        label:
+          de: Bestellungen deaktivieren
+          en: Disable Orders
+        type: toggle
   content:
     label:
       de: Inhalt
