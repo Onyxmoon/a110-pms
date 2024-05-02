@@ -15,7 +15,7 @@
       </li>
       <?php if ($user->isAdmin()): ?>
       <li>
-        <a href="<?= url('panel') ?>" target="_blank">Panel</a>
+        <a href="<?= url('panel') ?>">Panel</a>
       </li>
       <?php endif ?>
       <li>
