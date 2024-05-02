@@ -10,6 +10,9 @@ use Kirby\Http\Route;
 date_default_timezone_set('Europe/Berlin');
 
 return [
+    'panel' => [
+        'css' => 'assets/css/panel.css'
+    ],
     'hooks' => [
         'route:after' => function (Route $route, string $path, string $method, mixed $result) {
             #region Login interceptions
