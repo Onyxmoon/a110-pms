@@ -9,7 +9,7 @@ empty:
   en: There are no orders with this status
 search: true
 parent: site.find('page://SQgD6luczt9LmMwI')
-sortBy: date asc title asc
+sortBy: timestamp asc title asc
 columns:
   title:
     label:
