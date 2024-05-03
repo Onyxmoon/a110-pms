@@ -167,6 +167,10 @@ columns:
             text:
               de: Institut
               en: Institute
+          - value: degreeCourse
+            text:
+              de: Studiengang
+              en: Degree course
           - value: other
             text:
               de: Sonstiges
@@ -178,18 +182,6 @@ columns:
         label:
           de: Organisationseinheit
           en: Organizational unit
-      name:
-        label:
-          en: Name
-          de: Name
-        type: text
-        required: true
-      email:
-        label:
-          en: E-Mail
-          de: E-Mail
-        type: email
-        required: true
       phone:
         label:
           en: Phone
