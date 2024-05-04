@@ -5,12 +5,12 @@ type: pages
 layout: table
 template: email
 empty:
-  de: Es existieren bisher keine über das System versendeten E-Mails
-  en: There are currently no e-mails sent via the system
+  de: Es wurden bisher keine über das System versendeten E-Mails erfasst
+  en: No e-mails sent via the system have been recorded yet
 search: true
 parent: page('emails')
 limit: 10
-sortBy: sentDate desc
+sortBy: sentDate asc
 flip: true
 columns:
   title:

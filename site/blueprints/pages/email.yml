@@ -71,15 +71,21 @@ columns:
         type: fields
         fields:
           subject:
+            type: hidden
+          subjectInfo:
             label:
               de: Betreff
               en: Subject
             type: info
             theme: passive
-          content:
+            text: "{{ page.subject }}"
+          body:
+            type: hidden
+          bodyInfo:
             label:
               de: Inhalt
               en: Inhalt
             type: info
             theme: passive
+            text: "{{ page.body }}"
 

@@ -1,11 +1,12 @@
 <?php
 
+use A110\Email\EmailUtils;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
 use Kirby\Cms\User;
+use Kirby\Http\Route;
 use Kirby\Toolkit\Date;
 use Kirby\Uuid\Uuid;
-use Kirby\Http\Route;
 
 date_default_timezone_set('Europe/Berlin');
 
@@ -62,7 +63,7 @@ return [
         },
         'page.update:after' => function (Page $newPage, Page $oldPage) {
             #region Order update
-            if ($newPage->intendedTemplate()->name() === 'order') {
+            if (kirby()->site()->mailSendingEnabled()->toBool() && $newPage->intendedTemplate()->name() === 'order') {
                 // Mail notification: Order status changed
                 if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
                     $client = $newPage->client()->toUser();
@@ -75,21 +76,27 @@ return [
                         'name' => site()->fullTitle(),
                     ]);
 
-                    kirby()->email([
-                        'template' => 'customer-email-status-update',
-                        'from'     => $from,
-                        'to'       => $client,
-                        'subject'  => '[' . site()->title() . '] Druckauftrag '
-                            . $newPage->title() . ' – ' . $newStatusLabel,
-                        'data'     => [
-                            'name' => $client->name(),
-                            'newStatus'    => $newStatus,
-                            'newStatusLabel' => $newStatusLabel,
-                            'oldStatus' => $oldStatus,
-                            'orderId' => $newPage->title(),
-                            'orderURL' => $newPage->url(),
-                        ],
-                    ]);
+                    try {
+                        $email = kirby()->email([
+                            'template' => 'customer-email-status-update',
+                            'from'     => $from,
+                            'to'       => $client,
+                            'subject'  => '[' . site()->title() . '] Druckauftrag '
+                                . $newPage->title() . ' – ' . $newStatusLabel,
+                            'data'     => [
+                                'name' => $client->name(),
+                                'newStatus'    => $newStatus,
+                                'newStatusLabel' => $newStatusLabel,
+                                'oldStatus' => $oldStatus,
+                                'orderId' => $newPage->title(),
+                                'orderURL' => $newPage->url(),
+                            ],
+                        ]);
+
+                        EmailUtils::createMailHistoryPage($email, $client, $newPage);
+                    } catch (Exception $e) {
+
+                    }
                 }
             }
             #endregion

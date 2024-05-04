@@ -1,5 +1,6 @@
 <?php
 
+use A110\Email\EmailUtils;
 use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
@@ -122,7 +123,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
           $alerts['file'] = $e->getMessage();
         }
 
-        if (empty($alerts)) {
+        if (empty($alerts) && $kirby->site()->mailSendingEnabled()->toBool()) {
           try {
             $from = new User([
               'email' => $site->email()->value(),
@@ -130,7 +131,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
             ]);
 
             $client = $order->client()->toUser();
-            $kirby->email([
+            $customerEmail = $kirby->email([
               'template' => 'customer-email',
               'from'     => $from,
               'to'       => $client,
@@ -140,6 +141,9 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 'orderId' => $orderId,
               ],
             ]);
+
+            EmailUtils::createMailHistoryPage($customerEmail, $client, $order);
+
 
             $kirby->email([
               'template' => 'internal-email',
@@ -152,6 +156,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 'panelUrl' => $order->panel()->url(),
               ],
             ]);
+
           } catch (Exception $error) {
             if (option('debug')) {
               $alerts['email'] = $error->getMessage();
