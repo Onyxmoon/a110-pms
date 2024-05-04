@@ -1,0 +1,85 @@
+title:
+  en: E-Mail
+  de: E-Mail
+
+icon: email
+
+options:
+  create: false
+  changeSlug: false
+  changeTitle: false
+  changeStatus: false
+  move: false
+  duplicate: false
+  delete: false
+  access:
+    *: false
+    admin: true
+  list:
+    *: false
+    admin: true
+
+num: '{{ page.sentDate }}'
+
+status:
+  listed:
+    label:
+      de: Gesendet
+      en: Sent
+
+columns:
+  - width: 1/3
+    fields:
+      recipient:
+        label:
+          de: Empfangsziel
+          en: Recipient
+        type: users
+        disabled: true
+        multiple: false
+        empty:
+          de: Kein bekannter Empfänger
+          en: No known recipient
+      sentDate:
+        label:
+          de: Gesendet am
+          en: Sent at
+        type: date
+        display:
+          de: DD.MM.YYYY
+          en: MM/DD/YYYY
+        time:
+          step:
+            unit: second
+            size: 1
+          display: HH:mm:ss
+        disabled: true
+      reference:
+        label:
+          de: Referenz
+          en: Reference
+        type: pages
+        disabled: true
+        multiple: false
+        info: "{{ page.intendedTemplate }}"
+        empty:
+          de: Keine verfügbare Referenz
+          en: No available reference
+  - width: 2/3
+    sections:
+      emailContent:
+        type: fields
+        fields:
+          subject:
+            label:
+              de: Betreff
+              en: Subject
+            type: info
+            theme: passive
+          content:
+            label:
+              de: Inhalt
+              en: Inhalt
+            type: info
+            theme: passive
+

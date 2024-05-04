@@ -1,0 +1,29 @@
+title:
+  de: E-Mails
+  en: E-Mails
+
+icon: email
+
+options:
+  create: false
+  delete: false
+  duplicate: false
+  changeSlug: false
+  changeTitle: false
+  changeStatus: false
+  move: false
+  access:
+    *: false
+    admin: true
+  list:
+    *: false
+    admin: true
+
+columns:
+  emails:
+    width: 1/1
+    sections:
+      emailSection:
+        extends: sections/emails
+        status: listed
+        search: true

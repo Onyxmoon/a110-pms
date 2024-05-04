@@ -1,0 +1,43 @@
+label:
+  de: Übersicht der vom System versendeten E-Mails
+  en: Overview of e-mails sent by the system
+type: pages
+layout: table
+template: email
+empty:
+  de: Es existieren bisher keine über das System versendeten E-Mails
+  en: There are currently no e-mails sent via the system
+search: true
+parent: page('emails')
+limit: 10
+sortBy: sentDate desc
+flip: true
+columns:
+  title:
+    label:
+      de: ID
+      en: ID
+    width: 1/8
+  sentDate:
+    label:
+      de: Zeitstempel
+      en: Timestamp
+    width: 1/8
+    value: "{{ page.sentDate.toDate('d.m.Y H:i:s') }}"
+    type: text
+  recipient:
+    label:
+      de: Empfangsziel
+      en: Destination
+    width: 1/8
+  subject:
+    label:
+      de: Betreff
+      en: Subject
+    width: 1/2
+    value: "{{ page.subject}}"
+  reference:
+    label:
+      de: Referenz
+      en: Reference
+    width: 1/8

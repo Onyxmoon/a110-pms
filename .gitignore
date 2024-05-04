@@ -60,6 +60,8 @@ Icon
 !/content/products
 !/content/materials
 !/content/orders
+!/content/emails
 /content/products/*/**
 /content/materials/*/**
 /content/orders/*/**
+/content/emails/*/**
