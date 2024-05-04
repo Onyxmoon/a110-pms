@@ -55,6 +55,7 @@ Icon
 /vendor
 /site/plugins/*
 !/site/plugins/local
+!/site/plugins/Email
 
 /content/*
 !/content/products
