@@ -1,6 +1,6 @@
-<p>Hallo <?= esc($name) ?>,</p>
+<p>Moin <?= esc($name) ?>,</p>
 
-<p>Ihr/dein Druckauftrag <?= $orderId ?> ist bei A110 eingegangen. Wir werden uns in Kürze bei Ihnen/dir melden. Die bestellten Produkte können grundsätzlich donnerstags zwischen 12.15 Uhr und 17 Uhr in A110 abgeholt werden.</p>
+<p>Der Druckauftrag <?= $orderId ?> ist bei A110 eingegangen. Wir werden uns in Kürze melden. Die bestellten Produkte können normalerweise donnerstags zwischen 12.15 Uhr und 17 Uhr in A110 abgeholt werden. Sobald sich der Auftragsstatus verändert, werden weitere E-Mails versendet.</p>
 
 <p>Herzliche Grüße<br/>
-Ihr/Dein A110-Team</p>
+Das A110-Team</p>
