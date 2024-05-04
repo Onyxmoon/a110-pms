@@ -14,6 +14,28 @@ return [
         'css' => 'assets/css/panel.css'
     ],
     'hooks' => [
+        'route:before' => function (Route $route, string $path, string $method) {
+            #region Redirect order collection page to order site tab
+            if ($path === 'panel/pages/orders' && $method === 'GET') {
+                go('panel/site?tab=orders');
+            }
+            #endregion
+            #region Redirect products collection page to products site tab
+            if ($path === 'panel/pages/products' && $method === 'GET') {
+                go('panel/site?tab=products');
+            }
+            #endregion
+            #region Redirect materials collection page to materials site tab
+            if ($path === 'panel/pages/materials' && $method === 'GET') {
+                go('panel/site?tab=materials');
+            }
+            #endregion
+            #region Redirect emails collection page to emails site tab
+            if ($path === 'panel/pages/emails' && $method === 'GET') {
+                go('panel/site?tab=emails');
+            }
+            #endregion
+        },
         'route:after' => function (Route $route, string $path, string $method, mixed $result) {
             #region Login interceptions
             if (str_starts_with($path, 'panel') && !kirby()->user()) {
