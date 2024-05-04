@@ -44,8 +44,6 @@ return [
                 // Mail notification: Order status changed
                 if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
                     $client = $newPage->client()->toUser();
-                    $name = $client->name();
-                    $email = $client->email();
                     $newStatus = $newPage->orderStatus()->value();
                     $oldStatus = $oldPage->orderStatus()->value();
                     $newStatusLabel = $newPage->blueprint()->field('orderStatus')['options'][$newStatus]['text']['de'] ?? $newStatus;
@@ -55,19 +53,14 @@ return [
                         'name' => site()->fullTitle(),
                     ]);
 
-                    $to = new User([
-                        'email' => $email,
-                        'name' => $name
-                    ]);
-
                     kirby()->email([
                         'template' => 'customer-email-status-update',
                         'from'     => $from,
-                        'to'       => $to,
+                        'to'       => $client,
                         'subject'  => '[' . site()->title() . '] Druckauftrag '
                             . $newPage->title() . ' – ' . $newStatusLabel,
                         'data'     => [
-                            'name' => $name,
+                            'name' => $client->name(),
                             'newStatus'    => $newStatus,
                             'newStatusLabel' => $newStatusLabel,
                             'oldStatus' => $oldStatus,
