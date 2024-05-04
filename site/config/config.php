@@ -1,11 +1,12 @@
 <?php
 
+use A110\Email\EmailUtils;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
 use Kirby\Cms\User;
+use Kirby\Http\Route;
 use Kirby\Toolkit\Date;
 use Kirby\Uuid\Uuid;
-use Kirby\Http\Route;
 
 date_default_timezone_set('Europe/Berlin');
 
@@ -14,6 +15,28 @@ return [
         'css' => 'assets/css/panel.css'
     ],
     'hooks' => [
+        'route:before' => function (Route $route, string $path, string $method) {
+            #region Redirect order collection page to order site tab
+            if ($path === 'panel/pages/orders' && $method === 'GET') {
+                go('panel/site?tab=orders');
+            }
+            #endregion
+            #region Redirect products collection page to products site tab
+            if ($path === 'panel/pages/products' && $method === 'GET') {
+                go('panel/site?tab=products');
+            }
+            #endregion
+            #region Redirect materials collection page to materials site tab
+            if ($path === 'panel/pages/materials' && $method === 'GET') {
+                go('panel/site?tab=materials');
+            }
+            #endregion
+            #region Redirect emails collection page to emails site tab
+            if ($path === 'panel/pages/emails' && $method === 'GET') {
+                go('panel/site?tab=emails');
+            }
+            #endregion
+        },
         'route:after' => function (Route $route, string $path, string $method, mixed $result) {
             #region Login interceptions
             if (str_starts_with($path, 'panel') && !kirby()->user()) {
@@ -40,12 +63,10 @@ return [
         },
         'page.update:after' => function (Page $newPage, Page $oldPage) {
             #region Order update
-            if ($newPage->intendedTemplate()->name() === 'order') {
+            if (kirby()->site()->mailSendingEnabled()->toBool() && $newPage->intendedTemplate()->name() === 'order') {
                 // Mail notification: Order status changed
                 if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
                     $client = $newPage->client()->toUser();
-                    $name = $client->name();
-                    $email = $client->email();
                     $newStatus = $newPage->orderStatus()->value();
                     $oldStatus = $oldPage->orderStatus()->value();
                     $newStatusLabel = $newPage->blueprint()->field('orderStatus')['options'][$newStatus]['text']['de'] ?? $newStatus;
@@ -55,26 +76,27 @@ return [
                         'name' => site()->fullTitle(),
                     ]);
 
-                    $to = new User([
-                        'email' => $email,
-                        'name' => $name
-                    ]);
+                    try {
+                        $email = kirby()->email([
+                            'template' => 'customer-email-status-update',
+                            'from'     => $from,
+                            'to'       => $client,
+                            'subject'  => '[' . site()->title() . '] Druckauftrag '
+                                . $newPage->title() . ' – ' . $newStatusLabel,
+                            'data'     => [
+                                'name' => $client->name(),
+                                'newStatus'    => $newStatus,
+                                'newStatusLabel' => $newStatusLabel,
+                                'oldStatus' => $oldStatus,
+                                'orderId' => $newPage->title(),
+                                'orderURL' => $newPage->url(),
+                            ],
+                        ]);
 
-                    kirby()->email([
-                        'template' => 'customer-email-status-update',
-                        'from'     => $from,
-                        'to'       => $to,
-                        'subject'  => '[' . site()->title() . '] Druckauftrag '
-                            . $newPage->title() . ' – ' . $newStatusLabel,
-                        'data'     => [
-                            'name' => $name,
-                            'newStatus'    => $newStatus,
-                            'newStatusLabel' => $newStatusLabel,
-                            'oldStatus' => $oldStatus,
-                            'orderId' => $newPage->title(),
-                            'orderURL' => $newPage->url(),
-                        ],
-                    ]);
+                        EmailUtils::createMailHistoryPage($email, $client, $newPage);
+                    } catch (Exception $e) {
+
+                    }
                 }
             }
             #endregion

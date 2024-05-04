@@ -4,6 +4,84 @@ tabs:
   orders: tabs/orders
   products: tabs/products
   materials: tabs/materials
+  emails:
+    label:
+      de: E-Mails
+      en: E-Mails
+    icon: email
+    columns:
+      emailOverview:
+        width: 1/1
+        sections:
+          emailSection:
+            extends: sections/emails
+            status: listed
+            search: true
+      emailSettings:
+        width: 1/1
+        sections:
+          emailSettingsSection:
+            type: fields
+            fields:
+              emailSettingsHeadline:
+                type: headline
+                label:
+                  de: Konfiguration des Versands von E-Mails
+                  en: Configuring the sending of e-mails
+              emailTransportInfo:
+                label:
+                  de: Einstellungen für den E-Mail-Transport
+                  en: Settings for e-mail transport
+                type: info
+                theme: none
+                text:
+                  de: |
+                    Emails werden standardmäßig über den PHP Mailer versendet.
+                    Dies kann in einer (link: https://getkirby.com/docs/guide/emails#transport-configuration target: _blank text: Konfigurationsdatei) angepasst werden.
+                  en: |
+                    Emails are sent via the PHP mailer by default.
+                    This can be customized in a (link: https://getkirby.com/docs/guide/emails#transport-configuration target: _blank text: configuration file).
+              email:
+                label:
+                  de: Ausgehende E-Mail-Adresse
+                  en: Outgoing e-mail address
+                type: email
+                width: 1/2
+                help:
+                  de: Sofern eine Transportkonfiguration mit einem bestehenden Mailpostfach verwendet wird, sollte diese konfigurierte E-Mail-Adresse Nachrichten über den konfigurierten Server versenden dürfen.
+                  en: If a transport configuration with an existing mailbox is used, this configured e-mail address should be allowed to send messages via the configured server.
+                required: true
+              mailSendingEnabled:
+                type: toggle
+                width: 1/2
+                label:
+                  de: Automatisch E-Mails versenden
+                  en: Send automatic e-mails
+                text:
+                  - de: Deaktiviert
+                    en: Disabled
+                  - de: Aktiviert
+                    en: Enabled
+                help:
+                  de: Es werden automatisch E-Mails für aufgegebene Bestellungen und ähnliches versendet
+                  en: E-mails are automatically sent for placed orders and the like
+      emailTemplates:
+        width: 1/1
+        sections:
+          emailTemplatesSection:
+            type: fields
+            fields:
+              emailTemplatesHeadline:
+                type: headline
+                label:
+                  de: Konfiguration der Textvorlagen
+                  en: Configuration of the text templates
+              emailTemplatesInfo:
+                label:
+                  de: Dieser Bereich befindet sich noch im Aufbau
+                  en: This area is still under construction
+                type: info
+                theme: none
   options:
     label:
       de: Optionen
@@ -44,12 +122,6 @@ tabs:
                   de: Claim
                   en: Claim
                 type: text
-                required: true
-              email:
-                label:
-                  de: E-Mail-Adresse
-                  en: E-Mail Address
-                type: email
                 required: true
           pages:
             type: pages

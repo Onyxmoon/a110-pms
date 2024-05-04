@@ -1,8 +1,10 @@
 <?php
 
+use A110\Email\EmailUtils;
 use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
+use Kirby\Cms\User;
 use Kirby\Filesystem\F;
 use Kirby\Toolkit\Html;
 use Kirby\Toolkit\Str;
@@ -121,24 +123,27 @@ return function (Kirby $kirby, Site $site, Page $page) {
           $alerts['file'] = $e->getMessage();
         }
 
-        if (empty($alerts)) {
+        if (empty($alerts) && $kirby->site()->mailSendingEnabled()->toBool()) {
           try {
-            $from = new \Kirby\Cms\User([
+            $from = new User([
               'email' => $site->email()->value(),
               'name' => $site->fullTitle(),
             ]);
 
             $client = $order->client()->toUser();
-            $kirby->email([
+            $customerEmail = $kirby->email([
               'template' => 'customer-email',
               'from'     => $from,
-              'to'       => $client->email(),
-              'subject'  => '[' . $site->title() . '] Ihr/Dein Druckauftrag ' . $orderId . ' ist eingegangen',
+              'to'       => $client,
+              'subject'  => '[' . $site->title() . '] Druckauftrag ' . $orderId . ' ist eingegangen',
               'data'     => [
                 'name'    => $client->name(),
                 'orderId' => $orderId,
               ],
             ]);
+
+            EmailUtils::createMailHistoryPage($customerEmail, $client, $order);
+
 
             $kirby->email([
               'template' => 'internal-email',
@@ -151,6 +156,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 'panelUrl' => $order->panel()->url(),
               ],
             ]);
+
           } catch (Exception $error) {
             if (option('debug')) {
               $alerts['email'] = $error->getMessage();
@@ -161,7 +167,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
         }
 
         if (empty($alerts)) {
-          $success = 'Ihr/Dein Druckauftrag wurde erfolgreich aufgenommen. In Kürze folgt eine Bestätigung per E-Mail.';
+          $success = 'Der Druckauftrag wurde erfolgreich aufgenommen. In Kürze folgt eine Bestätigung per E-Mail.';
           $data = false;
         } else {
           $order->delete(true);
