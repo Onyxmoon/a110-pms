@@ -61,10 +61,10 @@ columns:
         type: pages
         disabled: true
         multiple: false
-        info: "{{ page.intendedTemplate }}"
+        info: "{{ page.blueprint.title }}"
         empty:
-          de: Keine verfügbare Referenz
-          en: No available reference
+          de: Keine Referenz zu einem Datensatz
+          en: No reference to any record
   - width: 2/3
     sections:
       emailContent:
@@ -87,5 +87,5 @@ columns:
               en: Inhalt
             type: info
             theme: passive
-            text: "{{ page.body }}"
+            text: "{< page.body >}"
 
