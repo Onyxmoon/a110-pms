@@ -28,11 +28,11 @@ class EmailUtils
                 } while ($parent->findPageOrDraft($emailId) != null);
 
                 $emailPage = $parent->createChild([
-                    'title' => $emailId,
                     'slug' => $emailId,
                     'template' => 'email',
                     'isDraft' => false,
                     'content' => [
+                        'title' => $emailId,
                         'recipient' => array($recipient->uuid()),
                         'sentDate' => Date::now(),
                         'reference' => array($reference->uuid()),
