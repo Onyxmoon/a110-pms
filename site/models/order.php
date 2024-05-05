@@ -1,6 +1,7 @@
 <?php
 
 use Kirby\Cms\Page;
+use Kirby\Cms\Pages;
 
 class OrderPage extends Page
 {
@@ -15,5 +16,11 @@ class OrderPage extends Page
       $value = $this->orderStatus()->value();
 
       return $field['options'][$value]['text']['de'] ?? $value;
+  }
+
+  public function getRelatedEmails(String $parent = 'emails'): Pages {
+      return kirby()->site()->find($parent)->childrenAndDrafts()->filter(function ($child) {
+          return $child->reference()->toPages()->has($this);
+      });
   }
 }

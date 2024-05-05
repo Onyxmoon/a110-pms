@@ -24,173 +24,224 @@ status:
       de: Aktiv
       en: Active
 
-columns:
-  - width: 2/3
-    sections:
-      config:
-        type: fields
-        fields:
+tabs:
+  orderOverview:
+    label:
+      de: Auftragsübersicht
+      en: Order overview
+    icon: download
+    columns:
+      - width: 2/3
+        sections:
           config:
+            type: fields
+            fields:
+              config:
+                label:
+                  en: Configuration
+                  de: Konfiguration
+                type: headline
+                numbered: false
+              orderStatus:
+                type: toggles
+                label:
+                  en: Status
+                  de: Status
+                help:
+                  de: Bei der Speicherung von Änderungen des Auftragsstatus wird automatisch eine Benachrichtigung versendet
+                  en: A notification is automatically sent for saved changes to the order status
+                grow: true
+                required: true
+                options:
+                  pending:
+                    value: pending
+                    text:
+                      de: Offen
+                      en: Pending
+                    icon: circle
+                  inProgress:
+                    value: inProgress
+                    text:
+                      de: In Produktion
+                      en: In production
+                    icon: circle-half
+                  ready:
+                    value: ready
+                    text:
+                      de: Abholbereit
+                      en: Ready for pickup
+                    icon: circle-filled
+                  collected:
+                    value: collected
+                    text:
+                      de: Abgeholt
+                      en: Collected
+                    icon: check
+                  cancelled:
+                    value: cancelled
+                    text:
+                      de: Storniert
+                      en: Canceled
+                    icon: cancel
+              format:
+                width: 1/2
+                label:
+                  en: Format
+                  de: Format
+                type: pages
+                multiple: false
+                query: site.index.filterBy('intendedTemplate', 'product-format').sortBy('title', 'asc')
+                text: "{{ page.fullName }}"
+                subpages: false
+                required: true
+              material:
+                width: 1/2
+                label:
+                  en: Material
+                  de: Material
+                type: pages
+                multiple: false
+                query: site.index.filterBy('intendedTemplate', 'material')
+                text: "{{ page.fullName }}"
+                subpages: false
+              timestampDisplay:
+                width: 1/2
+                label:
+                  en: Timestamp
+                  de: Zeitstempel
+                type: info
+                text: "{{ page.formattedTimestamp }}"
+                theme: passive
+              timestamp:
+                type: hidden
+              quantity:
+                width: 1/2
+                label:
+                  en: Quantity
+                  de: Menge
+                type: number
+                required: true
+                min: 1
+          files:
+            type: files
+          comment:
+            type: fields
+            fields:
+              comment:
+                label:
+                  en: Comment
+                  de: Kommentar
+                type: textarea
+                size: medium
+      - width: 1/3
+        fields:
+          contact:
             label:
-              en: Configuration
-              de: Konfiguration
+              en: Contact
+              de: Kontakt
             type: headline
             numbered: false
-          orderStatus:
-            type: toggles
+          client:
             label:
-              en: Status
-              de: Status
-            help:
-              de: Bei der Speicherung von Änderungen des Auftragsstatus wird automatisch eine Benachrichtigung versendet
-              en: A notification is automatically sent for saved changes to the order status
-            grow: true
+              en: Authorized by account
+              de: Eingereicht über Account
+            type: users
             required: true
+            multiple: false
+          organizationalType:
+            label:
+              en: Organizational type
+              de: Organisationstyp
             options:
-              pending:
-                value: pending
+              - value: workingGroup
                 text:
-                  de: Offen
-                  en: Pending
-                icon: circle
-              inProgress:
-                value: inProgress
+                  de: Arbeitsgemeinschaft
+                  en: Working group
+              - value: department
                 text:
-                  de: In Produktion
-                  en: In production
-                icon: circle-half
-              ready:
-                value: ready
+                  de: Abteilung
+                  en: Deparment
+              - value: universityDepartment
                 text:
-                  de: Abholbereit
-                  en: Ready for pickup
-                icon: circle-filled
-              collected:
-                value: collected
+                  de: Fachbereich
+                  en: University faculty
+              - value: researchProject
                 text:
-                  de: Abgeholt
-                  en: Collected
-                icon: check
-              cancelled:
-                value: cancelled
+                  de: Forschungprojekt
+                  en: Research project
+              - value: institute
                 text:
-                  de: Storniert
-                  en: Canceled
-                icon: cancel
-          format:
-            width: 1/2
-            label:
-              en: Format
-              de: Format
-            type: pages
-            multiple: false
-            query: site.index.filterBy('intendedTemplate', 'product-format').sortBy('title', 'asc')
-            text: "{{ page.fullName }}"
-            subpages: false
+                  de: Institut
+                  en: Institute
+              - value: degreeCourse
+                text:
+                  de: Studiengang
+                  en: Degree course
+              - value: other
+                text:
+                  de: Sonstiges
+                  en: Other
+            type: select
+          organizationalUnit:
+            type: text
             required: true
-          material:
-            width: 1/2
             label:
-              en: Material
-              de: Material
-            type: pages
-            multiple: false
-            query: site.index.filterBy('intendedTemplate', 'material')
-            text: "{{ page.fullName }}"
-            subpages: false
-          timestampDisplay:
-            width: 1/2
+              de: Organisationseinheit
+              en: Organizational unit
+          phone:
             label:
-              en: Timestamp
-              de: Zeitstempel
-            type: info
-            text: "{{ page.formattedTimestamp }}"
-            theme: passive
-          timestamp:
-            type: hidden
-          quantity:
-            width: 1/2
+              en: Phone
+              de: Telefon
+            type: tel
+          purpose:
             label:
-              en: Quantity
-              de: Menge
-            type: number
-            required: true
-            min: 1
-      files:
-        type: files
-      comment:
-        type: fields
-        fields:
-          comment:
-            label:
-              en: Comment
-              de: Kommentar
+              en: Purpose
+              de: Verwendungszweck
             type: textarea
             size: medium
-  - width: 1/3
-    fields:
-      contact:
-        label:
-          en: Contact
-          de: Kontakt
-        type: headline
-        numbered: false
-      client:
-        label:
-          en: Authorized by account
-          de: Eingereicht über Account
-        type: users
-        required: true
-        multiple: false
-      organizationalType:
-        label:
-          en: Organizational type
-          de: Organisationstyp
-        options:
-          - value: workingGroup
-            text:
-              de: Arbeitsgemeinschaft
-              en: Working group
-          - value: department
-            text:
-              de: Abteilung
-              en: Deparment
-          - value: universityDepartment
-            text:
-              de: Fachbereich
-              en: University faculty
-          - value: researchProject
-            text:
-              de: Forschungprojekt
-              en: Research project
-          - value: institute
-            text:
-              de: Institut
-              en: Institute
-          - value: degreeCourse
-            text:
-              de: Studiengang
-              en: Degree course
-          - value: other
-            text:
-              de: Sonstiges
-              en: Other
-        type: select
-      organizationalUnit:
-        type: text
-        required: true
-        label:
-          de: Organisationseinheit
-          en: Organizational unit
-      phone:
-        label:
-          en: Phone
-          de: Telefon
-        type: tel
-      purpose:
-        label:
-          en: Purpose
-          de: Verwendungszweck
-        type: textarea
-        size: medium
-        required: true
+            required: true
+  orderEmails:
+    label:
+      de: E-Mails
+      en: E-Mails
+    icon: email
+    columns:
+      - width: 1/1
+        sections:
+          emailHeaderSection:
+            type: fields
+            fields:
+              emailHeadline:
+                type: headline
+                label:
+                  de: E-Mail
+                  en: E-Mail
+              emailRecipientName:
+                type: info
+                text: "{{ page.client.toUser.name }}"
+                width: 1/2
+                theme: passive
+                label:
+                  de: Name für auftragsbezogene E-Mails
+                  en: Name for order-related e-mails
+              emailRecipientEmail:
+                type: info
+                text: "{{ page.client.toUser.email }}"
+                width: 1/2
+                theme: passive
+                label:
+                  de: Empfangsadresse für auftragsbezogene E-Mails
+                  en: Receiving address for order-related e-mails
+          emailSection:
+            extends: sections/emails
+            label:
+              de: Versendete E-Mails mit Auftragsbezug
+              en: E-mails sent in reference to this order
+            empty:
+              de: Es wurden bisher keine E-Mails für diesen Auftrag erfasst
+              en: No e-mails relating to this order have been recorded yet
+            parent: null
+            query: page.getRelatedEmails
+            status: listed
+            search: true
+
