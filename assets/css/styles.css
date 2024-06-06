@@ -2,17 +2,27 @@
 
 :root {
   --hsfl-black: #000;
-  --hsfl-red: #e30613;
   --hsfl-white: #fff;
+
+  --hsfl-blue: #2c2f88;
+  --hsfl-purple: #6b3e91;
+  --hsfl-pinple: #a35494;
+  --hsfl-pink: #d35378;
+  --hsfl-orange: #ec6707;
+  --hsfl-red: #e30613;
+  --hsfl-lightblue: #aaddf9;
 
   --hsfl-foreground: var(--hsfl-black);
   --hsfl-background: var(--hsfl-white);
+  --hsfl-warning: var(--hsfl-red);
+  --hsfl-success: var(--hsfl-purple);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --hsfl-foreground: var(--hsfl-white);
     --hsfl-background: var(--hsfl-black);
+    --hsfl-success: var(--hsfl-lightblue);
   }
 }
 
@@ -213,7 +223,7 @@ nav.user ul a:hover {
 }
 
 aside.alert {
-  background-color: var(--hsfl-red);
+  background-color: var(--hsfl-warning);
   color: var(--hsfl-white);
   padding: 1.125rem 1.225rem;
   margin: -1.2rem 0 3.6rem;
@@ -686,4 +696,12 @@ dl.order-details dd p:first-child {
   dl.order-details .order-comment {
     grid-column-end: span 3;
   }
+}
+
+.alert.failure {
+  color: var(--hsfl-warning);
+}
+
+.alert.success {
+  color: var(--hsfl-success);
 }
