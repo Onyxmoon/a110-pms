@@ -696,6 +696,10 @@ dl.order-details dd p:first-child {
   dl.order-details .order-comment {
     grid-column-end: span 3;
   }
+
+  dl.order-details .order-files {
+    grid-column-end: span 4;
+  }
 }
 
 .alert.failure {
@@ -704,4 +708,8 @@ dl.order-details dd p:first-child {
 
 .alert.success {
   color: var(--hsfl-success);
+}
+
+.ext {
+  font-weight: 200;
 }
