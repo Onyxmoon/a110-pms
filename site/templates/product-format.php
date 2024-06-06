@@ -72,7 +72,7 @@ snippet('layout', slots: true) ?>
             <input type="email" name="email" id="email" required value="<?= $kirby->user()->email() ?>" autocomplete="email" disabled>
           </div>
           <div class="field field--optional">
-            <label for="phone">Telefonnummer</label>
+            <label for="phone">Telefonnummer <span class="optional">(optional)</span></label>
             <input type="tel" name="phone" id="phone" value="<?= isset($data['phone']) ? esc($data['phone']) : null ?>" autocomplete="tel-national" <?= $disabledAttr ?>>
           </div>
           <div class="field">
@@ -105,11 +105,13 @@ snippet('layout', slots: true) ?>
         </div>
         <label for="save-contact-information">Kontaktinformationen für den nächsten Auftrag speichern</label>
       </div>
+      <?php if (!empty($alerts)): ?>
       <div class="alert failure">
         <?php foreach ($alerts as $alertId => $alert) : ?>
         <p><?= $alert ?></p>
         <?php endforeach ?>
       </div>
+      <?php endif ?>
       <button type="submit" name="submit" value="Submit" <?= $disabledAttr ?>>Jetzt bestellen</button>
     </form>
   <?php endif ?>

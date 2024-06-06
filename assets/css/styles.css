@@ -487,13 +487,8 @@ label:first-child {
   font-style: italic;
 }
 
-.field--optional label:first-child::before {
-  content: "(";
-  opacity: 0.4;
-}
-
-.field--optional label:first-child::after {
-  content: ")";
+.field--optional label:first-child .optional {
+  font-weight: 400;
   opacity: 0.4;
 }
 
