@@ -1,0 +1,46 @@
+type: group
+fields:
+  organizationalType:
+    label:
+      en: Organizational type
+      de: Organisationstyp
+    options:
+      - value: workingGroup
+        text:
+          de: Arbeitsgemeinschaft
+          en: Working group
+      - value: department
+        text:
+          de: Abteilung
+          en: Deparment
+      - value: universityDepartment
+        text:
+          de: Fachbereich
+          en: University faculty
+      - value: researchProject
+        text:
+          de: Forschungprojekt
+          en: Research project
+      - value: institute
+        text:
+          de: Institut
+          en: Institute
+      - value: degreeCourse
+        text:
+          de: Studiengang
+          en: Degree course
+      - value: other
+        text:
+          de: Sonstiges
+          en: Other
+    type: select
+  organizationalUnit:
+    type: text
+    label:
+      de: Organisationseinheit
+      en: Organizational unit
+  phone:
+    label:
+      en: Phone
+      de: Telefon
+    type: tel

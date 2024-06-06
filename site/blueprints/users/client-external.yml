@@ -20,6 +20,23 @@ columns:
             label:
               de: Aufträge
               en: Orders
+          headlineContactInformation:
+            type: headline
+            label:
+              de: Gespeicherte Kontaktinformationen
+              en: Saved Contact Information
+          saveable:
+            extends: fields/saveable-contact-information
+            fields:
+              organizationalType:
+                width: 1/2
+                disabled: true
+              organizationalUnit:
+                width: 1/2
+                disabled: true
+              phone:
+                width: 1/2
+                disabled: true
     width: 2/3
   - fields:
       headline-right:

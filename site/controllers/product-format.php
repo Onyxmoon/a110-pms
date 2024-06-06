@@ -15,6 +15,8 @@ return function (Kirby $kirby, Site $site, Page $page) {
   $success = '';
   $data = false;
 
+  $user = $kirby->user();
+
   if ($kirby->request()->is('POST') && get('submit') && !$site->disableOrders()->toBool()) {
     // // check the honeypot
     // if (empty(get('website')) === false) {
@@ -27,8 +29,6 @@ return function (Kirby $kirby, Site $site, Page $page) {
     //   $alerts['exceedMax'] = 'You may only upload 3 files.';
     //   return compact('alerts', 'success');
     // }
-
-    $user = $kirby->user();
 
     // authenticate as almighty
     $kirby->impersonate('kirby', function() use ($kirby, $site, $page, $user, &$alerts, &$success, &$data) {
@@ -130,28 +130,26 @@ return function (Kirby $kirby, Site $site, Page $page) {
               'name' => $site->fullTitle(),
             ]);
 
-            $client = $order->client()->toUser();
             $customerEmail = $kirby->email([
               'template' => 'customer-email',
               'from'     => $from,
-              'to'       => $client,
+              'to'       => $user,
               'subject'  => '[' . $site->title() . '] Druckauftrag ' . $orderId . ' ist eingegangen',
               'data'     => [
-                'name'    => $client->name(),
+                'name'    => $user->name(),
                 'orderId' => $orderId,
               ],
             ]);
 
-            EmailUtils::createMailHistoryPage($customerEmail, $client, $order);
-
+            EmailUtils::createMailHistoryPage($customerEmail, $user, $order);
 
             $kirby->email([
               'template' => 'internal-email',
               'from'     => $from,
               'to'       => $site->email()->value(),
-              'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $client->name(),
+              'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $user->name(),
               'data'     => [
-                'name'    => $client->name(),
+                'name'    => $user->name(),
                 'orderId' => $orderId,
                 'panelUrl' => $order->panel()->url(),
               ],
@@ -166,6 +164,14 @@ return function (Kirby $kirby, Site $site, Page $page) {
           }
         }
 
+        if (get('save-contact-information') === 'on') {
+          $user->update([
+            'phone'              => $data['phone'],
+            'organizationalType' => $data['organizationalType'],
+            'organizationalUnit' => $data['organizationalUnit'],
+          ]);
+        }
+
         if (empty($alerts)) {
           $success = 'Der Druckauftrag wurde erfolgreich aufgenommen. In Kürze folgt eine Bestätigung per E-Mail.';
           $data = false;
@@ -174,6 +180,12 @@ return function (Kirby $kirby, Site $site, Page $page) {
         }
       }
     });
+  } else {
+    $data = [
+      'phone'              => $user?->phone()->value() ?? '',
+      'organizationalType' => $user?->organizationalType()->value() ?? '',
+      'organizationalUnit' => $user?->organizationalUnit()->value() ?? '',
+    ];
   }
 
   return compact('alerts', 'success', 'data');

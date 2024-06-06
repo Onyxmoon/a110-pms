@@ -98,6 +98,13 @@ snippet('layout', slots: true) ?>
           </div>
         </div>
       </fieldset>
+      <div class="field field--checkbox">
+        <div class="checkbox">
+          <input type="checkbox" name="save-contact-information" id="save-contact-information">
+          <div class="checkbox-indicator"></div>
+        </div>
+        <label for="save-contact-information">Kontaktinformationen für den nächsten Auftrag speichern</label>
+      </div>
       <div class="alert failure">
         <?php foreach ($alerts as $alertId => $alert) : ?>
         <p><?= $alert ?></p>

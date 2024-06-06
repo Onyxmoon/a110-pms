@@ -148,51 +148,13 @@ tabs:
             type: users
             required: true
             multiple: false
-          organizationalType:
-            label:
-              en: Organizational type
-              de: Organisationstyp
-            options:
-              - value: workingGroup
-                text:
-                  de: Arbeitsgemeinschaft
-                  en: Working group
-              - value: department
-                text:
-                  de: Abteilung
-                  en: Deparment
-              - value: universityDepartment
-                text:
-                  de: Fachbereich
-                  en: University faculty
-              - value: researchProject
-                text:
-                  de: Forschungprojekt
-                  en: Research project
-              - value: institute
-                text:
-                  de: Institut
-                  en: Institute
-              - value: degreeCourse
-                text:
-                  de: Studiengang
-                  en: Degree course
-              - value: other
-                text:
-                  de: Sonstiges
-                  en: Other
-            type: select
-          organizationalUnit:
-            type: text
-            required: true
-            label:
-              de: Organisationseinheit
-              en: Organizational unit
-          phone:
-            label:
-              en: Phone
-              de: Telefon
-            type: tel
+          saveable:
+            extends: fields/saveable-contact-information
+            fields:
+              organizationalType:
+                required: true
+              organizationalUnit:
+                required: true
           purpose:
             label:
               en: Purpose
@@ -244,4 +206,3 @@ tabs:
             query: page.getRelatedEmails
             status: listed
             search: true
-
