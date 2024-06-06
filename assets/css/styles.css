@@ -713,3 +713,7 @@ dl.order-details dd p:first-child {
 .ext {
   font-weight: 200;
 }
+
+.instructions {
+  font-size: 0.95rem;
+}

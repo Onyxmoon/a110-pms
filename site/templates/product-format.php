@@ -54,6 +54,9 @@ snippet('layout', slots: true) ?>
       </div>
       <div class="field">
         <label for="files">Datei(en)</label>
+        <?php if ($page->printDataInstructions()->isNotEmpty()): ?>
+        <div class="instructions"><?= $page->printDataInstructions()->kt() ?></div>
+        <?php endif ?>
         <input type="file" name="file[]" id="files" multiple required accept="application/pdf" <?= $disabledAttr ?>>
       </div>
       <div class="field">

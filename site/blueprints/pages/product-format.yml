@@ -153,6 +153,15 @@ columns:
             text: "{{ page.title }} – {{ page.designation }} {{ page.format }} ({{ page.grammageValue }} {{ page.grammageUnit }})"
             info: "{{ page.publicDesignation }}"
             multiple: true
+          printDataInstructions:
+            label:
+              de: Anweisungen für Druckdaten
+              en: Print data instructions
+            type: textarea
+            size: small
+            help:
+              de: Dieser Text wird direkt beim Dateiupload angezeigt.
+              en: This text is displayed directly above the file input.
 
 #  format-materials:
 #    sections:
