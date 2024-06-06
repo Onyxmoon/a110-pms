@@ -1,4 +1,4 @@
-<?php if (!$page->client()->toUser()->is($kirby->user()) && !$kirby->user()->isAdmin()): ?>
+<?php if (!$page->belongsToUser() && !$kirby->user()->isAdmin()): ?>
   <?php
   $kirby->response()->code(404);
   echo $site->errorPage()->render();

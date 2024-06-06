@@ -2,6 +2,7 @@
 
 use Kirby\Cms\Page;
 use Kirby\Cms\Pages;
+use Kirby\Cms\User;
 
 class OrderPage extends Page
 {
@@ -22,5 +23,16 @@ class OrderPage extends Page
       return kirby()->site()->find($parent)->childrenAndDrafts()->filter(function ($child) {
           return $child->reference()->toPages()->has($this);
       });
+  }
+
+  public function belongsToUser(User|null $user = null): bool
+  {
+    $user = $user ?? $this->kirby()->user();
+
+    if ($user) {
+      return $this->client()->toUser()->is($user);
+    }
+
+    return false;
   }
 }
