@@ -3,6 +3,8 @@
 :root {
   --hsfl-black: #000;
   --hsfl-white: #fff;
+  --hsfl-black-100: rgba(0, 0, 0, 0.1);
+  --hsfl-white-100: rgba(255, 255, 255, 0.1);
 
   --hsfl-blue: #2c2f88;
   --hsfl-purple: #6b3e91;
@@ -13,6 +15,7 @@
   --hsfl-lightblue: #aaddf9;
 
   --hsfl-foreground: var(--hsfl-black);
+  --hsfl-foreground-100: var(--hsfl-black-100);
   --hsfl-background: var(--hsfl-white);
   --hsfl-warning: var(--hsfl-red);
   --hsfl-success: var(--hsfl-purple);
@@ -21,6 +24,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --hsfl-foreground: var(--hsfl-white);
+    --hsfl-foreground-100: var(--hsfl-white-100);
     --hsfl-background: var(--hsfl-black);
     --hsfl-success: var(--hsfl-lightblue);
   }
@@ -720,4 +724,11 @@ dl.order-details dd p:first-child {
 
 .instructions {
   font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cargan", sans-serif;
+  background: var(--hsfl-foreground-100);
+  padding: 0 0.2em;
+  letter-spacing: 0.025em;
 }
