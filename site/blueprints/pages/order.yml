@@ -117,8 +117,8 @@ tabs:
               quantity:
                 width: 1/2
                 label:
-                  en: Quantity
-                  de: Menge
+                  en: Number of Copies
+                  de: Auflage
                 type: number
                 required: true
                 min: 1

@@ -29,7 +29,7 @@
         <dd><?php if ($material = $page->material()->toPage()): ?><a href="<?= $material->url() ?>"><?= $material->fullName() ?></a><?php else: ?>—<?php endif ?></dd>
       </div>
       <div class="order-quantity">
-        <dt>Menge</dt>
+        <dt>Auflage</dt>
         <dd><?= $page->quantity() ?></dd>
       </div>
       <div class="order-comment">

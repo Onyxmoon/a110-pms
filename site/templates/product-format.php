@@ -49,7 +49,7 @@ snippet('layout', slots: true) ?>
       </fieldset>
       <?php endif ?>
       <div class="field">
-        <label for="quantity">Menge</label>
+        <label for="quantity">Auflage</label>
         <input type="number" name="quantity" id="quantity" value="<?= isset($data['quantity']) ? esc($data['quantity']) : '1' ?>" min="1" required <?= $disabledAttr ?>>
       </div>
       <div class="field">
