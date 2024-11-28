@@ -63,9 +63,21 @@ return [
         },
         'page.update:after' => function (Page $newPage, Page $oldPage) {
             #region Order update
-            if (kirby()->site()->mailSendingEnabled()->toBool() && $newPage->intendedTemplate()->name() === 'order') {
-                // Mail notification: Order status changed
-                if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
+            // Mail notification: Order status changed
+            if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
+                // Insert account that processes the order once the order is processed
+                if (
+                    $oldPage->orderStatus()->value() === 'pending' &&
+                    $newPage->orderStatus()->value() === 'inProgress' &&
+                    $newPage->processedBy()->isEmpty()
+                ) {
+                    $newPage->update([
+                        'processedBy' => kirby()->user()->id(),
+                    ]);
+                }
+
+                // Send update email
+                if (kirby()->site()->mailSendingEnabled()->toBool() && $newPage->intendedTemplate()->name() === 'order') {
                     $client = $newPage->client()->toUser();
                     $newStatus = $newPage->orderStatus()->value();
                     $oldStatus = $oldPage->orderStatus()->value();

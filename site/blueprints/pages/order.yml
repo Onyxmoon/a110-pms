@@ -83,6 +83,12 @@ tabs:
                       de: Storniert
                       en: Canceled
                     icon: cancel
+              processedBy:
+                label:
+                  en: Processed by
+                  de: Bearbeitet von
+                type: users
+                multiple: true
               format:
                 width: 1/2
                 label:
