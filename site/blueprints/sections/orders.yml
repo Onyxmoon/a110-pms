@@ -34,3 +34,8 @@ columns:
       en: Material
     width: 1/4
     value: "{{ page.material.toPage.fullName }}"
+  client:
+    label:
+      de: Auftragsperson
+      en: Client
+    width: 1/7
