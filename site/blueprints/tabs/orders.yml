@@ -30,7 +30,7 @@ columns:
         label:
           de: Abholbereite Aufträge
           en: Ready for pickup
-        sortBy: date desc title asc
+        sortBy: timestamp desc title asc
   - sections:
       spacer:
         type: fields
