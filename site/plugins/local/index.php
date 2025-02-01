@@ -20,7 +20,11 @@ Kirby::plugin('a110/local', [
 	'siteMethods' => [
 		'fullTitle' => function () {
 			return $this->title() . ' ' . $this->claimSeparator() . ' ' . $this->claim();
-		}
+		},
+        'ordersByCurrentUser' => function () {
+            $user = basename($_SERVER['HTTP_REFERER']) === 'account' ? kirby()->user() : kirby()->user(basename($_SERVER['HTTP_REFERER']));
+            return site()->find('orders')->childrenAndDrafts()->filter(fn($p) => ($p->client()->isNotEmpty() && $p->client()->toUser() === $user));
+        }
 	],
 	'pagesMethods' => [
 		'join' => function (string $separator = ', ', string $field = 'title', bool $reverse = false) {

@@ -12,14 +12,47 @@ permissions:
 
 columns:
   - sections:
-      fields-left:
+      fields-left-1:
         type: fields
         fields:
-          headline-left:
+          headline-orders:
             type: headline
             label:
               de: Aufträge
               en: Orders
+      pendingSection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "pending")
+        label:
+          de: Offene Aufträge
+          en: Pending orders
+      inProgressSection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "inProgress")
+        label:
+          de: Aufträge in Produktion
+          en: Orders in production
+      readySection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "ready")
+        label:
+          de: Abholbereite Aufträge
+          en: Ready for pickup
+        sortBy: timestamp desc title asc
+      collectedSection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "collected")
+        label:
+          de: Abgeschlossene Aufträge
+          en: Picked up and completed orders
+        sortBy: timestamp desc title asc
+      fields-left-2:
+        type: fields
+        fields:
           headlineContactInformation:
             type: headline
             label:
