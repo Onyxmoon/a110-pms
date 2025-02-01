@@ -46,7 +46,7 @@ columns:
         label:
           de: Abgeschlossene Aufträge
           en: Picked up and completed orders
-        sortBy: date desc title asc
+        sortBy: timestamp desc title asc
   - sections:
       cancelledSection:
         extends: sections/orders
@@ -56,4 +56,4 @@ columns:
         label:
           de: Stornierte Aufträge
           en: Cancelled orders
-        sortBy: date desc title asc
+        sortBy: timestamp desc title asc
