@@ -8,7 +8,7 @@ use Kirby\Toolkit\Date;
 use Kirby\Toolkit\V;
 use Kirby\Uuid\Uuid;
 
-const STUDIP_URL = 'https://elearning.hs-flensburg.de/api.php/user';
+const STUDIP_URL = 'https://elearning.hs-flensburg.de/jsonapi.php/v1/users/me';
 
 return function (Kirby $kirby) {
     if ($kirby->user()) {
@@ -40,31 +40,31 @@ return function (Kirby $kirby) {
                         $sessionOptions = ['long' => $long];
                         $kirby->impersonate('kirby');
 
-                        $hsflData = $response->json();
+                        $hsflData = $response->json()['data'];
 
                         // Check if user exists by mail or username
                         $existingUser = $kirby->users()->filter(function (User $user) use ($hsflData, $username) {
-                            return $user->email() === $hsflData['email']
+                            return $user->email() === $hsflData['attributes']['email']
                                 || $user->hsfl()->value() === $username;
                         })->first();
 
                         // user exists: update user and login
                         if ($existingUser) {
                             // Update user
-                            if (!empty($hsflData['email'])) {
-                                $existingUser->changeEmail($hsflData['email']);
+                            if (!empty($hsflData['attributes']['email'])) {
+                                $existingUser->changeEmail($hsflData['attributes']['email']);
                             } else {
-                                $existingUser->changeEmail(generateFallbackMail($hsflData['perms'], $username));
+                                $existingUser->changeEmail(generateFallbackMail($hsflData['attributes']['permission'], $username));
                             }
                             $existingUser->changeName(sprintf("%s %s",
-                                $hsflData['name']['given'],
-                                $hsflData['name']['family']));
+                                $hsflData['attributes']['given-name'],
+                                $hsflData['attributes']['family-name']));
                             $existingUser->update([
                                 'hsfl' => $username,
-                                'lastLogin' => Date::now()->toString()
+                                'lastlogin' => Date::now()->toString('datetime', false)
                             ]);
-                            if (!empty($hsflData['avatar_original'])) {
-                                updateUserAvatar($existingUser, $hsflData['avatar_original']);
+                            if (!empty($hsflData['meta']['avatar']['original'])) {
+                                updateUserAvatar($existingUser, $hsflData['meta']['avatar']['original']);
                             }
 
                             // login user passwordless
@@ -72,11 +72,11 @@ return function (Kirby $kirby) {
                         } else {
                             // user does not exist: create the user and login
                             $user = $kirby->users()->create([
-                                'email' => $hsflData['email'],
+                                'email' => $hsflData['attributes']['email'],
                                 'role' => 'client',
                                 'language' => 'de',
-                                'name' => sprintf("%s %s", $hsflData['name']['given'],
-                                    $hsflData['name']['family']),
+                                'name' => sprintf("%s %s", $hsflData['attributes']['given-name'],
+                                    $hsflData['attributes']['family-name']),
                                 'password' => Uuid::generate(),
                                 'content'   => [
                                     'hsfl' => $username,
@@ -127,9 +127,12 @@ function updateUserAvatar(User $user, string $url): void
 
     try {
         $response = Remote::get($url);
+        error_log("Response: " . $response->code());
+        error_log("Response: " . $response->code());
         if ($response->code() === 200) {
-            $extension = mime2ext($response->headers()['Content-Type']);
+            $extension = "webp";
             $path = sprintf("%s/%s/profile.%s", kirby()->root(), 'tmp', $extension);
+            error_log("Path: " . $path);
             F::write($path, $response->content());
             $user->createFile([
                 'filename' => "profile.$extension",
@@ -139,7 +142,7 @@ function updateUserAvatar(User $user, string $url): void
             F::remove($path);
         }
     } catch (Exception $e) {
-
+        error_log("Error: " . $e->getMessage());
     }
 }
 
@@ -300,6 +303,7 @@ function mime2ext($mime) {
         'audio/wav'                                                                 => 'wav',
         'application/wbxml'                                                         => 'wbxml',
         'video/webm'                                                                => 'webm',
+        'image/webp'                                                                => 'webp',
         'audio/x-ms-wma'                                                            => 'wma',
         'application/wmlc'                                                          => 'wmlc',
         'video/x-ms-wmv'                                                            => 'wmv',
