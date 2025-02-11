@@ -1,9 +1,7 @@
 <?php
 
-use A110\Email\EmailUtils;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
-use Kirby\Cms\User;
 use Kirby\Http\Route;
 use Kirby\Toolkit\Date;
 use Kirby\Uuid\Uuid;
@@ -61,57 +59,17 @@ return [
             }
             #endregion
         },
-        'page.update:after' => function (Page $newPage, Page $oldPage) {
-            #region Order update
-            // Mail notification: Order status changed
-            if ($newPage->orderStatus()->value() != $oldPage->orderStatus()->value()) {
-                // Insert account that processes the order once the order is processed
-                if (
-                    $oldPage->orderStatus()->value() === 'pending' &&
-                    $newPage->orderStatus()->value() === 'inProgress' &&
-                    $newPage->processedBy()->isEmpty()
-                ) {
-                    $newPage->update([
-                        'processedBy' => kirby()->user()->id(),
-                    ]);
-                }
-
-                // Send update email
-                if (kirby()->site()->mailSendingEnabled()->toBool() && $newPage->intendedTemplate()->name() === 'order') {
-                    $client = $newPage->client()->toUser();
-                    $newStatus = $newPage->orderStatus()->value();
-                    $oldStatus = $oldPage->orderStatus()->value();
-                    $newStatusLabel = $newPage->blueprint()->field('orderStatus')['options'][$newStatus]['text']['de'] ?? $newStatus;
-
-                    $from = new User([
-                        'email' => site()->email()->value(),
-                        'name' => site()->fullTitle(),
-                    ]);
-
-                    try {
-                        $email = kirby()->email([
-                            'template' => 'customer-email-status-update',
-                            'from'     => $from,
-                            'to'       => $client,
-                            'subject'  => '[' . site()->title() . '] Druckauftrag '
-                                . $newPage->title() . ' – ' . $newStatusLabel,
-                            'data'     => [
-                                'name' => $client->name(),
-                                'newStatus'    => $newStatus,
-                                'newStatusLabel' => $newStatusLabel,
-                                'oldStatus' => $oldStatus,
-                                'orderId' => $newPage->title(),
-                                'orderURL' => $newPage->url(),
-                            ],
-                        ]);
-
-                        EmailUtils::createMailHistoryPage($email, $client, $newPage);
-                    } catch (Exception $e) {
-
-                    }
-                }
+        'page.update:after' => function (Page $newPage, Page $oldPage)   {
+            // Insert account that processes the order once the order is processed
+            if (
+                $oldPage->orderStatus()->value() === 'pending' &&
+                $newPage->orderStatus()->value() === 'inProgress' &&
+                $newPage->processedBy()->isEmpty()
+            ) {
+                $newPage->update([
+                    'processedBy' => kirby()->user()->id(),
+                ]);
             }
-            #endregion
         }
     ],
     'routes' => [
