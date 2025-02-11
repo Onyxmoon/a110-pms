@@ -42,7 +42,14 @@
         /** @var Kirby\Cms\File $file */
         $fileNameInfo = pathinfo($file->originalName()->esc());
         ?>
-        <dd><a href="<?= $file->url() ?>"><?= $fileNameInfo['filename'] ?><span class="ext"><?= $fileNameInfo['extension'] ? '.' . $fileNameInfo['extension'] : '' ?></span></a></dd>
+          <dd>
+            <a href="<?= $file->url() ?>">
+              <?= $fileNameInfo['filename'] ?? 'Unbenannt' ?>
+              <span class="ext">
+                <?= isset($fileNameInfo['extension']) ? '.' . $fileNameInfo['extension'] : '' ?>
+            </span>
+            </a>
+          </dd>
         <?php endforeach ?>
       </div>
     </dl>
