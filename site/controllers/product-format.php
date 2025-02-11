@@ -1,6 +1,6 @@
 <?php
 
-use A110\Email\EmailUtils;
+use A110\LocalEmail\EmailUtils;
 use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
@@ -130,31 +130,46 @@ return function (Kirby $kirby, Site $site, Page $page) {
               'name' => $site->fullTitle(),
             ]);
 
-            $customerEmail = $kirby->email([
-              'template' => 'customer-email',
-              'from'     => $from,
-              'to'       => $user,
-              'subject'  => '[' . $site->title() . '] Druckauftrag ' . $orderId . ' ist eingegangen',
-              'data'     => [
-                'name'    => $user->name(),
-                'orderId' => $orderId,
-              ],
-            ]);
+            // Customer mail
+              if ($site->emailOrderIncomingToClientEnabled()->toBool()) {
+                  EmailUtils::send(
+                      $from,
+                      $user,
+                      kirby()->site()->emailOrderIncomingToClientSubject()->text(),
+                      kirby()->site()->emailTemplateOrderIncomingToClient()->kirbytext(),
+                      kirby()->site()->emailTemplateSignatureToClient()->kirbytext(),
+                      [
+                          'clientName' => $user->name(),
+                          'newStatus' => 'pending',
+                          'oldStatus' => 'pending',
+                          'orderId' => $orderId,
+                          'orderURL' => $order->url(),
+                      ],
+                      $order
+                  );
+              }
 
-            EmailUtils::createMailHistoryPage($customerEmail, $user, $order);
-
-            $kirby->email([
-              'template' => 'internal-email',
-              'from'     => $from,
-              'to'       => $site->email()->value(),
-              'subject'  => 'Neuer Druckauftrag ' . $orderId . ' von ' . $user->name(),
-              'data'     => [
-                'name'    => $user->name(),
-                'orderId' => $orderId,
-                'panelUrl' => $order->panel()->url(),
-              ],
-            ]);
-
+              // Internal mail
+              if ($site->emailOrderIncomingToInternalEnabled()->toBool()) {
+                  $recipients = $site->mailInternalRecipients()->toUsers();
+                  foreach ($recipients as $recipient) {
+                      EmailUtils::send(
+                          $from,
+                          $recipient,
+                          kirby()->site()->emailOrderIncomingToInternalSubject()->text(),
+                          kirby()->site()->emailTemplateOrderIncomingToInternal()->kirbytext(),
+                          kirby()->site()->emailTemplateSignatureToInternal()->kirbytext(),
+                          [
+                              'clientName' => $user->name(),
+                              'newStatus' => 'pending',
+                              'oldStatus' => 'pending',
+                              'orderId' => $orderId,
+                              'orderURL' => $order->panel()->url(),
+                          ],
+                          $order
+                      );
+                  }
+              }
           } catch (Exception $error) {
             if (option('debug')) {
               $alerts['email'] = $error->getMessage();

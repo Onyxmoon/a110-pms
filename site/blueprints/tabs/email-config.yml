@@ -1,0 +1,383 @@
+label:
+  de: E-Mails
+  en: E-Mails
+icon: email
+columns:
+  emailOverview:
+    width: 1/1
+    sections:
+      emailSection:
+        extends: sections/emails
+        status: listed
+        search: true
+  emailSettings:
+    width: 1/1
+    sections:
+      emailSettingsSection:
+        type: fields
+        fields:
+          emailSettingsHeadline:
+            type: headline
+            label:
+              de: Konfiguration des Versands von E-Mails
+              en: Configuring the sending of e-mails
+          emailTransportInfo:
+            label:
+              de: Einstellungen für den E-Mail-Transport
+              en: Settings for e-mail transport
+            type: info
+            theme: none
+            text:
+              de: |
+                Emails werden standardmäßig über den PHP Mailer versendet.
+                Dies kann in einer (link: https://getkirby.com/docs/guide/emails#transport-configuration target: _blank text: Konfigurationsdatei) angepasst werden.
+              en: |
+                Emails are sent via the PHP mailer by default.
+                This can be customized in a (link: https://getkirby.com/docs/guide/emails#transport-configuration target: _blank text: configuration file).
+          email:
+            label:
+              de: Ausgehende E-Mail-Adresse
+              en: Outgoing e-mail address
+            type: email
+            width: 1/2
+            help:
+              de: Sofern eine Transportkonfiguration mit einem bestehenden Mailpostfach verwendet wird, sollte diese konfigurierte E-Mail-Adresse Nachrichten über den konfigurierten Server versenden dürfen.
+              en: If a transport configuration with an existing mailbox is used, this configured e-mail address should be allowed to send messages via the configured server.
+            required: true
+          mailSendingEnabled:
+            type: toggle
+            width: 1/2
+            label:
+              de: Automatisch E-Mails versenden
+              en: Send automatic e-mails
+            text:
+              - de: Deaktiviert
+                en: Disabled
+              - de: Aktiviert
+                en: Enabled
+            help:
+              de: Aktiviert den automatischen Versand von E-Mails. Eine dedizierte Konfiguration der einzelnen Nachrichten ist nachfolgend möglich.
+              en: Activates the automatic sending of e-mails. A dedicated configuration of the individual messages is possible below.
+          mailInternalRecipients:
+            type: users
+            width: 1/1
+            label:
+              de: Empfangsziele (Accounts) für interne E-Mails
+              en: Destinations (accounts) for internal e-mails
+            help:
+              de: Die gelisteten Accounts dienen als Empfangsziel für automatische E-Mails für interne Benachrichtigungen
+              en: The listed accounts serve as the destination for automatic e-mails for internal notifications
+  emailTemplates:
+    width: 1/1
+    sections:
+      emailTemplatesSection:
+        type: fields
+        fields:
+          emailTemplatesHeadline:
+            type: headline
+            label:
+              de: Konfiguration und Textvorlagen für automatische E-Mails
+              en: Configuration and text templates for automatic emails
+          emailOrderIncomingInfo:
+            label:
+              de: Konfiguration und Inhalte für eingehende Bestellungen
+              en: Configuration and content for incoming orders
+            type: info
+            theme: passive
+            text:
+              de: Diese Benachrichtung informiert interne Ziele oder das Klientel über den erfolgreichen Bestelleingang.
+              en: This notification informs internal targets or clientele of the successful receipt of an order.
+          emailOrderIncomingToClientEnabled:
+            type: toggle
+            width: 1/2
+            label:
+              de: Eingehende Bestellungen → Intern
+              en: Incoming orders → Internal
+            text:
+              - de: Versand deaktiviert
+                en: Dispatch disabled
+              - de: Versand aktiviert
+                en: Dispatch enabled
+            help:
+              de: Benachrichtigung über erfolgreich eingegangene Bestellung an interne Empfangsziele
+              en: Notification of successfully received orders to internal receiving destinations
+          emailOrderIncomingToInternalEnabled:
+            type: toggle
+            width: 1/2
+            label:
+              de: Eingehende Bestellungen → Klientel
+              en: Incoming orders → Clientele
+            text:
+              - de: Versand deaktiviert
+                en: Dispatch disabled
+              - de: Versand aktiviert
+                en: Dispatch enabled
+            help:
+              de: Benachrichtigung über erfolgreich eingegangene Bestellung an das Klientel
+              en: Notification of successfully received order to the ordering account
+          emailOrderIncomingToInternalSubject:
+            type: text
+            width: 1/2
+            label:
+              de: >
+                Betreff → Intern
+              en: >
+                Subject → Internal
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
+          emailOrderIncomingToClientSubject:
+            type: text
+            width: 1/2
+            label:
+              de: >
+                Betreff → Klientel
+              en: >
+                Subject → Clientele
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
+          emailTemplateOrderIncomingToInternal:
+            label:
+              de: Inhalt für eingehende Bestellung → Intern
+              en: Content
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailTemplateOrderIncomingToClient:
+            label:
+              de: Inhalt für eingehende Bestellung → Klientel
+              en: Content
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          lineA:
+            type: line
+          emailOrderOrderStateChangedInfo:
+            label:
+              de: Konfiguration und Inhalte für Änderungen des Bestellstatus
+              en: Configuration and content for order status changes
+            type: info
+            theme: passive
+            text:
+              de: Diese Benachrichtung informiert interne Ziele oder das Klientel über Änderungen des Bestellstaus. Jeder Bestellstatus kann folgend mit einem dedizierten Text versehen werden.
+              en: This notification informs internal targets or the clientele about changes to the order backlog. Each order status can then be provided with a dedicated text.
+          emailOrderStateChangedToInternalEnabled:
+            type: toggle
+            width: 1/2
+            label:
+              de: >
+                Neuer Bestellstatus → Intern
+              en: >
+                New order status → Internal
+            text:
+              - de: Versand deaktiviert
+                en: Dispatch disabled
+              - de: Versand aktiviert
+                en: Dispatch enabled
+            help:
+              de: Benachrichtigung über Änderung des Bestellstatus an das Klientel
+              en: Notification of changes to the order status to the ordering account
+          emailOrderStateChangedToClientEnabled:
+            type: toggle
+            width: 1/2
+            label:
+              de: >
+                Neuer Bestellstatus → Klientel
+              en: >
+                New order status → Clientele
+            text:
+              - de: Versand deaktiviert
+                en: Dispatch disabled
+              - de: Versand aktiviert
+                en: Dispatch enabled
+            help:
+              de: Benachrichtigung über Änderung des Bestellstatus an interne Empfangsziele
+              en: Notification of order status changes to internal receiving destinations
+          emailOrderStateChangedToInternalSubject:
+            type: text
+            width: 1/2
+            label:
+              de: >
+                Betreff → Intern
+              en: >
+                Subject → Internal
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailOrderStateChangedToClientSubject:
+            type: text
+            width: 1/2
+            label:
+              de: >
+                Betreff → Klientel
+              en: >
+                Subject → Clientele
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          gapA:
+            type: gap
+          gapB:
+            type: gap
+          emailOrderStateInProgressToInternalTemplate:
+            label:
+              de: Inhalt für Status »In Produktion« → Intern
+              en: Content for status »In production« → Internal
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailOrderStateInProgressToClientTemplate:
+            label:
+              de: Inhalt für Status »In Produktion« → Klientel
+              en: Content for status »In production« → Clientele
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          gapC:
+            type: gap
+          emailOrderStateReadyToInternalTemplate:
+            label:
+              de: Inhalt für Status »Abholbereit« → Intern
+              en: Content for status »Ready for collection« → Internal
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailOrderStateReadyToClientTemplate:
+            label:
+              de: Inhalt für Status »Abholbereit« → Klientel
+              en: Content for status »Ready for collection« → Clientele
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          gapD:
+            type: gap
+          emailOrderStateCollectedToInternalTemplate:
+            label:
+              de: Inhalt für Status »Abgeholt« → Intern
+              en: Content for status »Collected« → Internal
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailOrderStateCollectedToClientTemplate:
+            label:
+              de: Inhalt für Status »Abgeholt« → Klientel
+              en: Content for status »Collected« → Clientele
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          gapE:
+            type: gap
+          emailOrderStateCancelledToInternalTemplate:
+            label:
+              de: Inhalt für Status »Storniert« → Intern
+              en: Content for status »Cancelled« → Internal
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailOrderStateCancelledToClientTemplate:
+            label:
+              de: Inhalt für Status »Storniert« → Klientel
+              en: Content for status »Cancelled« → Clientele
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          gapF:
+            type: gap
+          emailOrderStatePendingToInternalTemplate:
+            label:
+              de: Inhalt für Status »Offen« → Intern
+              en: Content for status »Pending« → Internal
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Diese Nachricht wird ausschließlich beim Zurückstellen von einem anderen Status versendet.<br>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                This message is only sent when you subsequently reset from a different status.<br>
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          emailOrderStatePendingToClientTemplate:
+            label:
+              de: Inhalt für Status »Offen« → Klientel
+              en: Content for status »Pending« → Clientele
+            type: textarea
+            width: 1/2
+            help:
+              de: >
+                Diese Nachricht wird ausschließlich beim Zurückstellen von einem anderen Status versendet.<br>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+              en: >
+                This message is only sent when you subsequently reset from a different status.<br>
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+          lineC:
+            type: line
+          emailFooterInfo:
+            label:
+              de: Konfiguration und Inhalte für die E-Mail-Signatur
+              en: Configuration and content for the e-mail signature
+            type: info
+            theme: passive
+            text:
+              de: Diese Signatur wird bei allen E-Mails als Footer angefügt.
+              en: This signature is added as a footer to all e-mails.
+          emailTemplateSignatureToInternal:
+            label:
+              de: Signatur → Intern
+              en: Content
+            type: textarea
+            width: 1/2
+          emailTemplateSignatureToClient:
+            label:
+              de: Signatur → Klientel
+              en: Content
+            type: textarea
+            width: 1/2

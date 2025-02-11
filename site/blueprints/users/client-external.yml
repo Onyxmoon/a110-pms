@@ -77,12 +77,6 @@ columns:
         label:
           de: Informationen
           en: Information
-      hsfl-info:
-        type: info
-        text: '{{ user.hsfl }}'
-        label:
-          de: Hochschul-Account
-          en: University account
       hsfl:
         type: hidden
       lastLogin:
