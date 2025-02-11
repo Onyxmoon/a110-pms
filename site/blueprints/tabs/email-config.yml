@@ -149,9 +149,9 @@ columns:
             width: 1/2
             help:
               de: >
-                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
               en: >
-                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
           emailTemplateOrderIncomingToClient:
             label:
               de: Inhalt für eingehende Bestellung → Klientel
@@ -160,9 +160,9 @@ columns:
             width: 1/2
             help:
               de: >
-                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
               en: >
-                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
           lineA:
             type: line
           emailOrderOrderStateChangedInfo:
