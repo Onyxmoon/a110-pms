@@ -40,7 +40,7 @@
         <dt>Dateien</dt>
         <?php foreach ($page->files()->template('upload') as $file):
         /** @var Kirby\Cms\File $file */
-        $fileNameInfo = pathinfo($file->originalName()->esc());
+        $fileNameInfo = pathinfo($file->filename());
         ?>
           <dd>
             <a href="<?= $file->url() ?>">
