@@ -109,13 +109,13 @@ return function (Kirby $kirby, Site $site, Page $page) {
                         }
 
                         $name = crc32($upload['name'] . microtime()) . '_' . $upload['name'];
-                        $order->createFile([
+                        $file = $order->createFile([
                             'source' => $upload['tmp_name'],
                             'filename' => $name,
                             'template' => 'upload'
                         ]);
 
-                        $order->update([
+                        $file->update([
                             'date' => date('c'),
                             'originalName' => $upload['name'],
                         ]);
