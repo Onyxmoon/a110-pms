@@ -31,6 +31,8 @@ class EmailUtils
      */
     public static function send(User $from, User $to, string $subjectTemplate, string $bodyTemplate, string $signatureTemplate = null, array $params = [], Page $reference = null, Page $parent = null): bool {
         $kirby = kirby();
+
+        $params = self::cleanParams($params);
         $subject = Str::template($subjectTemplate, $params);
         $body = Str::template($bodyTemplate, $params);
 
@@ -90,4 +92,23 @@ class EmailUtils
         });
         return null;
     }
+
+    private static function cleanParams(array $params): array {
+        $baseURL = site()->url();
+
+        return array_map(function ($value) use ($baseURL) {
+            if (is_object($value) && method_exists($value, '__toString')) {
+                $value = (string) $value;
+            }
+
+            if (is_string($value) && Str::startsWith($value, $baseURL . "/")) {
+                return substr($value, strlen($baseURL . "/"));
+            }
+
+            return $value;
+        }, $params);
+    }
+
+
+
 }
