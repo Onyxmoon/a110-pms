@@ -82,7 +82,6 @@
       font-family: 'Cargan', 'Palatino Linotype', Georgia, serif;
       font-size: 16px;
       line-height: 1.3;
-      background-color: #f4f5f6;
       margin: 0;
       padding: 0;
     }
