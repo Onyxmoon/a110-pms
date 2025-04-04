@@ -167,7 +167,9 @@ return function (Kirby $kirby, Site $site, Page $page) {
                                         'orderId' => $orderId,
                                         'orderURL' => $order->panel()->url(),
                                     ],
-                                    $order
+                                    $order,
+                                    null,
+                                    $user
                                 );
                             }
                         }

@@ -26,10 +26,11 @@ class EmailUtils
      * @param array $params for replacing in templates
      * @param Page|null $reference
      * @param Page|null $parent
+     * @param User|null $replyTo
      * @return bool
      * @throws Throwable
      */
-    public static function send(User $from, User $to, string $subjectTemplate, string $bodyTemplate, string $signatureTemplate = null, array $params = [], Page $reference = null, Page $parent = null): bool {
+    public static function send(User $from, User $to, string $subjectTemplate, string $bodyTemplate, string $signatureTemplate = null, array $params = [], Page $reference = null, Page $parent = null, User $replyTo = null): bool {
         $kirby = kirby();
 
         $params = self::cleanParams($params);
@@ -44,6 +45,7 @@ class EmailUtils
             'template' => 'default-email',
             'from' => $from,
             'to' => $to,
+            'replyTo' => $replyTo,
             'subject' => '[' . site()->title() . '] ' . $subject,
             'data' => [
                 'body' => $body
