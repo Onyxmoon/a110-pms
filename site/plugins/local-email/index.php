@@ -56,6 +56,7 @@ Kirby::plugin('a110/local-email', [
                                         'oldStatus' => $oldStatusLabel,
                                         'orderId' => $newPage->title(),
                                         'orderURL' => $newPage->url(),
+                                        'orderProduct' => $newPage->format()->toPage()->fullName(),
                                     ],
                                     $newPage
                                 );
@@ -87,6 +88,7 @@ Kirby::plugin('a110/local-email', [
                                     'oldStatus' => $oldStatusLabel,
                                     'orderId' => $newPage->title(),
                                     'orderURL' => $newPage->url(),
+                                    'orderProduct' => $newPage->format()->toPage()->fullName(),
                                 ],
                                 $newPage
                             );

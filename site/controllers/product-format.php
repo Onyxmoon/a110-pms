@@ -145,6 +145,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
                                     'oldStatus' => 'pending',
                                     'orderId' => $orderId,
                                     'orderURL' => $order->url(),
+                                    'orderProduct' => $order->format()->toPage()->fullName(),
                                 ],
                                 $order
                             );
@@ -166,6 +167,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
                                         'oldStatus' => 'pending',
                                         'orderId' => $orderId,
                                         'orderURL' => $order->panel()->url(),
+                                        'orderProduct' => $order->format()->toPage()->fullName(),
                                     ],
                                     $order,
                                     null,
