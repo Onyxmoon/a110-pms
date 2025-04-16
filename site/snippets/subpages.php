@@ -1,4 +1,4 @@
-<section class="subpages">
+<section class="subpages <?= ($disabled ?? false) ? 'disabled' : '' ?>">
   <?php if (isset($title)): ?>
     <h2 class="sr-only"><?= $title ?></h2>
   <?php endif ?>

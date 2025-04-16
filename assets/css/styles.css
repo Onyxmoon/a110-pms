@@ -318,6 +318,17 @@ section.subpages ul li a .description {
   line-height: 1.35;
 }
 
+section.subpages.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+
+section.subpages.disabled a {
+  cursor: default;
+  text-decoration: none;
+}
+
 button,
 input,
 textarea {
