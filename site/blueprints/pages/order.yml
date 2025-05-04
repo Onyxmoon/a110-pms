@@ -24,6 +24,10 @@ status:
       de: Aktiv
       en: Active
 
+buttons:
+  preview: true
+  settings: true
+
 tabs:
   orderOverview:
     label:
@@ -133,6 +137,23 @@ tabs:
           comment:
             type: fields
             fields:
+              downloadFiles:
+                type: janitor
+                label:
+                  en: Download all files
+                  de: Alle Dateien herunterladen
+                icon: archive
+                command: download-files
+                cooldown: 5000
+                progress:
+                  en: Preparing download…
+                  de: Download vorbereiten…
+                success:
+                  en: Download starting…
+                  de: Download startet…
+                error:
+                  en: No files available
+                  de: Keine Dateien vorhanden
               comment:
                 label:
                   en: Comment
