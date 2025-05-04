@@ -28,7 +28,7 @@ return [
             $file = $files->first();
             janitor()->data($cli->arg('command'), [
                 'status' => 200,
-                'message' => 'Eine Datei gefunden – wird direkt geladen.',
+                'message' => 'Einzeldatei – Direkter Download.',
                 'download' => $file->url(),
             ]);
             return;
@@ -47,7 +47,7 @@ return [
         // ZIP-Datei erzeugen
         $zip = new ZipArchive();
         if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-            $cli->error('ZIP konnte nicht erstellt werden.');
+            $cli->error('Archiv konnte nicht erstellt werden.');
             return;
         }
 
@@ -59,7 +59,7 @@ return [
 
         janitor()->data($cli->arg('command'), [
             'status' => 200,
-            'message' => 'ZIP mit ' . $files->count() . ' Dateien erstellt.',
+            'message' => 'Archiv mit ' . $files->count() . ' Dateien bereitgestellt.',
             'download' => url('media/tmp/' . $filename),
         ]);
     }
