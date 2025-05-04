@@ -80,11 +80,11 @@ class EmailUtils
                 'isDraft' => false,
                 'content' => [
                     'title' => $emailId,
-                    'recipient' => array($recipient->uuid()),
+                    'recipient' => $recipient->uuid(),
                     'sentDate' => Date::now(),
-                    'reference' => array($reference->uuid()),
+                    'reference' => $reference->uuid(),
                     'subject' => $email->subject(),
-                    'body' =>  $email->body()->html() ?? $email->body()->text(),
+                    'body' => $email->body()->html() ?? $email->body()->text(),
                 ]
             ]);
 

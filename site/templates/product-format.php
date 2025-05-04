@@ -35,7 +35,7 @@ snippet('layout', slots: true) ?>
         <?php foreach ($materials as $material): ?>
         <div class="field field--radio">
           <div class="radio">
-            <input type="radio" name="material" id="material-<?= $material->uuid() ?>" value="<?= $material->uuid() ?>" <?= e(isset($data['material']) ? $data['material'] == $material->uuid() : $materials->first() == $material, 'checked') ?> <?= $disabledAttr ?>>
+            <input type="radio" name="material" id="material-<?= $material->uuid() ?>" value="<?= $material->uuid() ?>" <?= e(($data['material'] ?? $materials->first()?->uuid()->toString()) === $material->uuid()->toString(), 'checked') ?> <?= $disabledAttr ?>>
             <div class="radio-indicator"></div>
           </div>
           <label for="material-<?= $material->uuid() ?>">
