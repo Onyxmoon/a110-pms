@@ -6,6 +6,7 @@ use Kirby\Cms\Page;
 use Kirby\Cms\Site;
 use Kirby\Cms\User;
 use Kirby\Filesystem\F;
+use Kirby\Filesystem\Mime;
 use Kirby\Toolkit\Html;
 use Kirby\Toolkit\Str;
 use Kirby\Uuid\Uuid;
@@ -87,9 +88,6 @@ return function (Kirby $kirby, Site $site, Page $page) {
 
                 try {
                     foreach ($uploads as $upload) {
-                        // fix mimetype
-                        $upload['type'] = mime_content_type($upload['tmp_name']) ?? $upload['type'];
-
                         // check for duplicate
                         $files = $order->files();
                         $duplicates = $files->filter(function ($file) use ($upload) {
@@ -107,12 +105,17 @@ return function (Kirby $kirby, Site $site, Page $page) {
                             break;
                         }
 
-                        $name = crc32($upload['name'] . microtime()) . '_' . $upload['name'];
+                        $ext  = F::extension($upload['name']) ?: 'bin';
+
+                        $microtime = crc32($upload['name'] . microtime());
+                        $cleanName = preg_replace('/[^a-zA-Z0-9_\-]/', '_', pathinfo($upload['name'], PATHINFO_FILENAME));
+                        $filename = $microtime . '_' . $cleanName . '.' . $ext;
+
                         $file = $order->createFile([
                             'source' => $upload['tmp_name'],
-                            'filename' => $name,
+                            'filename' => $filename,
                             'template' => 'upload'
-                        ]);
+                        ], true);
 
                         $file->update([
                             'date' => date('c'),
