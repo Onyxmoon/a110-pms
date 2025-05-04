@@ -1,7 +1,10 @@
 title: Upload
 
 accept:
-  mime: application/pdf
+  mime:
+    - application/pdf
+  extension:
+    - pdf
   maxsize: 150000000 # 150 MB
 
 fields:

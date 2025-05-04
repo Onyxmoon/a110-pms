@@ -105,14 +105,24 @@ return function (Kirby $kirby, Site $site, Page $page) {
                             break;
                         }
 
-                        $ext  = F::extension($upload['name']) ?: 'bin';
+                        $ext = F::extension($upload['name']) ?: 'pdf';
 
                         $microtime = crc32($upload['name'] . microtime());
                         $cleanName = preg_replace('/[^a-zA-Z0-9_\-]/', '_', pathinfo($upload['name'], PATHINFO_FILENAME));
                         $filename = $microtime . '_' . $cleanName . '.' . $ext;
 
+                        $tmpDir = kirby()->roots()->index() . '/tmp/uploads/';
+
+                        if (!is_dir($tmpDir)) {
+                            mkdir($tmpDir, 0775, true); // rekursiv erstellen
+                        }
+
+                        $filename   = crc32($upload['name'] . microtime()) . '_' . F::safeName($upload['name']);
+                        $targetPath = $tmpDir . $filename;
+                        move_uploaded_file($upload['tmp_name'], $targetPath);
+
                         $file = $order->createFile([
-                            'source' => $upload['tmp_name'],
+                            'source' => $targetPath,
                             'filename' => $filename,
                             'template' => 'upload'
                         ], true);
