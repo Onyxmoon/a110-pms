@@ -87,6 +87,9 @@ return function (Kirby $kirby, Site $site, Page $page) {
 
                 try {
                     foreach ($uploads as $upload) {
+                        // fix mimetype
+                        $upload['type'] = mime_content_type($upload['tmp_name']) ?? $upload['type'];
+
                         // check for duplicate
                         $files = $order->files();
                         $duplicates = $files->filter(function ($file) use ($upload) {

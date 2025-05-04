@@ -27,7 +27,8 @@
     "ext-curl": "*",
     "getkirby/cli": "^1.6",
     "bnomei/kirby3-janitor": "^5.2",
-    "ext-zip": "*"
+    "ext-zip": "*",
+    "ext-fileinfo": "*"
   },
   "config": {
     "allow-plugins": {
