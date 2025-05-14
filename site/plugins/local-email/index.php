@@ -57,6 +57,7 @@ Kirby::plugin('a110/local-email', [
                                         'orderId' => $newPage->title(),
                                         'orderURL' => $newPage->url(),
                                         'orderProduct' => $newPage->format()->toPage()->fullName(),
+                                        'orderCanceledReason' => $newPage->canceledReason()->kirbytextinline(),
                                     ],
                                     $newPage
                                 );
@@ -89,6 +90,7 @@ Kirby::plugin('a110/local-email', [
                                     'orderId' => $newPage->title(),
                                     'orderURL' => $newPage->url(),
                                     'orderProduct' => $newPage->format()->toPage()->fullName(),
+                                    'orderCanceledReason' => $newPage->canceledReason()->kirbytextinline(),
                                 ],
                                 $newPage
                             );

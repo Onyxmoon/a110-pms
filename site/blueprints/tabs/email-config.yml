@@ -125,7 +125,7 @@ columns:
                 Subject → Internal
             help:
               de: >
-                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>,
               en: >
                 Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderStatus &rcub;&rcub;</code>
           emailOrderIncomingToClientSubject:
@@ -316,9 +316,9 @@ columns:
             width: 1/2
             help:
               de: >
-                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderCanceledReason &rcub;&rcub;</code>
               en: >
-                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderCanceledReason &rcub;&rcub;</code>
           emailOrderStateCancelledToClientTemplate:
             label:
               de: Inhalt für Status »Storniert« → Klientel
@@ -327,9 +327,9 @@ columns:
             width: 1/2
             help:
               de: >
-                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Verfügbare Platzhalter: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderCanceledReason &rcub;&rcub;</code>
               en: >
-                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>
+                Available placeholders: <code>&lcub;&lcub; clientName &rcub;&rcub;</code>, <code>&lcub;&lcub; newStatus &rcub;&rcub;</code>,<code>&lcub;&lcub; oldStatus &rcub;&rcub;</code>, <code>&lcub;&lcub; orderId &rcub;&rcub;</code>, <code>&lcub;&lcub; orderProduct &rcub;&rcub;</code>, <code>&lcub;&lcub; orderURL &rcub;&rcub;</code>, <code>&lcub;&lcub; orderCanceledReason &rcub;&rcub;</code>
           gapF:
             type: gap
           emailOrderStatePendingToInternalTemplate:

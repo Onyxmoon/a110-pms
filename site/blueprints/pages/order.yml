@@ -87,6 +87,18 @@ tabs:
                       de: Storniert
                       en: Canceled
                     icon: cancel
+              canceledReason:
+                label:
+                  en: Reasons for cancellation
+                  de: Stornierungsbegründung
+                type: textarea
+                size: small
+                required: true
+                when:
+                  orderStatus: cancelled
+                help:
+                  de: Begründung für die Stonierung des Auftrags. Diese kann in der Stornierungsmitteilung mitgesendet werden.
+                  en: Reason for canceling the order. This can be sent along with the cancellation notification.
               processedBy:
                 label:
                   en: Processed by
@@ -154,12 +166,15 @@ tabs:
                 error:
                   en: No files available
                   de: Keine Dateien vorhanden
-              comment:
+              internalNotice:
                 label:
-                  en: Comment
-                  de: Kommentar
+                  en: Internal notice
+                  de: Interner Hinweis
+                help:
+                  en: Not visible to the clientele
+                  de: Nicht für das Klientel einsehbar
                 type: textarea
-                size: medium
+                size: small
       - width: 1/3
         fields:
           contact:
@@ -186,9 +201,14 @@ tabs:
             label:
               en: Purpose
               de: Verwendungszweck
+            type: text
+            required: true
+          comment:
+            label:
+              en: Comment
+              de: Kommentar
             type: textarea
             size: medium
-            required: true
   orderEmails:
     label:
       de: E-Mails
