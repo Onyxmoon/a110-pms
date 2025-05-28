@@ -211,6 +211,14 @@ columns:
               de: Beschreibung
               en: Description
             type: textarea
+  - sections:
+      files:
+        label:
+          de: Dateien
+          en: Files
+        help:
+          de: Dateien welche mit diesem Material verknüpft sind
+          en: Files which are linked to this material
 
 
 
