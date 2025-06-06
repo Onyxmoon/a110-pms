@@ -235,6 +235,51 @@ aside.alert {
   font-weight: 500;
 }
 
+aside.alert.alert--black {
+  background-color: var(--hsfl-black);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--blue {
+  background-color: var(--hsfl-blue);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--purple {
+  background-color: var(--hsfl-purple);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--pinple {
+  background-color: var(--hsfl-pinple);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--pink {
+  background-color: var(--hsfl-pink);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--orange {
+  background-color: var(--hsfl-orange);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--red {
+  background-color: var(--hsfl-red);
+  color: var(--hsfl-white);
+}
+
+aside.alert.alert--lightblue {
+  background-color: var(--hsfl-lightblue);
+  color: var(--hsfl-black);
+}
+
+aside.alert a {
+  color: inherit;
+}
+
+
 aside.alert p:first-child {
   margin-top: 0;
 }
