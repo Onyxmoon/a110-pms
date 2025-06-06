@@ -11,17 +11,36 @@ tabs:
       en: Options
     icon: cog
     fields:
-      globalAlert:
-        label:
-          de: Globale Benachrichtigung
-          en: Global Alert
-        type: textarea
-        size: small
       disableOrders:
         label:
           de: Bestellungen deaktivieren
           en: Disable Orders
         type: toggle
+      globalAlert:
+        width: 2/3
+        label:
+          de: Globale Benachrichtigung
+          en: Global Alert
+        type: textarea
+        size: small
+      globalAlertBackgroundColor:
+        width: 1/3
+        label:
+          de: Farbauswahl
+          en: Color Picker
+        help:
+          de: Hintergrundfarbe der globalen Benachrichtigung
+        type: color
+        mode: options
+        options:
+          "#000000": "Black"
+          "#2c2f88": "Navy"
+          "#6b3e91": "Violet"
+          "#a35494": "Purple"
+          "#d35378": "Raspberry"
+          "#ec6707": "Orange"
+          "#e30613": "Red"
+          "#aaddf9": "Cyan"
   content:
     label:
       de: Inhalt
