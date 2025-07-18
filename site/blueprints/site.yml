@@ -94,7 +94,7 @@ tabs:
             help:
               de: Spezifische Bereiche innerhalb dieses Kontexts
               en: Specific areas within this context
-            min: 1
+            min: 0
             field:
               type: text
               label:
@@ -104,6 +104,15 @@ tabs:
                 de: z.B. Lehrveranstaltung/Modul, FB 1 (Technik), AStA
                 en: e.g. Course/Module, Dept. 1 (Engineering), Student Council
               required: true
+          allowOther:
+            type: toggle
+            label:
+              de: »Andere/Freitext« erlauben
+              en: Allow "Other/Free text"
+            help:
+              de: Ermöglicht es Benutzern, eigene Bereiche für diesen Kontext einzugeben
+              en: Allows users to enter custom areas for this context
+            default: false
   content:
     label:
       de: Inhalt
