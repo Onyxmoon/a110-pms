@@ -1,5 +1,10 @@
 title: Site
 
+buttons:
+  site.open: true
+  site.preview: true
+  user.theme: true
+
 tabs:
   orders: tabs/orders
   products: tabs/products
@@ -24,7 +29,7 @@ tabs:
           en: Global Alert
         type: textarea
         help:
-          de: Die globale Benachrichtung wird angezeigt, sofern dieses Feld mit Inhalt gefüllt ist.
+          de: Die globale Benachrichtigung wird angezeigt, sofern dieses Feld mit Inhalt gefüllt ist.
           en: The global alert will be shown, if this field is not empty.
         size: small
       globalAlertBackgroundColor:

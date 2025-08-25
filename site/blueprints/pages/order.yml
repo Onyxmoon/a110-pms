@@ -25,7 +25,7 @@ status:
       en: Active
 
 buttons:
-  preview: true
+  open: true
   settings: true
 
 tabs:
