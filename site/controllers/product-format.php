@@ -70,6 +70,38 @@ return function (Kirby $kirby, Site $site, Page $page) {
             if (invalid($data, $rules, $messages)) {
                 $alerts = invalid($data, $rules, $messages);
             } else {
+                // Validate context/area combination
+                $orderContexts = $site->orderContexts()->toStructure();
+                $selectedContext = $data['organizationalType'];
+                $selectedArea = $data['organizationalUnit'];
+                
+                $isValidCombination = false;
+                foreach ($orderContexts as $contextItem) {
+                    if ($contextItem->context()->value() === $selectedContext) {
+                        $availableAreas = $contextItem->area()->value();
+                        
+                        // Check if selected area is in the list of available areas
+                        if (in_array($selectedArea, $availableAreas)) {
+                            $isValidCombination = true;
+                            break;
+                        }
+                        
+                        // Check if "other" is allowed and area is not empty
+                        if ($contextItem->allowother()->toBool() && !empty($selectedArea) && !in_array($selectedArea, $availableAreas)) {
+                            $isValidCombination = true;
+                            break;
+                        }
+                        
+                        break;
+                    }
+                }
+                
+                if (!$isValidCombination) {
+                    $alerts['organizationalCombination'] = 'Die Kombination aus Kontext und Bereich ist nicht gültig. Bitte wählen Sie eine gültige Kombination aus.';
+                }
+            }
+            
+            if (empty($alerts)) {
                 $order = page('page://SQgD6luczt9LmMwI')->createChild([
                     'slug' => $orderId,
                     'template' => 'order',

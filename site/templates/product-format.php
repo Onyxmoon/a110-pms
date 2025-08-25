@@ -83,22 +83,196 @@ snippet('layout', slots: true) ?>
             <input type="text" name="purpose" id="purpose" required value="<?= isset($data['purpose']) ? esc($data['purpose']) : null ?>" <?= $disabledAttr ?>>
           </div>
           <div class="field">
-            <?php $organizationalType = $orderBlueprint->field('organizationalType') ?>
-            <label for="organizationalType"><?= $organizationalType['label']['de'] ?></label>
+            <label for="organizationalType">Kontext</label>
             <div class="select-wrapper">
               <select name="organizationalType" id="organizationalType" required <?= $disabledAttr ?>>
                 <option value="" disabled>Bitte auswählen</option>
-                <?php foreach ($organizationalType['options'] as $option): ?>
-                <option value="<?= $option['value'] ?>" <?= e(isset($data['organizationalType']) && $data['organizationalType'] == $option['value'], ' selected') ?>><?= $option['text']['de'] ?></option>
+                <?php 
+                $orderContexts = $site->orderContexts()->toStructure();
+                foreach ($orderContexts as $contextItem): ?>
+                <option value="<?= $contextItem->context()->esc() ?>" <?= e(isset($data['organizationalType']) && $data['organizationalType'] == $contextItem->context()->value(), ' selected') ?>><?= $contextItem->context()->esc() ?></option>
                 <?php endforeach ?>
               </select>
             </div>
           </div>
           <div class="field">
-            <?php $organizationalUnit = $orderBlueprint->field('organizationalUnit') ?>
-            <label for="organizationalUnit"><?= $organizationalUnit['label']['de'] ?></label>
-            <input type="text" name="organizationalUnit" id="organizationalUnit" required value="<?= isset($data['organizationalUnit']) ? esc($data['organizationalUnit']) : null ?>" <?= $disabledAttr ?>>
+            <label for="organizationalUnit">Bereich</label>
+            <div class="select-wrapper">
+              <select name="organizationalUnit" id="organizationalUnit" required <?= $disabledAttr ?>>
+                <option value="" disabled>Bitte Kontext auswählen</option>
+              </select>
+            </div>
+            <input type="text" name="organizationalUnitCustom" id="organizationalUnitCustom" placeholder="Bitte spezifizieren..." style="display: none; margin-top: 0.5rem;" value="" <?= $disabledAttr ?>>
           </div>
+          
+          <script>
+          // Order contexts data for JavaScript
+          const orderContextsData = <?php
+          $contextData = [];
+          $orderContexts = $site->orderContexts()->toStructure();
+          
+          if ($orderContexts && $orderContexts->isNotEmpty()) {
+            foreach ($orderContexts as $contextItem) {
+              $areas = $contextItem->area();
+              $areasArray = [];
+              
+              // Convert areas to simple array
+              if ($areas) {
+                if (method_exists($areas, 'toArray')) {
+                  $areasArray = $areas->toArray();
+                } elseif (is_array($areas)) {
+                  $areasArray = $areas;
+                } else {
+                  // Try to iterate - this should work for Kirby entries field
+                  try {
+                    $areasArray = [];
+                    foreach ($areas as $area) {
+                      $areasArray[] = (string) $area;
+                    }
+                  } catch (Exception $e) {
+                    // If all fails, treat as string
+                    $areasArray = [(string) $areas];
+                  }
+                }
+              }
+              
+              $contextData[] = [
+                'context' => $contextItem->context()->value(),
+                'areas' => $areasArray,
+                'allowOther' => $contextItem->allowother()->toBool()
+              ];
+            }
+          }
+          
+          echo json_encode($contextData);
+          ?>;
+          
+          document.addEventListener('DOMContentLoaded', function() {
+            const contextSelect = document.getElementById('organizationalType');
+            const areaSelect = document.getElementById('organizationalUnit');
+            const customAreaInput = document.getElementById('organizationalUnitCustom');
+            
+            // Function to populate areas based on selected context
+            function populateAreas(selectedContext) {
+              const contextData = orderContextsData.find(c => c.context === selectedContext);
+              
+              // Clear area select
+              areaSelect.innerHTML = '<option value="" disabled>Bitte auswählen</option>';
+              
+              if (contextData && contextData.areas) {
+                // Handle the areas - they might be in contextData.areas.area format
+                let areasToAdd = contextData.areas;
+                if (contextData.areas.area && Array.isArray(contextData.areas.area)) {
+                  areasToAdd = contextData.areas.area;
+                } else if (Array.isArray(contextData.areas)) {
+                  areasToAdd = contextData.areas;
+                }
+                
+                // Add regular areas
+                if (Array.isArray(areasToAdd)) {
+                  areasToAdd.forEach(function(area) {
+                    const option = document.createElement('option');
+                    option.value = area;
+                    option.textContent = area;
+                    areaSelect.appendChild(option);
+                  });
+                }
+                
+                // Add "Other" option if allowed
+                if (contextData.allowOther === true || contextData.allowOther === 'true') {
+                  const otherOption = document.createElement('option');
+                  otherOption.value = 'other';
+                  otherOption.textContent = 'Andere';
+                  areaSelect.appendChild(otherOption);
+                }
+                
+                areaSelect.disabled = false;
+              } else {
+                areaSelect.innerHTML = '<option value="" disabled>Bitte Kontext auswählen</option>';
+                areaSelect.disabled = true;
+              }
+              
+              // Hide custom input and reset its value
+              customAreaInput.style.display = 'none';
+              customAreaInput.value = '';
+              customAreaInput.required = false;
+            }
+            
+            // Handle context selection change
+            contextSelect.addEventListener('change', function() {
+              populateAreas(this.value);
+            });
+            
+            // Handle area selection change
+            areaSelect.addEventListener('change', function() {
+              if (this.value === 'other') {
+                customAreaInput.style.display = 'block';
+                customAreaInput.required = true;
+                customAreaInput.focus();
+              } else {
+                customAreaInput.style.display = 'none';
+                customAreaInput.value = '';
+                customAreaInput.required = false;
+              }
+            });
+            
+            // Initialize on page load - populate areas if context is already selected
+            if (contextSelect.value) {
+              populateAreas(contextSelect.value);
+            }
+            
+            // Initialize on page load if data exists
+            <?php if (isset($data['organizationalType']) && isset($data['organizationalUnit'])): ?>
+            const initialContext = '<?= esc($data['organizationalType']) ?>';
+            const initialArea = '<?= esc($data['organizationalUnit']) ?>';
+            
+            if (initialContext) {
+              // Populate areas for the initial context
+              populateAreas(initialContext);
+              
+              // Select the correct area after a short delay
+              setTimeout(function() {
+                const contextData = orderContextsData.find(c => c.context === initialContext);
+                if (contextData) {
+                  // Handle the areas - they might be in contextData.areas.area format
+                  let areasToCheck = contextData.areas;
+                  if (contextData.areas.area && Array.isArray(contextData.areas.area)) {
+                    areasToCheck = contextData.areas.area;
+                  } else if (Array.isArray(contextData.areas)) {
+                    areasToCheck = contextData.areas;
+                  }
+                  
+                  if (Array.isArray(areasToCheck) && areasToCheck.includes(initialArea)) {
+                    areaSelect.value = initialArea;
+                  } else if (contextData.allowOther && initialArea) {
+                    areaSelect.value = 'other';
+                    areaSelect.dispatchEvent(new Event('change'));
+                    customAreaInput.value = initialArea;
+                  }
+                }
+              }, 50);
+            }
+            <?php endif ?>
+          });
+          
+          // Form submission handler to merge custom area value
+          document.querySelector('form').addEventListener('submit', function(e) {
+            const areaSelect = document.getElementById('organizationalUnit');
+            const customAreaInput = document.getElementById('organizationalUnitCustom');
+            
+            if (areaSelect.value === 'other' && customAreaInput.value.trim()) {
+              // Create a hidden input with the custom value
+              const hiddenInput = document.createElement('input');
+              hiddenInput.type = 'hidden';
+              hiddenInput.name = 'organizationalUnit';
+              hiddenInput.value = customAreaInput.value.trim();
+              this.appendChild(hiddenInput);
+              
+              // Remove the name from the select to avoid conflicts
+              areaSelect.name = '';
+            }
+          });
+          </script>
         </div>
       </fieldset>
       <div class="field field--checkbox">
