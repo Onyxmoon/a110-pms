@@ -18,6 +18,7 @@ fields:
       de: Bereich
       en: Area
     max: 1
+    separator: ";"
     accept: all
   phone:
     label:
