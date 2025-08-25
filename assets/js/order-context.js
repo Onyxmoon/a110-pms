@@ -149,8 +149,8 @@ class OrderContextManager {
   }
 }
 
-// Auto-initialize when DOM is ready
-document.addEventListener('DOMContentLoaded', function() {
+// Auto-initialize when everything is fully loaded
+function initializeOrderContext() {
   // Check if order contexts data is available
   if (typeof window.orderContextsData !== 'undefined') {
     const manager = new OrderContextManager(
@@ -168,4 +168,11 @@ document.addEventListener('DOMContentLoaded', function() {
       );
     }
   }
-});
+}
+
+// Use window load event to ensure all form elements are fully ready
+if (document.readyState === 'complete') {
+  initializeOrderContext();
+} else {
+  window.addEventListener('load', initializeOrderContext);
+}
