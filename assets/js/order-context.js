@@ -129,22 +129,26 @@ class OrderContextManager {
   initializeWithData(initialContext, initialArea) {
     if (!initialContext) return;
     
+    // Check if the initial context is valid
+    const contextData = this.orderContextsData.find(c => c.context === initialContext);
+    if (!contextData) {
+      console.log('Invalid initial context:', initialContext, '- keeping current areas');
+      return; // Don't populate areas with invalid context
+    }
+    
     // Populate areas for the initial context
     this.populateAreas(initialContext);
     
     // Select the correct area after a short delay
     setTimeout(() => {
-      const contextData = this.orderContextsData.find(c => c.context === initialContext);
-      if (contextData) {
-        const areasToCheck = this.extractAreas(contextData.areas);
-        
-        if (Array.isArray(areasToCheck) && areasToCheck.includes(initialArea)) {
-          this.areaSelect.value = initialArea;
-        } else if (contextData.allowOther && initialArea) {
-          this.areaSelect.value = 'other';
-          this.areaSelect.dispatchEvent(new Event('change'));
-          this.customAreaInput.value = initialArea;
-        }
+      const areasToCheck = this.extractAreas(contextData.areas);
+      
+      if (Array.isArray(areasToCheck) && areasToCheck.includes(initialArea)) {
+        this.areaSelect.value = initialArea;
+      } else if (contextData.allowOther && initialArea) {
+        this.areaSelect.value = 'other';
+        this.areaSelect.dispatchEvent(new Event('change'));
+        this.customAreaInput.value = initialArea;
       }
     }, 50);
   }
