@@ -1,5 +1,6 @@
 <?php
 
+use A110\FilePond\Helper;
 use A110\LocalEmail\EmailUtils;
 use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Page;
@@ -116,7 +117,14 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 ]);
                 $order->changeStatus('listed');
 
+                // Handle both regular uploads and FilePond temp files
                 $uploads = $kirby->request()->files()->get('file');
+                $tempFileIds = get('file') ?: [];
+                
+                // Process temp files and merge with regular uploads
+                if (!empty($tempFileIds)) {
+                    $uploads = Helper::processTempFiles($uploads, $tempFileIds);
+                }
 
                 try {
                     foreach ($uploads as $upload) {
@@ -137,12 +145,6 @@ return function (Kirby $kirby, Site $site, Page $page) {
                             break;
                         }
 
-                        $ext = F::extension($upload['name']) ?: 'pdf';
-
-                        $microtime = crc32($upload['name'] . microtime());
-                        $cleanName = preg_replace('/[^a-zA-Z0-9_\-]/', '_', pathinfo($upload['name'], PATHINFO_FILENAME));
-                        $filename = $microtime . '_' . $cleanName . '.' . $ext;
-
                         $tmpDir = kirby()->roots()->index() . '/tmp/uploads/';
 
                         if (!is_dir($tmpDir)) {
@@ -151,7 +153,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
 
                         $filename   = crc32($upload['name'] . microtime()) . '_' . F::safeName($upload['name']);
                         $targetPath = $tmpDir . $filename;
-                        move_uploaded_file($upload['tmp_name'], $targetPath);
+                        rename($upload['tmp_name'], $targetPath);
 
                         $file = $order->createFile([
                             'source' => $targetPath,
@@ -166,6 +168,11 @@ return function (Kirby $kirby, Site $site, Page $page) {
                     }
                 } catch (Exception $e) {
                     $alerts['file'] = $e->getMessage();
+                }
+                
+                // Clean up processed temp files
+                if (!empty($tempFileIds) && is_array($uploads)) {
+                    Helper::cleanupProcessedTempFiles($uploads);
                 }
 
                 if (empty($alerts) && $kirby->site()->mailSendingEnabled()->toBool()) {

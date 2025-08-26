@@ -56,6 +56,7 @@ Icon
 /site/plugins/*
 !/site/plugins/local
 !/site/plugins/local-email
+!/site/plugins/filepond
 
 /content/*
 !/content/products

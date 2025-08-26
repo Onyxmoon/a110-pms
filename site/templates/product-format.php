@@ -5,6 +5,9 @@ use Kirby\Cms\PageBlueprint;
 
 snippet('layout', slots: true) ?>
 
+<?php slot('head') ?>
+<?php endslot() ?>
+
 <?php slot('displayTitle') ?>
   <span><?= $page->parent()->title() ?></span>
   <span class="subtitle"><?= $page->title() ?></span>
@@ -125,4 +128,6 @@ snippet('layout', slots: true) ?>
       <button type="submit" name="submit" value="Submit" <?= $disabledAttr ?>>Jetzt bestellen</button>
     </form>
   <?php endif ?>
+  
+  <?php snippet('filepond') ?>
 <?php endslot() ?>

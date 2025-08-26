@@ -1,0 +1,234 @@
+/* FilePond Custom Styles - Angepasst an HSFL Design System */
+
+/* Variablen aus dem Hauptsystem übernehmen */
+.filepond--root {
+  --hsfl-black: #000;
+  --hsfl-white: #fff;
+  --hsfl-black-100: rgba(0, 0, 0, 0.1);
+  --hsfl-white-100: rgba(255, 255, 255, 0.1);
+  --hsfl-foreground: var(--hsfl-black);
+  --hsfl-background: var(--hsfl-white);
+  font-family: "Cargan", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .filepond--root {
+    --hsfl-foreground: var(--hsfl-white);
+    --hsfl-background: var(--hsfl-black);
+  }
+}
+
+/* Hauptcontainer - nur untere Linie wie andere Formularfelder */
+.filepond--root {
+  border: none;
+  border-bottom: 1px solid var(--hsfl-foreground);
+  background-color: var(--hsfl-background);
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* Drop-Bereich */
+.filepond--root .filepond--drop-label {
+  background-color: transparent;
+  color: var(--hsfl-foreground);
+  border: none;
+  border-radius: 0;
+  font-family: "Cargan", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  min-height: 3.75em;
+}
+
+.filepond--drop-label.filepond--drop-label label {
+  padding: 0;
+}
+
+.filepond--label-action {
+  text-decoration: underline;
+  color: var(--hsfl-foreground);
+  font-weight: 700;
+}
+
+/* Panel (Bereich für Dateien) */
+.filepond--panel {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.filepond--panel-root {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.filepond--list {
+  left: 0;
+  right: 0;
+}
+
+/* File Items - Eckige Boxen */
+.filepond--item {
+  margin: 0.5rem 0;
+}
+
+.filepond--item-panel {
+  border-radius: 0;
+  border: 1px solid var(--hsfl-foreground);
+  background-color: var(--hsfl-background);
+  box-shadow: none;
+}
+
+/* File Info */
+.filepond--file-info {
+  font-family: "Cargan", sans-serif;
+}
+
+.filepond--file-info .filepond--file-info-main {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--hsfl-foreground);
+}
+
+.filepond--file-info .filepond--file-info-sub {
+  font-size: 0.825em;
+}
+
+.filepond--file-status .filepond--file-status-main {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.filepond--file-status .filepond--file-status-sub {
+  font-size: 0.825em;
+}
+
+/* Uploading State - Eckige Box mit Linie */
+.filepond--item[data-file-status="processing"] .filepond--item-panel,
+.filepond--item[data-file-status="processing-queued"] .filepond--item-panel {
+  border: 1px solid var(--hsfl-foreground);
+  background-color: var(--hsfl-background);
+  border-radius: 0;
+}
+
+/* Completed State - Schwarzer Hintergrund, weiße Schrift */
+[data-filepond-item-state='processing-complete'] .filepond--item-panel {
+  background-color: var(--hsfl-foreground);
+  border: 1px solid var(--hsfl-foreground);
+  border-radius: 0;
+}
+
+[data-filepond-item-state='processing-complete'] .filepond--file-info-main,
+[data-filepond-item-state='processing-complete'] .filepond--file-info-sub {
+  color: var(--hsfl-background);
+}
+
+/* Error State */
+[data-filepond-item-state*='invalid'] .filepond--item-panel,
+[data-filepond-item-state*='error'] .filepond--item-panel {
+  background-color: var(--hsfl-background);
+  border: 1px solid #e30613; /* HSFL Red */
+  border-radius: 0;
+}
+
+
+/* Progress Indicator */
+.filepond--progress-indicator {
+  color: var(--hsfl-foreground);
+}
+
+/* File flex box  */
+.filepond--file {
+  align-items: center;
+}
+
+/* Buttons - Eckig */
+.filepond--file-action-button {
+  border-radius: 0;
+  background-color: transparent;
+  border: 0;
+  color: var(--hsfl-foreground);
+  width: 2rem;
+  height: 70%;
+  cursor: pointer;
+  font-family: "Cargan", sans-serif;
+}
+
+.filepond--file-action-button:hover,
+.filepond--file-action-button:focus {
+  background-color: transparent;
+  color: var(--hsfl-background);
+}
+
+/* Buttons in completed state - weiße Farbe auf schwarzem Hintergrund */
+[data-filepond-item-state='processing-complete'] .filepond--file-action-button {
+  color: var(--hsfl-background);
+}
+
+[data-filepond-item-state='processing-complete'] .filepond--file-action-button:hover {
+  color: var(--hsfl-background);
+}
+
+/* Remove/Abort/Retry buttons - eckig */
+.filepond--action-remove-item,
+.filepond--action-abort-item-load,
+.filepond--action-retry-item-load,
+.filepond--action-abort-item-processing,
+.filepond--action-retry-item-processing,
+.filepond--action-undo-item-processing {
+  border-radius: 0 !important;
+}
+
+/* Loading Indicator */
+.filepond--loading-indicator {
+  color: var(--hsfl-foreground);
+}
+
+/* File Status Text */
+.filepond--file-status {
+  font-family: "Cargan", sans-serif;
+  color: var(--hsfl-foreground);
+}
+
+[data-filepond-item-state='processing-complete'] .filepond--file-status {
+  color: var(--hsfl-background);
+}
+
+/* Drag & Drop States */
+.filepond--root[data-style-panel-layout~="integrated"] .filepond--panel {
+  border: none;
+  border-bottom: 1px solid var(--hsfl-foreground);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.filepond--root.filepond--hopper {
+  border-bottom: 1px solid var(--hsfl-foreground);
+}
+
+/* Image Preview (falls verwendet) */
+.filepond--image-preview {
+  border-radius: 0;
+}
+
+/* Accessibility */
+.filepond--accessibility-helper {
+  font-family: "Cargan", sans-serif;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 30em) {
+  .filepond--item {
+    margin: 0.25rem 0;
+  }
+
+  .filepond--file-action-button {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
