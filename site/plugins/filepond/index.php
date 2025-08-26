@@ -70,6 +70,20 @@ Kirby::plugin('a110/filepond', [
                 return require __DIR__ . '/routes/chunk.php';
             }
         ],
+        [
+            'pattern' => 'filepond/chunk/(:any)',
+            'method' => 'PATCH',
+            'action' => function ($transferId) {
+                return require __DIR__ . '/routes/chunk.php';
+            }
+        ],
+        [
+            'pattern' => 'filepond/chunk/(:any)',
+            'method' => 'HEAD',
+            'action' => function ($transferId) {
+                return require __DIR__ . '/routes/chunk.php';
+            }
+        ],
     ],
     
     'snippets' => [

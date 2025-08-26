@@ -119,15 +119,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
 
                 // Handle both regular uploads and FilePond temp files
                 $uploads = $kirby->request()->files()->get('file');
-                $tempFileIds = [];
-                
-                // Check for FilePond temp IDs
-                if (get("file")) {
-                    $tempFileIds = array_column(
-                        array_map(fn($s) => json_decode($s, true), get('file')),
-                        'id'
-                    ) ?: [];
-                }
+                $tempFileIds = get('file') ?: [];
                 
                 // Process temp files and merge with regular uploads
                 if (!empty($tempFileIds)) {

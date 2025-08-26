@@ -174,7 +174,7 @@ class Helper
             'server' => [
                 'process' => '/filepond/upload',
                 'revert' => '/filepond/upload',
-                'patch' => option('a110.filepond.chunkUploads', true) ? '/filepond/chunk' : null
+                'patch' => option('a110.filepond.chunkUploads', true) ? '/filepond/chunk/' : null
             ],
             'acceptedFileTypes' => option('a110.filepond.acceptedFileTypes', ['application/pdf']),
             'maxFileSize' => option('a110.filepond.maxFileSize', '150MB'),

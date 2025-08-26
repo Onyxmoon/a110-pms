@@ -8,6 +8,35 @@ if (!kirby()->user()) {
 }
 
 try {
+    $request = kirby()->request();
+    
+    // Check if this is a chunked upload initialization request
+    $uploadLength = $request->header('Upload-Length');
+    if ($uploadLength && empty($_FILES)) {
+        // This is a chunk transfer ID request
+        $uploadName = $request->header('Upload-Name') ?: 'file';
+        
+        // Generate unique transfer ID
+        $transferId = uniqid();
+        $transferDir = Helper::getTempDir() . '/chunks/' . $transferId;
+        
+        if (!is_dir($transferDir)) {
+            mkdir($transferDir, 0755, true);
+        }
+        
+        // Store metadata
+        file_put_contents($transferDir . '/meta.json', json_encode([
+            'transferId' => $transferId,
+            'uploadLength' => intval($uploadLength),
+            'uploadName' => $uploadName,
+            'createdAt' => time(),
+            'chunks' => []
+        ]));
+        
+        // Return transfer ID as plain text
+        return kirby()->response()->body($transferId)->code(200)->type('text/plain');
+    }
+    
     $upload = null;
     
     // Handle file uploads directly from $_FILES 
@@ -64,11 +93,7 @@ try {
     $tempPath = $tempDir . '/' . $filename;
     
     if (move_uploaded_file($upload->tmp_name, $tempPath)) {
-        return kirby()->response()->json([
-            'id' => $uniqueId,
-            'filename' => $upload->name,
-            'size' => $upload->size
-        ]);
+        return kirby()->response()->body($uniqueId)->type('text/plain');
     }
     
     return kirby()->response()->json(['error' => 'Failed to save file'])->code(500);
