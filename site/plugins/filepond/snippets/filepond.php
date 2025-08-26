@@ -112,12 +112,5 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-    
-    // Cleanup on page unload
-    window.addEventListener('beforeunload', function() {
-        filePonds.forEach(function(pond) {
-            pond.destroy();
-        });
-    });
 });
 </script>
