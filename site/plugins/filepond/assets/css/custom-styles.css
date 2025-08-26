@@ -29,7 +29,7 @@
 }
 
 /* Drop-Bereich */
-.filepond--drop-label {
+.filepond--root .filepond--drop-label {
   background-color: transparent;
   color: var(--hsfl-foreground);
   border: none;
@@ -37,6 +37,15 @@
   font-family: "Cargan", sans-serif;
   font-size: 1rem;
   cursor: pointer;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  min-height: 3.75em;
+}
+
+.filepond--drop-label.filepond--drop-label label {
+  padding: 0;
 }
 
 .filepond--label-action {
