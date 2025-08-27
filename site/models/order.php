@@ -20,7 +20,32 @@ class OrderPage extends Page
   }
 
   public function getRelatedEmails(String $parent = 'emails'): Pages {
-      return kirby()->site()->find($parent)->childrenAndDrafts()->filter(function ($child) {
+      $emailsPage = kirby()->site()->find($parent);
+      $allEmails = new Pages();
+      
+      // Get order creation date to limit search scope
+      $orderYearMonth = $this->timestamp()->toDate('Y-m');
+      
+      // Get emails from current and future months only (performance optimization)
+      foreach ($emailsPage->childrenAndDrafts() as $yearMonthPage) {
+          if ($yearMonthPage->intendedTemplate()->name() === 'emails-year') {
+              $pageYearMonth = $yearMonthPage->slug();
+
+              try {
+                  $pageDate = new DateTime($pageYearMonth . '-01');
+                  $orderDateComparison = new DateTime($orderYearMonth . '-01');
+                  
+                  if ($pageDate >= $orderDateComparison) {
+                      $allEmails = $allEmails->merge($yearMonthPage->childrenAndDrafts());
+                  }
+              } catch (Exception $e) {
+                  // Fallback: include this folder if date parsing fails
+                  $allEmails = $allEmails->merge($yearMonthPage->childrenAndDrafts());
+              }
+          }
+      }
+      
+      return $allEmails->filter(function ($child) {
           return $child->reference()->toPages()->has($this);
       });
   }

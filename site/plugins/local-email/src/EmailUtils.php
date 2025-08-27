@@ -70,11 +70,28 @@ class EmailUtils
                 $parent = $kirby->page("emails");
             }
 
+            // Create year-month folder structure for emails
+            $currentYearMonth = date('Y-m');
+            $yearMonthPage = $parent->findPageOrDraft($currentYearMonth);
+            
+            // Create year-month page if it doesn't exist
+            if (!$yearMonthPage) {
+                $yearMonthPage = $parent->createChild([
+                    'slug' => $currentYearMonth,
+                    'template' => 'emails-year',
+                    'isDraft' => false,
+                    'content' => [
+                        'title' => $currentYearMonth,
+                    ],
+                ]);
+                $yearMonthPage->changeStatus('listed');
+            }
+
             do {
                 $emailId = Str::upper(Uuid::generate(6));
-            } while ($parent->findPageOrDraft($emailId) != null);
+            } while ($yearMonthPage->findPageOrDraft($emailId) != null);
 
-            $emailPage = $parent->createChild([
+            $emailPage = $yearMonthPage->createChild([
                 'slug' => $emailId,
                 'template' => 'email',
                 'isDraft' => false,
