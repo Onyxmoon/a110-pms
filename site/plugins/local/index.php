@@ -23,7 +23,7 @@ Kirby::plugin('a110/local', [
 		},
         'ordersByCurrentUser' => function () {
             $user = basename($_SERVER['HTTP_REFERER']) === 'account' ? kirby()->user() : kirby()->user(basename($_SERVER['HTTP_REFERER']));
-            return site()->find('orders')->childrenAndDrafts()->filter(fn($p) => ($p->client()->isNotEmpty() && $p->client()->toUser() === $user));
+            return site()->find('orders')->grandChildren()->filter(fn($p) => ($p->client()->isNotEmpty() && $p->client()->toUser() === $user));
         }
 	],
 	'pagesMethods' => [
