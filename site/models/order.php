@@ -23,10 +23,25 @@ class OrderPage extends Page
       $emailsPage = kirby()->site()->find($parent);
       $allEmails = new Pages();
       
-      // Get emails from all year folders
-      foreach ($emailsPage->childrenAndDrafts() as $yearPage) {
-          if ($yearPage->intendedTemplate()->name() === 'emails-year') {
-              $allEmails = $allEmails->merge($yearPage->childrenAndDrafts());
+      // Get order creation date to limit search scope
+      $orderYearMonth = $this->timestamp()->toDate('Y-m');
+      
+      // Get emails from current and future months only (performance optimization)
+      foreach ($emailsPage->childrenAndDrafts() as $yearMonthPage) {
+          if ($yearMonthPage->intendedTemplate()->name() === 'emails-year') {
+              $pageYearMonth = $yearMonthPage->slug();
+
+              try {
+                  $pageDate = new DateTime($pageYearMonth . '-01');
+                  $orderDateComparison = new DateTime($orderYearMonth . '-01');
+                  
+                  if ($pageDate >= $orderDateComparison) {
+                      $allEmails = $allEmails->merge($yearMonthPage->childrenAndDrafts());
+                  }
+              } catch (Exception $e) {
+                  // Fallback: include this folder if date parsing fails
+                  $allEmails = $allEmails->merge($yearMonthPage->childrenAndDrafts());
+              }
           }
       }
       

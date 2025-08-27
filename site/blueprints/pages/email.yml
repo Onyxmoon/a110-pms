@@ -19,7 +19,7 @@ options:
     *: false
     admin: true
 
-num: '{{ page.sentDate }}'
+num: '{{ page.sentDate.toDate("Y-m") }}'
 
 status:
   listed:

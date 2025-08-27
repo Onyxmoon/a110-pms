@@ -8,7 +8,7 @@
  * 2. Moves existing emails to their respective year folders based on sentDate
  * 3. Preserves all email data and relationships
  * 
- * Usage: php migrate-emails.php
+ * Usage: php migrate-emails-2.php
  */
 
 require_once 'vendor/autoload.php';
