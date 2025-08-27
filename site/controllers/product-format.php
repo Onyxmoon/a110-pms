@@ -36,9 +36,27 @@ return function (Kirby $kirby, Site $site, Page $page) {
         $kirby->impersonate('kirby', function () use ($kirby, $site, $page, $user, &$alerts, &$success, &$data) {
             $orderId = '';
 
+            // Generate unique order ID and ensure year folder exists
+            $currentYear = date('Y');
+            $ordersPage = page('page://SQgD6luczt9LmMwI');
+            $yearPage = $ordersPage->findPageOrDraft($currentYear);
+            
+            // Create year page if it doesn't exist
+            if (!$yearPage) {
+                $yearPage = $ordersPage->createChild([
+                    'slug' => $currentYear,
+                    'template' => 'orders-year',
+                    'isDraft' => false,
+                    'content' => [
+                        'title' => $currentYear,
+                    ],
+                ]);
+                $yearPage->changeStatus('listed');
+            }
+            
             do {
                 $orderId = Str::upper(Uuid::generate(6));
-            } while (page('page://SQgD6luczt9LmMwI/')->findPageOrDraft($orderId) != null);
+            } while ($yearPage->findPageOrDraft($orderId) != null);
 
             $data = [
                 'material' => get('material'),
@@ -103,7 +121,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
             }
             
             if (empty($alerts)) {
-                $order = page('page://SQgD6luczt9LmMwI')->createChild([
+                $order = $yearPage->createChild([
                     'slug' => $orderId,
                     'template' => 'order',
                     'isDraft' => false,

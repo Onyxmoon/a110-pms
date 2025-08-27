@@ -20,7 +20,17 @@ class OrderPage extends Page
   }
 
   public function getRelatedEmails(String $parent = 'emails'): Pages {
-      return kirby()->site()->find($parent)->childrenAndDrafts()->filter(function ($child) {
+      $emailsPage = kirby()->site()->find($parent);
+      $allEmails = new Pages();
+      
+      // Get emails from all year folders
+      foreach ($emailsPage->childrenAndDrafts() as $yearPage) {
+          if ($yearPage->intendedTemplate()->name() === 'emails-year') {
+              $allEmails = $allEmails->merge($yearPage->childrenAndDrafts());
+          }
+      }
+      
+      return $allEmails->filter(function ($child) {
           return $child->reference()->toPages()->has($this);
       });
   }

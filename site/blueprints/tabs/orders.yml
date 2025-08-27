@@ -8,7 +8,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page.children.filterBy("orderStatus", "pending")
+        query: page.grandChildren.filterBy("orderStatus", "pending")
         label:
           de: Offene Aufträge
           en: Pending orders
@@ -17,7 +17,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page.children.filterBy("orderStatus", "inProgress")
+        query: page.grandChildren.filterBy("orderStatus", "inProgress")
         label:
           de: Aufträge in Produktion
           en: Orders in production
@@ -26,7 +26,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page.children.filterBy("orderStatus", "ready")
+        query: page.grandChildren.filterBy("orderStatus", "ready")
         label:
           de: Abholbereite Aufträge
           en: Ready for pickup
@@ -42,7 +42,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page.children.filterBy("orderStatus", "collected")
+        query: page.grandChildren.filterBy("orderStatus", "collected")
         label:
           de: Abgeschlossene Aufträge
           en: Picked up and completed orders
@@ -52,7 +52,7 @@ columns:
         extends: sections/orders
         status: listed
         search: true
-        query: page.children.filterBy("orderStatus", "cancelled")
+        query: page.grandChildren.filterBy("orderStatus", "cancelled")
         label:
           de: Stornierte Aufträge
           en: Cancelled orders

@@ -23,12 +23,13 @@
   },
   "require": {
     "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
-    "getkirby/cms": "^5.0.0",
+    "getkirby/cms": "^5.0.4",
     "ext-curl": "*",
     "getkirby/cli": "^1.6",
     "bnomei/kirby3-janitor": "^5.2",
     "ext-zip": "*",
-    "ext-fileinfo": "*"
+    "ext-fileinfo": "*",
+    "bnomei/kirby-turbo": "^5.1"
   },
   "config": {
     "allow-plugins": {
