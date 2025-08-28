@@ -99,6 +99,16 @@ return [
                 }
                 go();
             }
+        ],
+        [
+            'pattern' => 'orders/(:any)',
+            'action'  => function($orderSlug) {
+                // Redirect old order URLs to new year-based structure
+                if ($order = site()->find('orders')->grandChildren()->findBy('slug', $orderSlug)) {
+                    go($order->url());
+                }
+                $this->next();
+            }
         ]
     ]
 ];
