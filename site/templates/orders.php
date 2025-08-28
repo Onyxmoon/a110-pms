@@ -5,7 +5,7 @@ use Kirby\Cms\Page;
 snippet('layout', slots: true) ?>
 
 <?php
-$orders = $page->children()->filter(fn (Page $order) => $order->client()->toUser()?->is($kirby->user()) ?? false)->sortBy('timestamp', 'desc');
+$orders = $page->grandChildren()->filter(fn (Page $order) => $order->client()->toUser()?->is($kirby->user()) ?? false)->sortBy('timestamp', 'desc');
 
 if ($orders->isEmpty()): ?>
   <p>Es sind keine Aufträge vorhanden.</p>
