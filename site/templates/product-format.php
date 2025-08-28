@@ -55,6 +55,29 @@ snippet('layout', slots: true) ?>
         <label for="quantity">Auflage</label>
         <input type="number" name="quantity" id="quantity" value="<?= isset($data['quantity']) ? esc($data['quantity']) : '1' ?>" min="1" required <?= $disabledAttr ?>>
       </div>
+      <?php if ($page->dimensioningEnabled()->toBool()): ?>
+      <fieldset>
+        <legend>Bemaßung</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="dimensioningX">Breite <?php if ($page->dimensioningUnit()->isNotEmpty()): ?>(<?= $page->dimensioningUnit() ?>)<?php endif ?></label>
+            <input type="number" name="dimensioningX" id="dimensioningX" 
+                   value="<?= isset($data['dimensioningX']) ? esc($data['dimensioningX']) : ($page->dimensioningX()->isNotEmpty() ? $page->dimensioningX() : '') ?>" 
+                   step="0.01" min="0" required 
+                   <?= $page->dimensioningFixed()->toBool() && $page->dimensioningX()->isNotEmpty() ? 'readonly' : '' ?> 
+                   <?= $disabledAttr ?>>
+          </div>
+          <div class="field">
+            <label for="dimensioningY">Höhe <?php if ($page->dimensioningUnit()->isNotEmpty()): ?>(<?= $page->dimensioningUnit() ?>)<?php endif ?></label>
+            <input type="number" name="dimensioningY" id="dimensioningY" 
+                   value="<?= isset($data['dimensioningY']) ? esc($data['dimensioningY']) : ($page->dimensioningY()->isNotEmpty() ? $page->dimensioningY() : '') ?>" 
+                   step="0.01" min="0" required 
+                   <?= $page->dimensioningFixed()->toBool() && $page->dimensioningY()->isNotEmpty() ? 'readonly' : '' ?> 
+                   <?= $disabledAttr ?>>
+          </div>
+        </div>
+      </fieldset>
+      <?php endif ?>
       <div class="field">
         <label for="files">Datei(en)</label>
         <?php if ($page->printDataInstructions()->isNotEmpty()): ?>

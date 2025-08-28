@@ -4,7 +4,8 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 
 ## 2025
 
-### August 2025 - E-Mail Management & Segmentierung
+### August 2025 - E-Mail Management, Segmentierung & Bemaßung
+- ✨ **Produkt-Bemaßung**: Neue optionale Bemaßungsfunktion für Produktformate mit konfigurierbaren Einheiten, Voreinstellungen und Admin-Toggle
 - ✨ **Monatliche E-Mail-Segmentierung**: E-Mails können jetzt nach Monaten gefiltert und segmentiert werden
 - ✨ **Jahresweise Segmentierung**: Erweiterte Segmentierung für Bestellungen und E-Mails nach Jahren
 - 🔧 **FilePond Integration**: Moderne Drag-&-Drop-Dateiupload-Funktionalität mit Chunk-Verarbeitung

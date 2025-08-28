@@ -32,6 +32,20 @@
         <dt>Auflage</dt>
         <dd><?= $page->quantity() ?></dd>
       </div>
+      <?php if ($page->dimensioningX()->isNotEmpty() || $page->dimensioningY()->isNotEmpty()): ?>
+      <div class="order-dimensions">
+        <dt>Bemaßung</dt>
+        <dd>
+          <?php if ($page->dimensioningX()->isNotEmpty()): ?>
+            Breite: <?= $page->dimensioningX() ?><?php if ($page->dimensioningUnit()->isNotEmpty()): ?> <?= $page->dimensioningUnit() ?><?php endif ?>
+          <?php endif ?>
+          <?php if ($page->dimensioningY()->isNotEmpty()): ?>
+            <?php if ($page->dimensioningX()->isNotEmpty()): ?>, <?php endif ?>
+            Höhe: <?= $page->dimensioningY() ?><?php if ($page->dimensioningUnit()->isNotEmpty()): ?> <?= $page->dimensioningUnit() ?><?php endif ?>
+          <?php endif ?>
+        </dd>
+      </div>
+      <?php endif ?>
       <div class="order-comment">
         <dt>Kommentar</dt>
         <dd><?= $page->comment()->kt() ?></dd>

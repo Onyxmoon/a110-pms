@@ -68,6 +68,14 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 'organizationalUnit' => get('organizationalUnit'),
             ];
 
+            // Add dimensioning data if enabled
+            if ($page->dimensioningEnabled()->toBool()) {
+                $data['dimensioningEnabled'] = true;
+                $data['dimensioningX'] = get('dimensioningX');
+                $data['dimensioningY'] = get('dimensioningY');
+                $data['dimensioningUnit'] = $page->dimensioningUnit()->value();
+            }
+
             $rules = [
                 'material' => $page->materials()->isEmpty() ? [] : ['required'],
                 'quantity' => ['required', 'num'],
@@ -77,6 +85,14 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 'organizationalUnit' => ['required'],
             ];
 
+            // Add validation for dimensioning fields if enabled
+            if ($page->dimensioningEnabled()->toBool()) {
+                $rules['dimensioningX'] = ['required', 'num', 'min' => 0];
+                $rules['dimensioningY'] = ['required', 'num', 'min' => 0];
+                $messages['dimensioningX'] = 'Bitte geben Sie eine gültige <a href="#dimensioningX">Breite</a> ein.';
+                $messages['dimensioningY'] = 'Bitte geben Sie eine gültige <a href="#dimensioningY">Höhe</a> ein.';
+            }
+
             $messages = [
                 'material' => 'Bitte wählen Sie ein <a href="#material-' . ($page->materials()->toPages()->first()?->uuid() ?? '') . '">Material</a> aus.',
                 'quantity' => 'Bitte geben Sie eine <a href="#quantity">Menge</a> an.',
@@ -85,6 +101,7 @@ return function (Kirby $kirby, Site $site, Page $page) {
                 'organizationalType' => 'Bitte geben Sie den <a href="#organizationalType">Organisationstyp</a> an, in dem Sie arbeiten.',
                 'organizationalUnit' => 'Bitte geben Sie den Namen der <a href="#organizationalUnit">Organisationseinheit</a> an, in der Sie arbeiten.',
             ];
+
 
             if (invalid($data, $rules, $messages)) {
                 $alerts = invalid($data, $rules, $messages);

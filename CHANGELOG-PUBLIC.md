@@ -5,6 +5,7 @@ Alle Verbesserungen und neuen Funktionen, die das Bestellen und Verwalten von Dr
 ## 2025
 
 ### August 2025
+- 📏 **Bemaßung für Produkte**: Neue optionale Funktion zur Angabe von Breite und Höhe bei der Bestellung bei freien Formaten
 - ✨ **Neuer Datei-Upload**: Komplett neues Upload-System mit Drag-&-Drop, Chunk-Processing für große Dateien, Fortschrittsanzeige und verbesserter Benutzeroberfläche
 - 🏢 **Bestell-Kontext**: Neue Auswahlfelder im Bestellformular für den Kontext der Bestellung und die zugehörige Einheit - ermöglicht bessere Zuordnung der Bestellungen innerhalb der Hochschule
 
