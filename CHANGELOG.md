@@ -5,6 +5,7 @@ Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert
 ## 2025
 
 ### August 2025 - E-Mail Management, Segmentierung & Bemaßung
+- ✨ **Auftragsstornierung**: Kunden und Admins können im Frontend offene Aufträge selbst stornieren mit benutzerfreundlicher Fehlerbehandlung
 - ✨ **Produkt-Bemaßung**: Neue optionale Bemaßungsfunktion für Produktformate mit konfigurierbaren Einheiten, Voreinstellungen und Admin-Toggle
 - ✨ **Monatliche E-Mail-Segmentierung**: E-Mails können jetzt nach Monaten gefiltert und segmentiert werden
 - ✨ **Jahresweise Segmentierung**: Erweiterte Segmentierung für Bestellungen und E-Mails nach Jahren

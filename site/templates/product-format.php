@@ -109,7 +109,7 @@ snippet('layout', slots: true) ?>
             <input type="text" name="purpose" id="purpose" required value="<?= isset($data['purpose']) ? esc($data['purpose']) : null ?>" <?= $disabledAttr ?>>
           </div>
           <div class="field">
-            <label for="organizationalType">Kontext der Bestellung</label>
+            <label for="organizationalType">Kontext des Auftrags</label>
             <div class="select-wrapper">
               <select name="organizationalType" id="organizationalType" required <?= $disabledAttr ?>>
                 <option value="" disabled>Bitte auswählen</option>
