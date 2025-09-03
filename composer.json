@@ -29,7 +29,8 @@
     "bnomei/kirby3-janitor": "^5.2",
     "ext-zip": "*",
     "ext-fileinfo": "*",
-    "mpdf/mpdf": "^8.2"
+    "mpdf/mpdf": "^8.2",
+    "nerdcel/kirby-impersonate": "^0.0.1"
   },
   "config": {
     "allow-plugins": {
