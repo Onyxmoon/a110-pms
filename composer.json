@@ -29,7 +29,7 @@
     "bnomei/kirby3-janitor": "^5.2",
     "ext-zip": "*",
     "ext-fileinfo": "*",
-    "bnomei/kirby-turbo": "^5.1"
+    "mpdf/mpdf": "^8.2"
   },
   "config": {
     "allow-plugins": {

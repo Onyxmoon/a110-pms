@@ -1,0 +1,22 @@
+{
+	"name": "a110/filepond",
+	"description": "A110 Filepond",
+	"type": "kirby-plugin",
+	"version": "1.0.0",
+	"authors": [
+		{
+			"name": "Philipp Borucki",
+			"email": "philipp.borucki@stud.hs-flensburg.de"
+		}
+	],
+	"require": {
+		"php": ">=8.1.0 <8.4.0",
+		"getkirby/cms": "^4.0",
+		"getkirby/composer-installer": "^1.1"
+	},
+	"config": {
+		"allow-plugins": {
+			"getkirby/composer-installer": true
+		}
+	}
+}

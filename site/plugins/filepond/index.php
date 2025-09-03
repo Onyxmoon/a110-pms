@@ -5,7 +5,8 @@ use Kirby\Cms\App as Kirby;
 // Autoload Helper class
 require_once __DIR__ . '/src/Helper.php';
 
-Kirby::plugin('a110/filepond', [
+Kirby::plugin('a110/filepond',
+    extends: [
     'options' => [
         'maxFileSize' => '1024MB',
         'acceptedFileTypes' => ['application/pdf'],
@@ -40,7 +41,7 @@ Kirby::plugin('a110/filepond', [
             'buttonProcessItem' => 'Upload'
         ]
     ],
-    
+
     'routes' => [
         [
             'pattern' => 'filepond/upload',
@@ -85,29 +86,33 @@ Kirby::plugin('a110/filepond', [
             }
         ],
     ],
-    
+
     'snippets' => [
         'filepond' => __DIR__ . '/snippets/filepond.php'
     ],
-    
+
     'hooks' => [
         'system.loadPlugins:after' => function () {
             // Cleanup old temporary files
             \A110\FilePond\Helper::cleanupTempFiles();
         }
     ],
-    
+
     'templateFunctions' => [
         'filepondAssets' => function () {
             $css = '<link rel="stylesheet" href="/filepond/assets/css/filepond.css">';
             $js = '<script src="/filepond/assets/js/filepond.min.js"></script>' .
                   '<script src="/filepond/assets/js/filepond-plugin-file-validate-type.min.js"></script>' .
                   '<script src="/filepond/assets/js/filepond-plugin-file-validate-size.min.js"></script>';
-            
+
             return (object)[
                 'css' => $css,
                 'js' => $js
             ];
         }
     ]
-]);
+],
+    license: [
+        'link'   => 'https://a-110.de',
+        'status' => 'active',
+    ]);
