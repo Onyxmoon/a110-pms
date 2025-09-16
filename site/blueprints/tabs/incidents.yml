@@ -1,0 +1,87 @@
+label:
+  de: Vorfälle
+  en: Incidents
+icon: alert
+columns:
+  - sections:
+      incidents:
+        type: pages
+        status: all
+        parent: site.index(true).find('incidents')
+        template: incident
+        label:
+          de: Alle Vorfälle
+          en: All Incidents
+        empty:
+          de: Noch keine Vorfälle erstellt
+          en: No incidents created yet
+        search: true
+        sortBy: timestamp desc
+  - sections:
+      openSection:
+        type: pages
+        status: listed
+        search: true
+        query: site.index(true).find('incidents').children.filterBy("incidentStatus", "open")
+        label:
+          de: Offene Vorfälle
+          en: Open Incidents
+        empty:
+          de: Keine offenen Vorfälle
+          en: No open incidents
+        template: incident
+        info: "{{ page.formattedPriority }} - {{ page.category.upper }}"
+        sortBy: priority desc timestamp desc
+  - sections:
+      inProgressSection:
+        type: pages
+        status: listed
+        search: true
+        query: site.index(true).find('incidents').children.filterBy("incidentStatus", "in-progress")
+        label:
+          de: In Bearbeitung
+          en: In Progress
+        empty:
+          de: Keine Vorfälle in Bearbeitung
+          en: No incidents in progress
+        template: incident
+        info: "{{ page.formattedPriority }} - {{ page.assignedTo.toUser.name }}"
+        sortBy: priority desc timestamp desc
+  - sections:
+      resolvedSection:
+        type: pages
+        status: listed
+        search: true
+        query: site.index(true).find('incidents').children.filterBy("incidentStatus", "resolved")
+        label:
+          de: Gelöste Vorfälle
+          en: Resolved Incidents
+        empty:
+          de: Keine gelösten Vorfälle
+          en: No resolved incidents
+        template: incident
+        info: "{{ page.formattedPriority }} - {{ page.category.upper }}"
+        sortBy: timestamp desc
+        limit: 20
+  - sections:
+      spacer:
+        type: fields
+        fields:
+          lineIncidentOverview:
+            type: line
+  - sections:
+      closedSection:
+        type: pages
+        status: listed
+        search: true
+        query: site.index(true).find('incidents').children.filterBy("incidentStatus", "closed")
+        label:
+          de: Geschlossene Vorfälle
+          en: Closed Incidents
+        empty:
+          de: Keine geschlossenen Vorfälle
+          en: No closed incidents
+        template: incident
+        info: "{{ page.formattedPriority }} - {{ page.category.upper }}"
+        sortBy: timestamp desc
+        limit: 50

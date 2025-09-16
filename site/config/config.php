@@ -34,6 +34,11 @@ return [
                 go('panel/site?tab=emails');
             }
             #endregion
+            #region Redirect incidents collection page to incidents site tab
+            if ($path === 'panel/pages/incidents' && $method === 'GET') {
+                go('panel/site?tab=incidents');
+            }
+            #endregion
         },
         'route:after' => function (Route $route, string $path, string $method, mixed $result) {
             #region Login interceptions
@@ -59,6 +64,26 @@ return [
             }
             #endregion
         },
+        'page.create:after' => function (Page $page) {
+            // Set defaults for new incidents
+            if ($page->intendedTemplate()->name() === 'incident') {
+                $updates = [];
+
+                // Set reportedBy automatically
+                if ($page->reportedBy()->isEmpty()) {
+                    $updates['reportedBy'] = kirby()->user()->id();
+                }
+
+                // Set timestamp if empty or invalid
+                if ($page->timestamp()->isEmpty() || $page->timestamp()->toTimestamp() <= 0) {
+                    $updates['timestamp'] = time();
+                }
+
+                if (!empty($updates)) {
+                    $page->update($updates);
+                }
+            }
+        },
         'page.update:after' => function (Page $newPage, Page $oldPage)   {
             // Insert account that processes the order once the order is processed
             if (
@@ -69,6 +94,26 @@ return [
                 $newPage->update([
                     'processedBy' => kirby()->user()->id(),
                 ]);
+            }
+
+            // Handle incident status changes for resolvedAt timestamp
+            if ($newPage->intendedTemplate()->name() === 'incident') {
+                $oldStatus = $oldPage->incidentStatus()->value();
+                $newStatus = $newPage->incidentStatus()->value();
+
+                // Set resolvedAt when incident becomes resolved or closed
+                if (!in_array($oldStatus, ['resolved', 'closed']) && in_array($newStatus, ['resolved', 'closed'])) {
+                    $newPage->update([
+                        'resolvedAt' => time(),
+                    ]);
+                }
+
+                // Clear resolvedAt when incident is reopened
+                if (in_array($oldStatus, ['resolved', 'closed']) && !in_array($newStatus, ['resolved', 'closed'])) {
+                    $newPage->update([
+                        'resolvedAt' => '',
+                    ]);
+                }
             }
         }
     ],

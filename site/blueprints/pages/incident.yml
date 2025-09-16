@@ -1,0 +1,271 @@
+title:
+  en: Incident
+  de: Vorfall
+
+icon: alert
+
+options:
+  changeSlug: false
+  changeTitle: false
+  changeStatus: false
+  move: false
+  duplicate: false
+
+status:
+  listed:
+    label:
+      de: Aktiv
+      en: Active
+
+create:
+  status: listed
+  title:
+    label:
+      de: Titel des Vorfalls
+      en: Title of the incident
+  slug: "{{ page.date.toDate('Y-m-d') }}-{{ page.title.slug }}"
+  fields:
+    - incidentStatus
+    - priority
+    - category
+    - affectedSystems
+
+num: '{{ page.timestamp }}'
+
+buttons:
+  open: true
+  settings: true
+
+tabs:
+  incidentOverview:
+    label:
+      de: Vorfall-Übersicht
+      en: Incident Overview
+    icon: alert
+    columns:
+      - width: 2/3
+        sections:
+          config:
+            type: fields
+            fields:
+              config:
+                label:
+                  en: Configuration
+                  de: Konfiguration
+                type: headline
+                numbered: false
+              incidentStatus:
+                type: toggles
+                label:
+                  en: Status
+                  de: Status
+                grow: true
+                required: true
+                default: open
+                options:
+                  open:
+                    value: open
+                    text:
+                      de: Offen
+                      en: Open
+                    icon: circle
+                  in-progress:
+                    value: in-progress
+                    text:
+                      de: In Bearbeitung
+                      en: In Progress
+                    icon: circle-half
+                  resolved:
+                    value: resolved
+                    text:
+                      de: Gelöst
+                      en: Resolved
+                    icon: circle-filled
+                  closed:
+                    value: closed
+                    text:
+                      de: Geschlossen
+                      en: Closed
+                    icon: check
+              priority:
+                type: select
+                label:
+                  en: Priority
+                  de: Priorität
+                required: true
+                options:
+                  low:
+                    value: low
+                    text:
+                      de: Niedrig
+                      en: Low
+                  medium:
+                    value: medium
+                    text:
+                      de: Mittel
+                      en: Medium
+                  high:
+                    value: high
+                    text:
+                      de: Hoch
+                      en: High
+                  critical:
+                    value: critical
+                    text:
+                      de: Kritisch
+                      en: Critical
+                default: medium
+              category:
+                type: select
+                label:
+                  en: Category
+                  de: Kategorie
+                required: true
+                options:
+                  technical:
+                    value: technical
+                    text:
+                      de: Technisch
+                      en: Technical
+                  service:
+                    value: service
+                    text:
+                      de: Service
+                      en: Service
+                  security:
+                    value: security
+                    text:
+                      de: Sicherheit
+                      en: Security
+                  infrastructure:
+                    value: infrastructure
+                    text:
+                      de: Infrastruktur
+                      en: Infrastructure
+              affectedSystems:
+                type: multiselect
+                label:
+                  en: Affected Systems
+                  de: Betroffene Systeme
+                options:
+                  print-system:
+                    value: print-system
+                    text:
+                      de: Drucksystem
+                      en: Print System
+                  panel:
+                    value: panel
+                    text:
+                      de: Admin Panel
+                      en: Admin Panel
+                  website:
+                    value: website
+                    text:
+                      de: Website
+                      en: Website
+                  email:
+                    value: email
+                    text:
+                      de: E-Mail System
+                      en: E-Mail System
+                  database:
+                    value: database
+                    text:
+                      de: Datenbank
+                      en: Database
+              timestampDisplay:
+                width: 1/2
+                label:
+                  en: Created
+                  de: Erstellt
+                type: info
+                text: "{{ page.formattedTimestamp }}"
+                theme: passive
+              timestamp:
+                type: hidden
+                default: "{{ Date.now }}"
+              resolvedAt:
+                type: hidden
+              frontendVisibility:
+                width: 1/2
+                type: toggle
+                label:
+                  de: Im Frontend anzeigen
+                  en: Show in Frontend
+                text:
+                  - de: Nur intern sichtbar
+                    en: Internal only
+                  - de: Öffentlich sichtbar
+                    en: Publicly visible
+                help:
+                  de: Bestimmt, ob der Vorfall auf der öffentlichen Status-Seite angezeigt wird
+                  en: Determines if the incident is shown on the public status page
+              title:
+                label:
+                  en: Internal Title
+                  de: Interner Titel
+                type: text
+                required: true
+                help:
+                  de: Nur für interne Verwendung im Panel
+                  en: For internal use in panel only
+              description:
+                label:
+                  en: Internal Description
+                  de: Interne Beschreibung
+                type: textarea
+                size: medium
+                help:
+                  de: Detaillierte interne Beschreibung des Vorfalls
+                  en: Detailed internal description of the incident
+              publicTitle:
+                label:
+                  en: Public Title
+                  de: Öffentlicher Titel
+                type: text
+                help:
+                  de: Titel für die öffentliche Anzeige (wenn Frontend-Sichtbarkeit aktiviert)
+                  en: Title for public display (when frontend visibility is enabled)
+                when:
+                  frontendVisibility: true
+              publicDescription:
+                label:
+                  en: Public Description
+                  de: Öffentliche Beschreibung
+                type: textarea
+                size: medium
+                help:
+                  de: Benutzerfreundliche Beschreibung für die Öffentlichkeit
+                  en: User-friendly description for the public
+                when:
+                  frontendVisibility: true
+              internalNotes:
+                label:
+                  en: Internal Notes
+                  de: Interne Notizen
+                help:
+                  en: Not visible to the public
+                  de: Nicht öffentlich sichtbar
+                type: textarea
+                size: medium
+      - width: 1/3
+        fields:
+          responsibility:
+            label:
+              en: Responsibility
+              de: Verantwortlichkeit
+            type: headline
+            numbered: false
+          assignedTo:
+            label:
+              en: Assigned to
+              de: Zugewiesen an
+            type: users
+            multiple: false
+          reportedBy:
+            label:
+              en: Reported by
+              de: Gemeldet von
+            type: users
+            multiple: false
+            default: '{{ kirby.user.id }}'

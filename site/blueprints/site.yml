@@ -10,6 +10,7 @@ tabs:
   products: tabs/products
   materials: tabs/materials
   emails: tabs/email-config
+  incidents: tabs/incidents
   options:
     label:
       de: Optionen

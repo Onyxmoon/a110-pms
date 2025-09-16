@@ -1,0 +1,39 @@
+title:
+  de: Vorfälle
+  en: Incidents
+
+icon: alert
+
+options:
+  create: true
+  changeSlug: false
+  changeTitle: false
+  changeStatus: false
+  move: false
+  duplicate: false
+  delete: false
+
+num: date
+
+status:
+  listed:
+    label:
+      de: Aktiv
+      en: Active
+
+create:
+  incident:
+    num: '{{ kirby.request.timestamp }}'
+    slug: 'incident-{{ kirby.request.timestamp }}'
+    title: 'Vorfall {{ kirby.request.timestamp | date("d.m.Y H:i") }}'
+    status: listed
+    content:
+      incidentStatus: open
+      priority: medium
+      category: technical
+      timestamp: '{{ kirby.request.timestamp }}'
+      reportedBy: '{{ kirby.user.id }}'
+      title: 'Vorfall {{ kirby.request.timestamp | date("d.m.Y H:i") }}'
+
+buttons:
+  open: true

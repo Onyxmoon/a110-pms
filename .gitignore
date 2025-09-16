@@ -57,6 +57,7 @@ Icon
 !/site/plugins/local
 !/site/plugins/local-email
 !/site/plugins/filepond
+!/site/plugins/label-generator
 
 /content/*
 !/content/products

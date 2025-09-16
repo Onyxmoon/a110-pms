@@ -18,6 +18,7 @@
       <?php endif ?>
       <h1><?= $slots->displayTitle() ?? $page->title()->esc() ?></h1>
       <?php snippet('global-alert') ?>
+      <?php snippet('incident-banner') ?>
       <?= $slots->default() ?>
     </main>
     <footer>
