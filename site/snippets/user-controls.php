@@ -19,6 +19,9 @@
       </li>
       <?php endif ?>
       <li>
+        <a href="<?= url('incidents') ?>">Status</a>
+      </li>
+      <li>
         <a href="<?= url('logout') ?>">Abmelden</a>
       </li>
     <?php else: ?>

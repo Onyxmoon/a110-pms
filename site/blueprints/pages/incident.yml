@@ -27,7 +27,6 @@ create:
   fields:
     - incidentStatus
     - priority
-    - category
     - affectedSystems
 
 num: '{{ page.timestamp }}'
@@ -115,64 +114,47 @@ tabs:
                       de: Kritisch
                       en: Critical
                 default: medium
-              category:
-                type: select
-                label:
-                  en: Category
-                  de: Kategorie
-                required: true
-                options:
-                  technical:
-                    value: technical
-                    text:
-                      de: Technisch
-                      en: Technical
-                  service:
-                    value: service
-                    text:
-                      de: Service
-                      en: Service
-                  security:
-                    value: security
-                    text:
-                      de: Sicherheit
-                      en: Security
-                  infrastructure:
-                    value: infrastructure
-                    text:
-                      de: Infrastruktur
-                      en: Infrastructure
               affectedSystems:
                 type: multiselect
                 label:
                   en: Affected Systems
                   de: Betroffene Systeme
                 options:
-                  print-system:
-                    value: print-system
+                  digital-print:
+                    value: digital-print
                     text:
-                      de: Drucksystem
-                      en: Print System
-                  panel:
-                    value: panel
+                      de: Digitaldruck
+                      en: Digital Print
+                  large-format:
+                    value: large-format
                     text:
-                      de: Admin Panel
-                      en: Admin Panel
-                  website:
-                    value: website
+                      de: Großformatdruck
+                      en: Large Format Print
+                  finishing:
+                    value: finishing
                     text:
-                      de: Website
-                      en: Website
-                  email:
-                    value: email
+                      de: Weiterverarbeitung
+                      en: Finishing
+                  special-print:
+                    value: special-print
                     text:
-                      de: E-Mail System
-                      en: E-Mail System
-                  database:
-                    value: database
+                      de: Spezialdruck
+                      en: Special Print
+                  material-storage:
+                    value: material-storage
                     text:
-                      de: Datenbank
-                      en: Database
+                      de: Material & Lager
+                      en: Material & Storage
+                  online-system:
+                    value: online-system
+                    text:
+                      de: Online-System
+                      en: Online System
+                  # staff-service:
+                  #   value: staff-service
+                  #   text:
+                  #     de: Personal & Service
+                  #     en: Staff & Service
               timestampDisplay:
                 width: 1/2
                 label:
@@ -190,17 +172,18 @@ tabs:
                 width: 1/2
                 type: toggle
                 label:
-                  de: Im Frontend anzeigen
-                  en: Show in Frontend
+                  de: Öffentlich kommunizieren
+                  en: Communicate Publicly
                 text:
-                  - de: Nur intern sichtbar
+                  - de: Nur intern
                     en: Internal only
-                  - de: Öffentlich sichtbar
-                    en: Publicly visible
+                  - de: Öffentlich
+                    en: Public
                 help:
                   de: Bestimmt, ob der Vorfall auf der öffentlichen Status-Seite angezeigt wird
                   en: Determines if the incident is shown on the public status page
               title:
+                width: 1/2
                 label:
                   en: Internal Title
                   de: Interner Titel
@@ -209,7 +192,19 @@ tabs:
                 help:
                   de: Nur für interne Verwendung im Panel
                   en: For internal use in panel only
+              publicTitle:
+                width: 1/2
+                label:
+                  en: Public Title
+                  de: Öffentlicher Titel
+                type: text
+                help:
+                  de: Titel für die öffentliche Anzeige
+                  en: Title for public display
+                when:
+                  frontendVisibility: true
               description:
+                width: 1/2
                 label:
                   en: Internal Description
                   de: Interne Beschreibung
@@ -218,17 +213,8 @@ tabs:
                 help:
                   de: Detaillierte interne Beschreibung des Vorfalls
                   en: Detailed internal description of the incident
-              publicTitle:
-                label:
-                  en: Public Title
-                  de: Öffentlicher Titel
-                type: text
-                help:
-                  de: Titel für die öffentliche Anzeige (wenn Frontend-Sichtbarkeit aktiviert)
-                  en: Title for public display (when frontend visibility is enabled)
-                when:
-                  frontendVisibility: true
               publicDescription:
+                width: 1/2
                 label:
                   en: Public Description
                   de: Öffentliche Beschreibung
@@ -239,15 +225,6 @@ tabs:
                   en: User-friendly description for the public
                 when:
                   frontendVisibility: true
-              internalNotes:
-                label:
-                  en: Internal Notes
-                  de: Interne Notizen
-                help:
-                  en: Not visible to the public
-                  de: Nicht öffentlich sichtbar
-                type: textarea
-                size: medium
       - width: 1/3
         fields:
           responsibility:

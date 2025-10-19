@@ -1,0 +1,9 @@
+Title: Status
+
+----
+
+Text: Hier werden alle systemweiten Vorfälle und deren Status angezeigt.
+
+----
+
+Uuid: 76d7fdd2da65

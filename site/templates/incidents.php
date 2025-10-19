@@ -1,12 +1,15 @@
-<?php snippet('layout', slots: true) ?>
+<?php use Kirby\Cms\Blueprint;
+use Kirby\Exception\NotFoundException;
+
+snippet('layout', slots: true) ?>
 
 <?php slot('displayTitle') ?>
-  Druckerei-Status
+  Status
 <?php endslot() ?>
 
 <?php slot() ?>
   <div class="intro">
-    <p>Aktuelle Informationen zum Status unserer Druckmaschinen und Services.</p>
+    <p>Aktuelle Informationen zum Status der Druckmaschinen und Dienstleistungen.</p>
   </div>
 
   <?php
@@ -34,22 +37,28 @@
 
   <!-- Service Status Grid -->
   <?php
-  // Gruppiere alle Services für Status-Grid (basierend auf Blueprint-Optionen)
-  $allSystems = [
-    'print-system' => 'Druckmaschinen',
-    'scanning' => 'Scanner & Kopierer',
-    'binding' => 'Bindemaschinen',
-    'cutting' => 'Schneidemaschinen',
-    'folding' => 'Falzmaschinen',
-    'booking' => 'Buchungssystem'
-  ];
+  // Hole das Blueprint für einzelne Incidents (nicht die Übersichtsseite)
+  try {
+    $incidentBlueprint = Blueprint::find('pages/incident');
+  } catch (NotFoundException $e) {
+    error_log($e);
+  }
+
+  $allSystems = [];
+
+  if (isset($incidentBlueprint['tabs']['incidentOverview']['columns'][0]['sections']['config']['fields']['affectedSystems']['options'])) {
+    foreach ($incidentBlueprint['tabs']['incidentOverview']['columns'][0]['sections']['config']['fields']['affectedSystems']['options'] as $key => $option) {
+      $allSystems[$key] = $option['text']['de'] ?? $option['text']['en'] ?? $key;
+    }
+  }
 
   $systemStatus = [];
   foreach ($allSystems as $key => $name) {
     $systemStatus[$key] = [
       'name' => $name,
       'status' => 'operational', // default
-      'incidents' => [] // Array aller aktiven Incidents für dieses System
+      'incidents' => [], // Array aller aktiven Incidents für dieses System
+      'allIncidents' => [] // Alle Incidents (inkl. behobene) für Timeline
     ];
   }
 
@@ -102,26 +111,58 @@
         <div class="status-header">
           <h3 class="service-title"><?= $service['name'] ?>&nbsp;→</h3>
           <div class="status-indicator status-indicator--<?= $service['status'] ?>">
-            <span class="status-square"></span>
-            <span class="status-label"><?= match($service['status']) {
+            <?= match($service['status']) {
               'operational' => 'Verfügbar',
               'degraded' => 'Eingeschränkt',
               'partial-outage' => 'Teilausfall',
               'major-outage' => 'Störung',
               default => 'Unbekannt'
-            } ?></span>
+            } ?>
           </div>
         </div>
 
-        <!-- 30-Tage Status-Timeline als horizontale Quadrate -->
+        <!-- Status-Timeline als horizontale Quadrate -->
         <div class="status-timeline">
-          <span class="timeline-label">30 Tage</span>
           <div class="timeline-track">
             <?php
-            // Generiere 30-Tage Timeline
+            // Generiere 30-Tage Timeline basierend auf tatsächlichen Incident-Daten
+            $today = strtotime('today');
             for ($i = 29; $i >= 0; $i--) {
-              $dayStatus = ($i < 3 && $service['status'] !== 'operational') ? $service['status'] : 'operational';
-              $date = date('d.m', strtotime("-$i days"));
+              $dayStart = strtotime("-$i days", $today);
+              $dayEnd = $dayStart + 86399; // 23:59:59 am selben Tag
+              $dayStatus = 'operational';
+
+              // Prüfe alle Incidents dieses spezifischen Systems
+              foreach ($service['incidents'] as $incident) {
+                $incidentStart = $incident->timestamp()->toInt();
+                $incidentEnd = $incident->resolvedAt()->isNotEmpty()
+                  ? $incident->resolvedAt()->toInt()
+                  : time(); // Wenn nicht behoben, bis jetzt
+
+                 //Debug: Nur für Großformatdruck
+                 if ($key === 'large-format') {
+                   echo "<!-- Day $i: " . date('Y-m-d H:i', $dayStart) . " to " . date('Y-m-d H:i', $dayEnd) . " -->";
+                   echo "<!-- Incident: " . date('Y-m-d H:i', $incidentStart) . " to " . date('Y-m-d H:i', $incidentEnd) . " -->";
+                 }
+
+                // Wenn der Incident an diesem Tag aktiv war
+                if ($incidentStart <= $dayEnd && $incidentEnd >= $dayStart) {
+                  $incidentStatus = match($incident->priority()->value()) {
+                    'critical' => 'major-outage',
+                    'high' => 'partial-outage',
+                    'medium' => 'degraded',
+                    'low' => 'degraded',
+                    default => 'operational'
+                  };
+
+                  // Höchste Priorität gewinnt
+                  if ($statusPriority[$incidentStatus] > $statusPriority[$dayStatus]) {
+                    $dayStatus = $incidentStatus;
+                  }
+                }
+              }
+
+              $date = date('d.m', $dayStart);
               echo "<div class=\"timeline-day timeline-day--$dayStatus\" title=\"$date\"></div>";
             }
             ?>
