@@ -885,11 +885,15 @@ code {
 
 /* Service Incident (einzelne Incidents pro Service) */
 .service-incident {
-  margin-bottom: 0.5rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--hsfl-foreground);
 }
 
 .service-incident:last-child {
   margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 /* Status Timeline - Horizontale Quadrate */
@@ -963,104 +967,7 @@ code {
   pointer-events: none;
 }
 
-/* Aktive Incidents Liste */
-ul.active-incidents {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-}
-
-ul.active-incidents li {
-  border-top: 2px solid var(--hsfl-foreground);
-  padding: 1.5rem 0;
-  margin-bottom: 1rem;
-}
-
-ul.active-incidents li:last-child {
-  border-bottom: 2px solid var(--hsfl-foreground);
-}
-
-.active-incident {
-  display: grid;
-  gap: 1rem;
-}
-
-.incident-header {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.incident-priority-badge,
-.incident-status-badge {
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.incident-priority-badge.priority-critical {
-  background: var(--hsfl-red);
-  color: var(--hsfl-white);
-}
-
-.incident-priority-badge.priority-high {
-  background: var(--hsfl-pink);
-  color: var(--hsfl-white);
-}
-
-.incident-priority-badge.priority-medium {
-  background: var(--hsfl-orange);
-  color: var(--hsfl-white);
-}
-
-.incident-priority-badge.priority-low {
-  background: var(--hsfl-foreground);
-  color: var(--hsfl-background);
-  opacity: 0.8;
-}
-
-.incident-status-badge {
-  background: var(--hsfl-blue);
-  color: var(--hsfl-white);
-}
-
-.incident-main strong {
-  font-size: 1.25rem;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-.incident-description {
-  margin: 0.75rem 0;
-  line-height: 1.5;
-  color: var(--hsfl-foreground);
-  opacity: 0.9;
-}
-
-.incident-meta {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  font-size: 0.875rem;
-}
-
-.incident-systems,
-.incident-timing {
-  padding: 0.5rem 0;
-}
-
-.incident-systems strong,
-.incident-timing strong {
-  font-weight: 600;
-  margin-right: 0.5rem;
-}
-
-/* Historische Incidents für Incidents Page */
+/* Historische Incidents */
 ul.historical-incidents {
   list-style-type: none;
   padding: 0;
@@ -1104,24 +1011,83 @@ ul.historical-incidents li:last-child {
   white-space: nowrap;
 }
 
-/* Priority Border für Incidents */
-.priority-critical {
-  border-left: 3px solid var(--hsfl-red);
-  padding-left: 0.5rem;
+/* Incident Detail Page - Typografischer Ansatz */
+.incident-detail {
+  border-left: 4px solid var(--hsfl-foreground);
+  padding-left: 1.5rem;
 }
 
-.priority-high {
-  border-left: 3px solid var(--hsfl-pink);
-  padding-left: 0.5rem;
+.incident-detail.priority-critical {
+  border-left-color: var(--hsfl-red);
 }
 
-.priority-medium {
-  border-left: 3px solid var(--hsfl-orange);
-  padding-left: 0.5rem;
+.incident-detail.priority-high {
+  border-left-color: var(--hsfl-pink);
 }
 
-.priority-low {
-  border-left: 3px solid var(--hsfl-foreground);
-  padding-left: 0.5rem;
-  opacity: 0.6;
+.incident-detail.priority-medium {
+  border-left-color: var(--hsfl-orange);
 }
+
+.incident-detail.priority-low {
+  border-left-color: var(--hsfl-foreground);
+  opacity: 0.8;
+}
+
+.incident-detail-header {
+  margin-bottom: 3rem;
+}
+
+.incident-detail-meta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.incident-detail h1 {
+  margin: 0 0 1rem 0;
+  padding: 0;
+  border: none;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.incident-detail-systems {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+}
+
+.incident-detail-timestamp {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+.incident-detail-description {
+  margin-bottom: 3rem;
+  max-width: 50rem;
+  line-height: 1.6;
+}
+
+.incident-detail-description p {
+  margin: 1rem 0;
+}
+
+.incident-detail-internal {
+  background-color: var(--hsfl-warning);
+  color: var(--hsfl-white);
+  padding: 1.5rem 1.75rem;
+  margin-top: 3rem;
+  max-width: 50rem;
+}
+
+.incident-detail-internal h2 {
+  color: var(--hsfl-white);
+  margin-top: 0;
+}
+
