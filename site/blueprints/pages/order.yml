@@ -251,6 +251,25 @@ tabs:
             error:
               en: Error generating label
               de: Fehler beim Erstellen des Etiketts
+          generateLabelQRName:
+            width: 1/2
+            type: janitor
+            label:
+              en: QR Label with name
+              de: QR-Etikett mit Namen erstellen
+            icon: tag
+            command: label-generator:generate-qr-name
+            intab: true
+            cooldown: 3000
+            progress:
+              en: Generating label…
+              de: Etikett wird erstellt…
+            success:
+              en: Label generated!
+              de: Etikett erstellt!
+            error:
+              en: Error generating label
+              de: Fehler beim Erstellen des Etiketts
           saveable:
             extends: fields/saveable-contact-information
             fields:
