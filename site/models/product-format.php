@@ -4,6 +4,7 @@ use Kirby\Cms\Page;
 
 class ProductFormatPage extends Page {
   public function fullName(): string {
-    return $this->title() . ' ← ' . $this->parents()->slice(0, -1)->join(' ← ');
+      $parents = $this->parents()->slice(0, -1)->pluck('title');
+      return $this->title() . ' ← ' . implode(' ← ', $parents);
   }
 }
