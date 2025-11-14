@@ -17,6 +17,11 @@ body > div > main > h1 {
   display: none;
 }
 
+/* Hide global alert */
+body > div > main > .alert {
+  display: none;
+}
+
 /* Hidden scanner input (always focused for barcode scanner) */
 .scanner-input {
   position: absolute;
