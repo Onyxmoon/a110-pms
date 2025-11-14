@@ -201,7 +201,7 @@ main > div {
   <!-- Scanner status -->
   <div class="scanner-status">
     <div class="scanner-status-text">
-      <h2>Selbstabholung bereit</h2>
+      <h2>Self-Service Pickup</h2>
       <p>Bitte Aufträge mit dem Scanner erfassen und die Abholung bestätigen</p>
     </div>
     <div class="scanner-status-icon">
@@ -220,7 +220,7 @@ main > div {
   <!-- Scanned orders list -->
   <div class="scanned-orders">
     <?php if (!empty($scannedOrders)): ?>
-      <h2>Gescannte Aufträge (<?= count($scannedOrders) ?>)</h2>
+      <h2><?= count($scannedOrders) ?> <?= count($scannedOrders) > 1 ? "erfasste Aufträge" : "erfasster Auftrag" ?></h2>
       <ul class="orders">
         <?php foreach ($scannedOrders as $order): ?>
           <li>
@@ -247,7 +247,7 @@ main > div {
                     <input type="hidden" name="action" value="remove">
                     <input type="hidden" name="orderId" value="<?= esc($order['id']) ?>">
                     <input type="hidden" name="csrf" value="<?= csrf() ?>">
-                    <button type="submit" onclick="return confirm('Auftrag aus der Liste entfernen?')">
+                    <button type="submit">
                       Entfernen
                     </button>
                   </form>
@@ -284,9 +284,8 @@ main > div {
         <input type="hidden" name="csrf" value="<?= csrf() ?>">
         <button
           type="submit"
-          onclick="return confirm('<?= count($scannedOrders) ?> Auftrag/Aufträge als abgeholt markieren?')"
         >
-          <?= count($scannedOrders) ?> Auftrag/Aufträge als abgeholt bestätigen
+          Abholung bestätigen
         </button>
       </form>
     </div>
@@ -356,7 +355,7 @@ document.addEventListener('DOMContentLoaded', function() {
       setTimeout(function() {
         alert.remove();
       }, 500); // Remove after fade-out transition completes
-    }, 30000); // 30 seconds
+    }, 5000); // 30 seconds
   });
 });
 </script>
