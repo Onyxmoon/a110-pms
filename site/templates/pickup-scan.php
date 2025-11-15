@@ -210,14 +210,12 @@ main > div {
       <p>Bitte Aufträge mit dem Scanner erfassen und die Abholung bestätigen</p>
     </div>
     <div class="scanner-status-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-        <g>
-          <polygon points="4 4 9 4 9 2 2 2 2 9 4 9 4 4"/>
-          <polygon points="4 15 2 15 2 22 9 22 9 20 4 20 4 15"/>
-          <polygon points="15 2 15 4 20 4 20 9 22 9 22 2 15 2"/>
-          <polygon points="20 20 15 20 15 22 22 22 22 15 20 15 20 20"/>
-          <rect x="2" y="11" width="20" height="2"/>
-        </g>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-qr-code-scan" viewBox="0 0 16 16">
+        <path d="M0 .5A.5.5 0 0 1 .5 0h3a.5.5 0 0 1 0 1H1v2.5a.5.5 0 0 1-1 0zm12 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V1h-2.5a.5.5 0 0 1-.5-.5M.5 12a.5.5 0 0 1 .5.5V15h2.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1 0-1H15v-2.5a.5.5 0 0 1 .5-.5M4 4h1v1H4z"/>
+        <path d="M7 2H2v5h5zM3 3h3v3H3zm2 8H4v1h1z"/>
+        <path d="M7 9H2v5h5zm-4 1h3v3H3zm8-6h1v1h-1z"/>
+        <path d="M9 2h5v5H9zm1 1v3h3V3zM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8zm2 2H9V9h1zm4 2h-1v1h-2v1h3zm-4 2v-1H8v1z"/>
+        <path d="M12 9h2V8h-2z"/>
       </svg>
     </div>
   </div>
@@ -298,13 +296,11 @@ main > div {
     <span></span>
     <?php endif ?>
     <div class="logo">
-      <a href="https://hs-flensburg.de">
-        <?php if ($asset = asset('assets/images/logo.svg')): ?>
+      <?php if ($asset = asset('assets/images/logo.svg')): ?>
         <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
-        <?php else: ?>
+      <?php else: ?>
         <span>Hochschule Flensburg</span>
-        <?php endif ?>
-      </a>
+      <?php endif ?>
     </div>
   </div>
 
@@ -316,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const scannerInput = document.getElementById('scannerInput');
   const scanForm = document.getElementById('scanForm');
 
-  // Auto-focus scanner input
+  // Autofocus scanner input
   function focusScanner() {
     if (document.activeElement !== scannerInput) {
       scannerInput.focus();
