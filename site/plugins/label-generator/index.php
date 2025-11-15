@@ -62,7 +62,7 @@ Kirby::plugin('a110/label-generator', [
 
                 try {
                     // Generate PDF content with name
-                    $pdfContent = generateLabel($clientName);
+                    $pdfContent = generateLabel("zu " . $clientName);
                     
                     // Save to temporary file
                     $tmpDir = kirby()->root('media') . '/tmp';
@@ -208,7 +208,7 @@ Kirby::plugin('a110/label-generator', [
 
                 try {
                     // Generate PDF content with name
-                    $pdfContent = generateQRLabel($clientName, $page->title()->value);
+                    $pdfContent = generateQRLabel("zu " . $clientName, $page->title()->value);
 
                     // Save to temporary file
                     $tmpDir = kirby()->root('media') . '/tmp';
@@ -375,7 +375,7 @@ function generateLabel($name) {
             <div class="tagline">freundlich und hilfsbereit</div>
         </div>
         <div class="footer">
-            zu ' . htmlspecialchars($name) . '
+            ' . htmlspecialchars($name) . '
         </div>
     </body>
     </html>';
@@ -497,7 +497,7 @@ function generateQRLabel($name, $qrContent) {
             <div class="tagline">freundlich und hilfsbereit</div>
         </div>
         <div class="name">
-            zu ' . htmlspecialchars($name) . '
+            ' . htmlspecialchars($name) . '
         </div>
         <div class="qr">
             ' .  str_replace('<?xml version="1.0"?>', '', (new Output\Svg())->output($qrCode, 500, 'transparent', 'black')) . '
