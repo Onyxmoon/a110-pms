@@ -276,7 +276,7 @@ Kirby::plugin('a110/label-generator', [
 
                 try {
                     // Generate PDF content with department
-                    $pdfContent = generateQRLabel($orgUnit, $pageId);
+                    $pdfContent = generateQRLabel($orgUnit, $page->title()->value);
 
                     // Save to temporary file
                     $tmpDir = kirby()->root('media') . '/tmp';
