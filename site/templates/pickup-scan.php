@@ -2,6 +2,39 @@
 
 <?php slot('head') ?>
 <style>
+:root {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+body {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+.scanner-status,
+button,
+input,
+textarea,
+select,
+aside.alert {
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+}
+
+.scanner-footer .logo img {
+  transition: filter 0.6s ease;
+}
+
+/* Force dark mode for evening hours (after 17:00 Europe/Berlin) */
+html.force-dark-mode {
+  --hsfl-foreground: var(--hsfl-white);
+  --hsfl-foreground-100: var(--hsfl-white-100);
+  --hsfl-background: var(--hsfl-black);
+  --hsfl-success: var(--hsfl-lightblue);
+}
+
+html.force-dark-mode .scanner-footer .logo img {
+  filter: invert();
+}
+
 /* Hide user navigation for pickup scanner */
 nav.user {
   display: none;
@@ -94,13 +127,13 @@ body > div > main > .alert {
 
 @media (min-width: 30rem) {
   .scanned-orders dl.order-details {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(8rem, auto) minmax(10rem, auto) 1fr;
   }
 }
 
 @media (min-width: 50rem) {
   .scanned-orders dl.order-details {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: minmax(8rem, auto) minmax(10rem, auto) 1fr minmax(8rem, auto);
   }
 }
 
@@ -116,10 +149,11 @@ aside.alert.fade-out {
 
 /* Touch-friendly buttons */
 button {
-  min-height: 3rem;
+  min-height: 3.5rem;
   padding: 0.75rem 1.5rem;
   font-size: 1.1rem;
   cursor: pointer;
+  margin-top: 0;
 }
 
 /* Make main a flex container to push footer down */
@@ -152,6 +186,7 @@ main > div {
   min-height: 4rem;
   padding: 1rem 1.5rem;
   font-size: 1.2rem;
+  margin-top: 1rem;
 }
 
 .scanner-footer .logo {
@@ -185,11 +220,31 @@ main > div {
   opacity: 0.6;
 }
 </style>
+
+<script>
+
+(function() {
+  function checkAndApplyDarkMode() {
+    const hour = new Date().getHours();
+
+    if (hour >= 17 || hour <= 7) {
+      document.documentElement.classList.add('force-dark-mode');
+    } else {
+      document.documentElement.classList.remove('force-dark-mode');
+    }
+  }
+
+  // Apply immediately
+  checkAndApplyDarkMode();
+
+  // Check every minute
+  setInterval(checkAndApplyDarkMode, 60000);
+})();
+</script>
 <?php endslot() ?>
 
 <?php slot() ?>
 <div>
-  <!-- Hidden scanner input (always focused) -->
   <form method="POST" id="scanForm">
     <input
       type="text"
@@ -203,7 +258,6 @@ main > div {
     <input type="hidden" name="csrf" value="<?= csrf() ?>">
   </form>
 
-  <!-- Scanner status -->
   <div class="scanner-status">
     <div class="scanner-status-text">
       <h2>Self-Service Pickup</h2>
@@ -220,7 +274,6 @@ main > div {
     </div>
   </div>
 
-  <!-- Scanned orders list -->
   <div class="scanned-orders">
     <?php if (!empty($scannedOrders)): ?>
       <h2><?= count($scannedOrders) ?> <?= count($scannedOrders) > 1 ? "erfasste Aufträge" : "erfasster Auftrag" ?></h2>
@@ -239,10 +292,6 @@ main > div {
               <div>
                 <dt>Produkt</dt>
                 <dd><?= esc($order['format']) ?></dd>
-              </div>
-              <div>
-                <dt>Auflage</dt>
-                <dd><?= esc($order['quantity']) ?></dd>
               </div>
               <div>
                 <dd>
@@ -264,7 +313,6 @@ main > div {
     <?php endif ?>
   </div>
 
-  <!-- Messages -->
   <?php if ($error): ?>
     <aside class="alert alert--red">
       <p><?= esc($error) ?></p>
@@ -276,8 +324,6 @@ main > div {
       <p><?= esc($success) ?></p>
     </aside>
   <?php endif ?>
-
-  <!-- Custom footer with button and logo -->
 
   <div class="scanner-footer">
     <?php if (!empty($scannedOrders)): ?>
@@ -321,6 +367,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Initial focus
   focusScanner();
+
 
   // Re-focus on any click
   document.addEventListener('click', function(e) {
