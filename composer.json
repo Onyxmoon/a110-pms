@@ -21,17 +21,22 @@
     "forum": "https://forum.getkirby.com",
     "source": "https://github.com/getkirby/starterkit"
   },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "./site/plugins/label-generator"
+    }
+  ],
   "require": {
-    "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0",
-    "getkirby/cms": "^5.0.4",
+    "php": "~8.4.0",
+    "getkirby/cms": "^5.1.3",
     "ext-curl": "*",
-    "getkirby/cli": "^1.6",
-    "bnomei/kirby3-janitor": "^5.2",
+    "getkirby/cli": "^1.8.0",
+    "bnomei/kirby3-janitor": "^5.4.3",
     "ext-zip": "*",
     "ext-fileinfo": "*",
-    "mpdf/mpdf": "^8.2",
-    "mpdf/qrcode": "^1.2",
     "nerdcel/kirby-impersonate": "^0.0.1",
+    "a110/label-generator": "@dev"
   },
   "config": {
     "allow-plugins": {
