@@ -9,6 +9,8 @@ use Mpdf\Mpdf;
 use Mpdf\QrCode\QrCode;
 use Mpdf\QrCode\Output;
 
+@include_once __DIR__ . '/vendor/autoload.php';
+
 Kirby::plugin('a110/label-generator', [
     'commands' => [
         'label-generator:generate-name' => [
@@ -418,7 +420,8 @@ function generateQRLabel($name, $qrContent) {
     
     .header {
         text-align: left;
-        padding-left: 2.1mm;
+        padding-top: 0.5mm;
+        padding-left: 2.5mm;
         height: 20mm;
         display: flex;
         flex-direction: column;
@@ -453,14 +456,15 @@ function generateQRLabel($name, $qrContent) {
         display: flex;
         align-items: center;
         padding-top: 1mm;
-        padding-left: 2.1mm;
+        padding-left: 7.6pt;
+        padding-right: 7.6pt;
     }
     
     .qr {
         position: absolute;
-        margin-left: -4.65mm;
-        width: 54mm;
-        bottom: 12;
+        margin-left: -4.1mm;
+        width: 52mm;
+        bottom: 16;
         left: 0;
         right: 0;
         z-index: -99;
@@ -469,12 +473,11 @@ function generateQRLabel($name, $qrContent) {
     .content {
         font-size: 8.5pt;
         position: absolute;
-        margin-left: 2.5mm;
         line-height: 110%;
         font-style: italic;
         width: 52mm;
-        bottom: 6;
-        left: 0;
+        bottom: 7.6;
+        left: 9.8;
         right: 0;
     }
     ';
