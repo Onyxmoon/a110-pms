@@ -453,12 +453,12 @@ function generateDMLabel($name, $dmContent) {
         bottom: 0;
         left: 0;
         right: 0;
-        height: 9mm;
+        height: 9.5mm;
         display: flex;
-        line-height: 1.2;
+        line-height: 1.1;
         align-items: center;
         padding-left: 7.6pt;
-        padding-top: 2mm;
+        padding-top: 1.5mm;
         padding-right: 12mm;
     }
     
@@ -473,6 +473,7 @@ function generateDMLabel($name, $dmContent) {
     ';
 
     $dm = Datamatrix::factory()->setCode($dmContent)->setSize(500)->setMargin(0)->setColor("FFF")->getDatamatrixSvgData();
+    $name = mb_strlen($name, "UTF-8") < 18 ? "zu " . $name : $name;
 
     $html = '
     <!DOCTYPE html>
