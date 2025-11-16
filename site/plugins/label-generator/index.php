@@ -8,6 +8,7 @@ use Kirby\Filesystem\Dir;
 use Mpdf\Mpdf;
 use Mpdf\QrCode\QrCode;
 use Mpdf\QrCode\Output;
+use jucksearm\barcode\Datamatrix;
 
 @include_once __DIR__ . '/vendor/autoload.php';
 
@@ -62,7 +63,7 @@ Kirby::plugin('a110/label-generator', [
 
                 try {
                     // Generate PDF content with name
-                    $pdfContent = generateLabel("zu " . $clientName);
+                    $pdfContent = generateDMLabel($clientName, $page->title()->value);
                     
                     // Save to temporary file
                     $tmpDir = kirby()->root('media') . '/tmp';
@@ -130,7 +131,7 @@ Kirby::plugin('a110/label-generator', [
 
                 try {
                     // Generate PDF content with department
-                    $pdfContent = generateLabel($orgUnit);
+                    $pdfContent = generateDMLabel($orgUnit, $page->title()->value);
                     
                     // Save to temporary file
                     $tmpDir = kirby()->root('media') . '/tmp';
@@ -393,6 +394,122 @@ function generateLabel($name) {
             'cargan' => [
                 'R' => 'carganreg.ttf',
                 'B' => 'carganbol.ttf', 
+                'I' => 'carganita.ttf',
+                'BI' => 'carganbolita.ttf',
+            ]
+        ],
+        'default_font' => 'cargan'
+    ]);
+
+    $mpdf->WriteHTML($html);
+
+    return $mpdf->Output('', 'S');
+}
+
+function generateDMLabel($name, $dmContent) {
+    $fontPath = __DIR__ . '/assets/fonts/';
+
+    $css = '
+    body {
+        margin: 0;
+        padding: 0;
+        width: 40mm;
+        height: 30mm;
+        font-family: "cargan", Arial, sans-serif;
+        position: relative;
+    }
+    
+    .header {
+        text-align: left;
+        padding-top: 0.3mm;
+        padding-left: 2.5mm;
+        height: 20mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .title {
+        font-size: 42pt;
+        font-weight: bold;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        margin: 0;
+    }
+    
+    .tagline {
+        font-size: 8.5pt;
+        font-style: italic;
+        margin: -1.5mm 0 0 0;
+    }
+    
+    .name {
+        background: black;
+        color: white;
+        text-align: left;
+        font-size: 10pt;
+        font-style: italic;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 9mm;
+        display: flex;
+        line-height: 1.2;
+        align-items: center;
+        padding-left: 7.6pt;
+        padding-top: 2mm;
+        padding-right: 12mm;
+    }
+    
+    .dm {
+        position: absolute;
+        margin-left: 0mm;
+        width: 7mm;
+        bottom: 8;
+        right: 8;
+        z-index: -99;
+    }
+    ';
+
+    $dm = Datamatrix::factory()->setCode($dmContent)->setSize(500)->setMargin(0)->setColor("FFF")->getDatamatrixSvgData();
+
+    $html = '
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <style>' . $css . '</style>
+    </head>
+    <body>
+        <div class="header">
+            <div class="title">A 110</div>
+            <div class="tagline">freundlich und hilfsbereit</div>
+        </div>
+        <div class="name">
+            ' . htmlspecialchars($name) . '
+        </div>
+        <div class="dm">
+            ' .  preg_replace('/^.*?(?=<svg)/s', '', $dm) . '
+        </div>
+    </body>
+    </html>';
+
+    $mpdf = new Mpdf([
+        'mode' => 'utf-8',
+        'format' => [40, 30], // 40mm x 80mm
+        'orientation' => 'P',
+        'margin_left' => 0,
+        'margin_right' => 0,
+        'margin_top' => 0,
+        'margin_bottom' => 0,
+        'fontDir' => [$fontPath],
+        'fontdata' => [
+            'cargan' => [
+                'R' => 'carganreg.ttf',
+                'M' => 'carganmed.ttf',
+                'MI' => 'carganmedita.ttf',
+                'B' => 'carganbol.ttf',
                 'I' => 'carganita.ttf',
                 'BI' => 'carganbolita.ttf',
             ]
