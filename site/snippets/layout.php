@@ -53,7 +53,6 @@
     </footer>
   </div>
   <?= js([
-    'assets/js/form.js',
     '@auto',
   ]) ?>
 </body>

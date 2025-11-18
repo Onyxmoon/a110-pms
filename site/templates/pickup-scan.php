@@ -104,6 +104,9 @@ body > div > main > .alert {
 /* Scanned orders section */
 .scanned-orders {
   margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .scanned-orders h2 {
@@ -214,10 +217,29 @@ main > div {
 
 /* Empty state */
 .empty-state {
-  text-align: center;
-  padding: 3rem;
-  color: var(--hsfl-foreground);
-  opacity: 0.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 3rem 5rem 3rem;
+  flex: 1;
+}
+
+.empty-state img {
+  max-width: 28rem;
+  width: 100%;
+  height: auto;
+  transition: filter 0.6s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .empty-state img {
+    filter: invert();
+  }
+}
+
+html.force-dark-mode .empty-state img {
+  filter: invert();
 }
 </style>
 
@@ -238,7 +260,7 @@ main > div {
   checkAndApplyDarkMode();
 
   // Check every minute
-  setInterval(checkAndApplyDarkMode, 60000);
+  setInterval(checkAndApplyDarkMode, 50);
 })();
 </script>
 <?php endslot() ?>
@@ -260,7 +282,7 @@ main > div {
 
   <div class="scanner-status">
     <div class="scanner-status-text">
-      <h2>Self-Service Pickup</h2>
+      <h2>Selbstabholung | Self Service Pickup</h2>
       <p>Bitte Aufträge mit dem Scanner erfassen und die Abholung bestätigen</p>
     </div>
     <div class="scanner-status-icon">
@@ -275,7 +297,13 @@ main > div {
   </div>
 
   <div class="scanned-orders">
-    <?php if (!empty($scannedOrders)): ?>
+    <?php if (empty($scannedOrders)): ?>
+      <div class="empty-state">
+        <?php if ($asset = asset('assets/images/scan.svg')): ?>
+          <img src="<?= $asset->url() ?>" alt="Keine Aufträge gescannt">
+        <?php endif ?>
+      </div>
+    <?php else: ?>
       <h2><?= count($scannedOrders) ?> <?= count($scannedOrders) > 1 ? "erfasste Aufträge" : "erfasster Auftrag" ?></h2>
       <ul class="orders">
         <?php foreach ($scannedOrders as $order): ?>
@@ -326,6 +354,13 @@ main > div {
   <?php endif ?>
 
   <div class="scanner-footer">
+    <div class="logo">
+      <?php if ($asset = asset('assets/images/logo.svg')): ?>
+        <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
+      <?php else: ?>
+        <span>Hochschule Flensburg</span>
+      <?php endif ?>
+    </div>
     <?php if (!empty($scannedOrders)): ?>
     <div class="actions">
       <form method="POST">
@@ -341,13 +376,6 @@ main > div {
     <?php else: ?>
     <span></span>
     <?php endif ?>
-    <div class="logo">
-      <?php if ($asset = asset('assets/images/logo.svg')): ?>
-        <img src="<?= $asset->url() ?>" alt="Hochschule Flensburg">
-      <?php else: ?>
-        <span>Hochschule Flensburg</span>
-      <?php endif ?>
-    </div>
   </div>
 
 </div>
