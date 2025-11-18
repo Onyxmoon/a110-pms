@@ -2,10 +2,8 @@
 
 <?php slot('head') ?>
 <style>
-:root {
-  transition: background-color 0.6s ease, color 0.6s ease;
-}
-
+/* === Transitions === */
+:root,
 body {
   transition: background-color 0.6s ease, color 0.6s ease;
 }
@@ -19,11 +17,12 @@ aside.alert {
   transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease;
 }
 
-.scanner-footer .logo img {
+.scanner-footer .logo img,
+.empty-state img {
   transition: filter 0.6s ease;
 }
 
-/* Force dark mode for evening hours (after 17:00 Europe/Berlin) */
+/* === Dark Mode === */
 html.force-dark-mode {
   --hsfl-foreground: var(--hsfl-white);
   --hsfl-foreground-100: var(--hsfl-white-100);
@@ -31,26 +30,22 @@ html.force-dark-mode {
   --hsfl-success: var(--hsfl-lightblue);
 }
 
-html.force-dark-mode .scanner-footer .logo img {
+@media (prefers-color-scheme: dark) {
+  .scanner-footer .logo img,
+  .empty-state img {
+    filter: invert();
+  }
+}
+
+html.force-dark-mode .scanner-footer .logo img,
+html.force-dark-mode .empty-state img {
   filter: invert();
 }
 
-/* Hide user navigation for pickup scanner */
-nav.user {
-  display: none;
-}
-
-/* Hide original footer completely */
-footer {
-  display: none;
-}
-
-/* Hide original heading */
-body > div > main > h1 {
-  display: none;
-}
-
-/* Hide global alert */
+/* === Hidden Elements === */
+nav.user,
+footer,
+body > div > main > h1,
 body > div > main > .alert {
   display: none;
 }
@@ -67,13 +62,14 @@ body > div > main > .alert {
 .scanner-status {
   padding: 1.5rem;
   margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   background: var(--hsfl-foreground);
   color: var(--hsfl-background);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  flex-shrink: 0;
 }
 
 .scanner-status-text {
@@ -103,15 +99,26 @@ body > div > main > .alert {
 
 /* Scanned orders section */
 .scanned-orders {
-  margin-top: 2rem;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  margin-left: 0.25rem;
 }
 
 .scanned-orders h2 {
   margin-top: 1rem;
   margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.scanned-orders ul.orders {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
 }
 
 /* Order details grid - extends base styles from central CSS */
@@ -140,13 +147,21 @@ body > div > main > .alert {
   }
 }
 
-/* Alert box position fix */
-aside.alert {
-  margin-top: 1rem;
+/* Alert container - always reserves space */
+.alert-container {
+  min-height: 3.3rem;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.alert-container aside.alert {
+  margin: 0;
+  padding: 0.85rem 1.5rem;
   transition: opacity 0.5s ease-out;
 }
 
-aside.alert.fade-out {
+.alert-container aside.alert.fade-out {
   opacity: 0;
 }
 
@@ -163,14 +178,16 @@ button {
 main {
   display: flex !important;
   flex-direction: column !important;
-  min-height: calc(100vh - 3.6rem) !important;
+  height: calc(100vh - 3.6rem) !important;
+  max-height: calc(100vh - 3.6rem) !important;
 }
 
 /* Content grows to fill space */
 main > div {
   display: flex;
   flex-direction: column;
-  flex: 1 0 auto;
+  height: 100%;
+  min-height: 0;
 }
 
 /* Custom footer for scanner */
@@ -202,44 +219,26 @@ main > div {
   width: 10rem;
 }
 
-/* Hide logo on mobile */
+/* === Media Queries === */
 @media (max-width: 50rem) {
   .scanner-footer .logo {
     display: none;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .scanner-footer .logo img {
-    filter: invert();
-  }
-}
-
-/* Empty state */
+/* === Empty State === */
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3rem 3rem 5rem 3rem;
-  flex: 1;
 }
 
 .empty-state img {
   max-width: 28rem;
   width: 100%;
   height: auto;
-  transition: filter 0.6s ease;
-}
-
-@media (prefers-color-scheme: dark) {
-  .empty-state img {
-    filter: invert();
-  }
-}
-
-html.force-dark-mode .empty-state img {
-  filter: invert();
+  margin-top: 3rem;
 }
 </style>
 
@@ -296,6 +295,20 @@ html.force-dark-mode .empty-state img {
     </div>
   </div>
 
+  <div class="alert-container">
+    <?php if ($error): ?>
+      <aside class="alert alert--red">
+        <p><?= esc($error) ?></p>
+      </aside>
+    <?php endif ?>
+
+    <?php if ($success): ?>
+      <aside class="alert alert--purple">
+        <p><?= esc($success) ?></p>
+      </aside>
+    <?php endif ?>
+  </div>
+
   <div class="scanned-orders">
     <?php if (empty($scannedOrders)): ?>
       <div class="empty-state">
@@ -341,18 +354,6 @@ html.force-dark-mode .empty-state img {
     <?php endif ?>
   </div>
 
-  <?php if ($error): ?>
-    <aside class="alert alert--red">
-      <p><?= esc($error) ?></p>
-    </aside>
-  <?php endif ?>
-
-  <?php if ($success): ?>
-    <aside class="alert alert--purple">
-      <p><?= esc($success) ?></p>
-    </aside>
-  <?php endif ?>
-
   <div class="scanner-footer">
     <div class="logo">
       <?php if ($asset = asset('assets/images/logo.svg')): ?>
@@ -396,6 +397,11 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initial focus
   focusScanner();
 
+  // Scroll orders list to bottom on page load
+  const ordersList = document.querySelector('.scanned-orders ul.orders');
+  if (ordersList) {
+    ordersList.scrollTop = ordersList.scrollHeight;
+  }
 
   // Re-focus on any click
   document.addEventListener('click', function(e) {
@@ -431,7 +437,7 @@ document.addEventListener('DOMContentLoaded', function() {
       setTimeout(function() {
         alert.remove();
       }, 500); // Remove after fade-out transition completes
-    }, 5000); // 30 seconds
+    }, 3000);
   });
 });
 </script>

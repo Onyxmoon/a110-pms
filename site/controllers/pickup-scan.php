@@ -52,16 +52,16 @@ return function (Kirby $kirby) {
                                 'scannedAt' => time()
                             ];
                             $session->set('pickup.scannedOrders', $scannedOrders);
-                            $success = 'Auftrag erfolgreich gescannt und zur Liste hinzugefügt.';
+                            $success = 'Auftrag erfolgreich gescannt und zur Abholliste hinzugefügt.';
                         } else {
                             $error = 'Dieser Auftrag wurde bereits gescannt.';
                         }
                     } else {
                         $statusText = $order->formattedStatus();
-                        $error = "Auftrag ist nicht abholbereit. Aktueller Status: $statusText";
+                        $error = "Dieser Auftrag ist nicht abholbereit. Der aktuelle Status lautet: $statusText.";
                     }
                 } else {
-                    $error = 'Auftrag nicht gefunden.';
+                    $error = 'Auftrag nicht gefunden';
                 }
             }
         }
@@ -115,7 +115,7 @@ return function (Kirby $kirby) {
                 $session->set('pickup.scannedOrders', $scannedOrders);
 
                 if ($confirmedCount > 0) {
-                    $success = "$confirmedCount Auftrag/Aufträge erfolgreich als abgeholt markiert.";
+                    $success = "$confirmedCount " . ($confirmedCount > 1 ? "Aufträge" : "Auftrag") . " erfolgreich als abgeholt bestätigt. Vielen Dank!";
                 }
 
                 if (!empty($failedOrders)) {
