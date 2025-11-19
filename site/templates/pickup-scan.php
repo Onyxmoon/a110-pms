@@ -2,7 +2,7 @@
 
 <?php slot('head') ?>
 <style>
-/* === Transitions === */
+/* Transitions */
 :root,
 body {
   transition: background-color 0.6s ease, color 0.6s ease;
@@ -22,7 +22,7 @@ aside.alert {
   transition: filter 0.6s ease;
 }
 
-/* === Dark Mode === */
+/* Dark Mode */
 html.force-dark-mode {
   --hsfl-foreground: var(--hsfl-white);
   --hsfl-foreground-100: var(--hsfl-white-100);
@@ -42,7 +42,7 @@ html.force-dark-mode .empty-state img {
   filter: invert();
 }
 
-/* === Hidden Elements === */
+/* Hidden Elements */
 nav.user,
 footer,
 body > div > main > h1,
@@ -50,7 +50,7 @@ body > div > main > .alert {
   display: none;
 }
 
-/* Hidden scanner input (always focused for barcode scanner) */
+/* Scanner Input */
 .scanner-input {
   position: absolute;
   left: -9999px;
@@ -58,7 +58,7 @@ body > div > main > .alert {
   height: 1px;
 }
 
-/* Scanner status indicator */
+/* Scanner Status */
 .scanner-status {
   padding: 1.5rem;
   margin-top: 1.5rem;
@@ -97,7 +97,7 @@ body > div > main > .alert {
   fill: var(--hsfl-background);
 }
 
-/* Scanned orders section */
+/* Scanned Orders */
 .scanned-orders {
   display: flex;
   flex-direction: column;
@@ -121,7 +121,6 @@ body > div > main > .alert {
   padding: 0;
 }
 
-/* Order details grid - extends base styles from central CSS */
 .scanned-orders dl.order-details {
   grid-template-columns: repeat(1, 1fr);
 }
@@ -147,7 +146,7 @@ body > div > main > .alert {
   }
 }
 
-/* Alert container - always reserves space */
+/* Alerts */
 .alert-container {
   min-height: 3.3rem;
   padding: 0;
@@ -165,7 +164,7 @@ body > div > main > .alert {
   opacity: 0;
 }
 
-/* Touch-friendly buttons */
+/* Layout & Buttons */
 button {
   min-height: 3.5rem;
   padding: 0.75rem 1.5rem;
@@ -174,7 +173,6 @@ button {
   margin-top: 0;
 }
 
-/* Make main a flex container to push footer down */
 main {
   display: flex !important;
   flex-direction: column !important;
@@ -182,7 +180,6 @@ main {
   max-height: calc(100vh - 3.6rem) !important;
 }
 
-/* Content grows to fill space */
 main > div {
   display: flex;
   flex-direction: column;
@@ -190,7 +187,7 @@ main > div {
   min-height: 0;
 }
 
-/* Custom footer for scanner */
+/* Footer */
 .scanner-footer {
   display: flex;
   align-items: center;
@@ -219,14 +216,13 @@ main > div {
   width: 10rem;
 }
 
-/* === Media Queries === */
 @media (max-width: 50rem) {
   .scanner-footer .logo {
     display: none;
   }
 }
 
-/* === Empty State === */
+/* Empty State */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -240,26 +236,39 @@ main > div {
   height: auto;
   margin-top: 3rem;
 }
+
+/* DVD Screensaver */
+#dvd-screensaver {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: black;
+  z-index: 9999;
+}
+
+#dvd-logo {
+  position: absolute;
+  width: 10rem;
+  height: auto;
+  transition: filter 0.3s ease;
+}
 </style>
 
 <script>
-
+// Dark mode auto-toggle based on time
 (function() {
   function checkAndApplyDarkMode() {
     const hour = new Date().getHours();
+    const isDarkHours = hour >= 17 || hour <= 7;
 
-    if (hour >= 17 || hour <= 7) {
-      document.documentElement.classList.add('force-dark-mode');
-    } else {
-      document.documentElement.classList.remove('force-dark-mode');
-    }
+    document.documentElement.classList.toggle('force-dark-mode', isDarkHours);
   }
 
-  // Apply immediately
   checkAndApplyDarkMode();
-
-  // Check every minute
-  setInterval(checkAndApplyDarkMode, 50);
+  setInterval(checkAndApplyDarkMode, 60000); // Check every minute
 })();
 </script>
 <?php endslot() ?>
@@ -381,64 +390,228 @@ main > div {
 
 </div>
 
+<!-- DVD Screensaver Easter Egg -->
+<div id="dvd-screensaver">
+  <img id="dvd-logo" src="<?= url('assets/images/a110-no-safe.svg') ?>" alt="A110 Logo">
+</div>
+
 <script>
-// Keep scanner input focused at all times
 document.addEventListener('DOMContentLoaded', function() {
+  // === Constants ===
+  const REFOCUS_DELAY = 10;
+  const FOCUS_CHECK_INTERVAL = 500;
+  const ALERT_DISPLAY_TIME = 3000;
+  const ALERT_FADE_DURATION = 500;
+  const INACTIVITY_TIMEOUT = 5 * 60 * 1000; // 5 minutes
+  const SCREENSAVER_START_HOUR = 18;
+  const SCREENSAVER_END_HOUR = 7;
+  const TRIPLE_CLICK_TIMEOUT = 2000;
+  const AUTO_STOP_CHECK_INTERVAL = 60000; // 1 minute
+  const LOGO_WIDTH = 240;
+  const LOGO_HEIGHT = 100;
+  const LOGO_SPEED = 0.5;
+  const COLOR_FILTERS = [
+    'hue-rotate(0deg)',
+    'hue-rotate(60deg)',
+    'hue-rotate(120deg)',
+    'hue-rotate(180deg)',
+    'hue-rotate(240deg)',
+    'hue-rotate(300deg)'
+  ];
+
+  // === Scanner Input Management ===
   const scannerInput = document.getElementById('scannerInput');
   const scanForm = document.getElementById('scanForm');
 
-  // Autofocus scanner input
   function focusScanner() {
     if (document.activeElement !== scannerInput) {
       scannerInput.focus();
     }
   }
 
-  // Initial focus
-  focusScanner();
+  function initScannerFocus() {
+    focusScanner();
 
-  // Scroll orders list to bottom on page load
-  const ordersList = document.querySelector('.scanned-orders ul.orders');
-  if (ordersList) {
-    ordersList.scrollTop = ordersList.scrollHeight;
+    document.addEventListener('click', function(e) {
+      if (!e.target.matches('button, input[type="submit"]')) {
+        setTimeout(focusScanner, REFOCUS_DELAY);
+      }
+    });
+
+    scannerInput.addEventListener('blur', function() {
+      setTimeout(focusScanner, REFOCUS_DELAY);
+    });
+
+    scannerInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (scannerInput.value.trim()) {
+          scanForm.submit();
+        }
+      }
+    });
+
+    setInterval(focusScanner, FOCUS_CHECK_INTERVAL);
   }
 
-  // Re-focus on any click
-  document.addEventListener('click', function(e) {
-    // Don't refocus if clicking on a button or form element
-    if (!e.target.matches('button, input[type="submit"]')) {
-      setTimeout(focusScanner, 10);
+  // === Orders List Auto-Scroll ===
+  function scrollOrdersToBottom() {
+    const ordersList = document.querySelector('.scanned-orders ul.orders');
+    if (ordersList) {
+      ordersList.scrollTop = ordersList.scrollHeight;
     }
-  });
+  }
 
-  // Re-focus after blur
-  scannerInput.addEventListener('blur', function() {
-    setTimeout(focusScanner, 10);
-  });
+  // === Alert Auto-Hide ===
+  function initAlertAutoHide() {
+    const alerts = document.querySelectorAll('aside.alert');
+    alerts.forEach(function(alert) {
+      setTimeout(function() {
+        alert.classList.add('fade-out');
+        setTimeout(function() {
+          alert.remove();
+        }, ALERT_FADE_DURATION);
+      }, ALERT_DISPLAY_TIME);
+    });
+  }
 
-  // Auto-submit form when Enter is pressed (scanner sends Enter)
-  scannerInput.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      if (scannerInput.value.trim()) {
-        scanForm.submit();
+  // === DVD Screensaver ===
+  const Screensaver = (function() {
+    const screensaver = document.getElementById('dvd-screensaver');
+    const logo = document.getElementById('dvd-logo');
+    let inactivityTimer;
+    let animationId;
+    let isManuallyStarted = false;
+    let x = 0, y = 0;
+    let dx = LOGO_SPEED, dy = LOGO_SPEED;
+    let currentColorIndex = 0;
+
+    function isNightHours() {
+      const hour = new Date().getHours();
+      return hour >= SCREENSAVER_START_HOUR || hour < SCREENSAVER_END_HOUR;
+    }
+
+    function getRandomPosition() {
+      return {
+        x: Math.random() * (window.innerWidth - LOGO_WIDTH),
+        y: Math.random() * (window.innerHeight - LOGO_HEIGHT)
+      };
+    }
+
+    function changeColor() {
+      currentColorIndex = (currentColorIndex + 1) % COLOR_FILTERS.length;
+      logo.style.filter = COLOR_FILTERS[currentColorIndex];
+    }
+
+    function animate() {
+      const logoRect = logo.getBoundingClientRect();
+
+      x += dx;
+      y += dy;
+
+      if (x + logoRect.width >= window.innerWidth || x <= 0) {
+        dx = -dx;
+        changeColor();
+      }
+      if (y + logoRect.height >= window.innerHeight || y <= 0) {
+        dy = -dy;
+        changeColor();
+      }
+
+      logo.style.left = x + 'px';
+      logo.style.top = y + 'px';
+
+      animationId = requestAnimationFrame(animate);
+    }
+
+    function start(manual = false) {
+      if (!manual && !isNightHours()) {
+        resetInactivityTimer();
+        return;
+      }
+
+      isManuallyStarted = manual;
+      const pos = getRandomPosition();
+      x = pos.x;
+      y = pos.y;
+      screensaver.style.display = 'block';
+      animate();
+    }
+
+    function stop() {
+      screensaver.style.display = 'none';
+      cancelAnimationFrame(animationId);
+      isManuallyStarted = false;
+      resetInactivityTimer();
+    }
+
+    function resetInactivityTimer() {
+      clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(function() {
+        start(false);
+      }, INACTIVITY_TIMEOUT);
+    }
+
+    function checkAutoStop() {
+      if (screensaver.style.display === 'block' && !isManuallyStarted && !isNightHours()) {
+        stop();
       }
     }
-  });
 
-  // Periodically ensure focus
-  setInterval(focusScanner, 500);
+    function initActivityTracking() {
+      const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+      events.forEach(function(event) {
+        document.addEventListener(event, function() {
+          if (screensaver.style.display === 'block') {
+            stop();
+          } else {
+            resetInactivityTimer();
+          }
+        });
+      });
 
-  // Auto-hide alerts after 30 seconds
-  const alerts = document.querySelectorAll('aside.alert');
-  alerts.forEach(function(alert) {
-    setTimeout(function() {
-      alert.classList.add('fade-out');
-      setTimeout(function() {
-        alert.remove();
-      }, 500); // Remove after fade-out transition completes
-    }, 3000);
-  });
+      resetInactivityTimer();
+      setInterval(checkAutoStop, AUTO_STOP_CHECK_INTERVAL);
+    }
+
+    function initTripleClickTrigger() {
+      const footerLogo = document.querySelector('.scanner-footer .logo img');
+      let clickCount = 0;
+      let clickTimer;
+
+      if (footerLogo) {
+        footerLogo.addEventListener('click', function(e) {
+          e.stopPropagation();
+          clickCount++;
+
+          if (clickCount === 3) {
+            clickCount = 0;
+            clearTimeout(clickTimer);
+            clearTimeout(inactivityTimer);
+            start(true);
+          } else {
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(function() {
+              clickCount = 0;
+            }, TRIPLE_CLICK_TIMEOUT);
+          }
+        });
+      }
+    }
+
+    return {
+      init: function() {
+        initActivityTracking();
+        initTripleClickTrigger();
+      }
+    };
+  })();
+
+  // === Initialize Everything ===
+  initScannerFocus();
+  scrollOrdersToBottom();
+  initAlertAutoHide();
+  Screensaver.init();
 });
 </script>
 <?php endslot() ?>
