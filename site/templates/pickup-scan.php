@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const AUTO_STOP_CHECK_INTERVAL = 60000; // 1 minute
   const LOGO_WIDTH = 240;
   const LOGO_HEIGHT = 100;
-  const LOGO_SPEED = 0.5;
+  const LOGO_SPEED = 1;
   const COLOR_FILTERS = [
     'hue-rotate(0deg)',
     'hue-rotate(60deg)',
