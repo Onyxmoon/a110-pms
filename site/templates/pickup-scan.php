@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function initActivityTracking() {
-      const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+      const events = ['mousedown', 'keypress', 'scroll', 'touchstart', 'click'];
       events.forEach(function(event) {
         document.addEventListener(event, function() {
           if (screensaver.style.display === 'block') {
