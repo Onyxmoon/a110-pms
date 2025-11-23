@@ -44,6 +44,10 @@
     },
     {
       "type": "path",
+      "url": "./site/plugins/local-order-history"
+    },
+    {
+      "type": "path",
       "url": "./site/plugins/local-panel"
     }
   ],
@@ -61,6 +65,7 @@
     "a110/local-label-generator": "@dev",
     "a110/local-methods": "@dev",
     "a110/local-order-auto-fields": "@dev",
+    "a110/local-order-history": "@dev",
     "a110/local-panel": "@dev"
   },
   "config": {
