@@ -13,7 +13,7 @@ Icon
 # Lock files
 # ---------------
 
-.lock
+*.lock
 
 # Editors
 # (sensitive workspace files)
@@ -60,6 +60,7 @@ Icon
 !/site/plugins/local-label-generator
 !/site/plugins/local-methods
 !/site/plugins/local-order-auto-fields
+!/site/plugins/local-order-history
 !/site/plugins/local-panel
 
 /content/*
