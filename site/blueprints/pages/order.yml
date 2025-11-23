@@ -239,7 +239,7 @@ tabs:
               en: Label with name
               de: Etikett mit Namen erstellen
             icon: tag
-            command: label-generator:generate-name
+            command: local-label-generator:generate-name
             intab: true
             cooldown: 3000
             progress:
@@ -258,7 +258,7 @@ tabs:
               en: QR Label with name
               de: QR-Etikett mit Namen erstellen
             icon: tag
-            command: label-generator:generate-qr-name
+            command: local-label-generator:generate-qr-name
             intab: true
             cooldown: 3000
             progress:
@@ -333,3 +333,119 @@ tabs:
             query: page.getRelatedEmails
             status: listed
             search: true
+  orderHistory:
+    label:
+      de: Historie
+      en: History
+    icon: list-bullet
+    columns:
+      - width: 1/1
+        sections:
+          historySection:
+            type: fields
+            fields:
+              historyHeadline:
+                type: headline
+                label:
+                  de: Änderungshistorie
+                  en: Change History
+                numbered: false
+              changeHistory:
+                type: structure
+                label:
+                  de: Änderungen
+                  en: Changes
+                empty:
+                  de: Bisher wurden keine Änderungen aufgezeichnet
+                  en: No changes have been recorded yet
+                sortBy: timestamp desc
+                disabled: true
+                columns:
+                  timestamp:
+                    width: 1/5
+                  changedBy:
+                    width: 1/5
+                  field:
+                    width: 1/5
+                  oldValueDisplay:
+                    width: 1/5
+                  newValueDisplay:
+                    width: 1/5
+                fields:
+                  timestamp:
+                    label:
+                      de: Zeitpunkt
+                      en: Timestamp
+                    type: date
+                    display: DD.MM.YYYY
+                    time:
+                      step:
+                        unit: second
+                        size: 1
+                      display: HH:mm:ss
+                    required: true
+                  changedBy:
+                    label:
+                      de: Geändert von
+                      en: Changed by
+                    type: users
+                    multiple: false
+                    required: true
+                  field:
+                    label:
+                      de: Feld
+                      en: Field
+                    type: text
+                    required: true
+                  oldValueDisplay:
+                    width: 1/2
+                    label:
+                      de: Alter Wert
+                      en: Old value
+                    type: text
+                  newValueDisplay:
+                    width: 1/2
+                    label:
+                      de: Neuer Wert
+                      en: New value
+                    type: text
+                  oldValueText:
+                    width: 1/2
+                    label:
+                      de: Alter Wert (Text)
+                      en: Old value (Text)
+                    type: text
+                  newValueText:
+                    width: 1/2
+                    label:
+                      de: Neuer Wert (Text)
+                      en: New value (Text)
+                    type: text
+                  oldValuePage:
+                    width: 1/2
+                    label:
+                      de: Alter Wert (Seite)
+                      en: Old value (Page)
+                    type: pages
+                    multiple: false
+                  newValuePage:
+                    width: 1/2
+                    label:
+                      de: Neuer Wert (Seite)
+                      en: New value (Page)
+                    type: pages
+                    multiple: false
+                  oldValueUser:
+                    width: 1/2
+                    label:
+                      de: Alter Wert (Account)
+                      en: Old value (Account)
+                    type: users
+                    multiple: false
+                  newValueUser:
+                    width: 1/2
+                    label:
+                      de: Neuer Wert (Account)
+                      en: New value (Account)
+                    type: users
+                    multiple: false

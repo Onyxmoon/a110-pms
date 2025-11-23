@@ -12,9 +12,9 @@ use jucksearm\barcode\Datamatrix;
 
 @include_once __DIR__ . '/vendor/autoload.php';
 
-Kirby::plugin('a110/label-generator', [
+Kirby::plugin('a110/local-label-generator', [
     'commands' => [
-        'label-generator:generate-name' => [
+        'local-label-generator:generate-name' => [
             'description' => 'Generate a label PDF with client name',
             'args' => [] + Janitor::ARGS,
             'command' => static function (CLI $cli): void {
@@ -92,7 +92,7 @@ Kirby::plugin('a110/label-generator', [
                 }
             }
         ],
-        'label-generator:generate-department' => [
+        'local-label-generator:generate-department' => [
             'description' => 'Generate a label PDF with department/area',
             'args' => [] + Janitor::ARGS,
             'command' => static function (CLI $cli): void {
@@ -160,7 +160,7 @@ Kirby::plugin('a110/label-generator', [
                 }
             }
         ],
-        'label-generator:generate-qr-name' => [
+        'local-label-generator:generate-qr-name' => [
             'description' => 'Generate a label PDF with client name',
             'args' => [] + Janitor::ARGS,
             'command' => static function (CLI $cli): void {
@@ -238,7 +238,7 @@ Kirby::plugin('a110/label-generator', [
                 }
             }
         ],
-        'label-generator:generate-qr-department' => [
+        'local-label-generator:generate-qr-department' => [
             'description' => 'Generate a label PDF with department/area',
             'args' => [] + Janitor::ARGS,
             'command' => static function (CLI $cli): void {

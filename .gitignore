@@ -56,7 +56,11 @@ Icon
 /site/plugins/*
 !/site/plugins/local
 !/site/plugins/local-email
-!/site/plugins/filepond
+!/site/plugins/local-filepond
+!/site/plugins/local-label-generator
+!/site/plugins/local-methods
+!/site/plugins/local-order-auto-fields
+!/site/plugins/local-panel
 
 /content/*
 !/content/products

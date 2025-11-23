@@ -7,13 +7,13 @@ static $assetsIncluded = false;
 
 if (!$assetsIncluded) {
     // CSS
-    echo '<link rel="stylesheet" href="/media/plugins/a110/filepond/css/filepond.css">';
-    echo '<link rel="stylesheet" href="/media/plugins/a110/filepond/css/custom-styles.css">';
+    echo '<link rel="stylesheet" href="/media/plugins/a110/local-filepond/css/filepond.css">';
+    echo '<link rel="stylesheet" href="/media/plugins/a110/local-filepond/css/custom-styles.css">';
     
     // JS
-    echo '<script src="/media/plugins/a110/filepond/js/filepond.min.js"></script>';
-    echo '<script src="/media/plugins/a110/filepond/js/filepond-plugin-file-validate-type.min.js"></script>';
-    echo '<script src="/media/plugins/a110/filepond/js/filepond-plugin-file-validate-size.min.js"></script>';
+    echo '<script src="/media/plugins/a110/local-filepond/js/filepond.min.js"></script>';
+    echo '<script src="/media/plugins/a110/local-filepond/js/filepond-plugin-file-validate-type.min.js"></script>';
+    echo '<script src="/media/plugins/a110/local-filepond/js/filepond-plugin-file-validate-size.min.js"></script>';
     
     $assetsIncluded = true;
 }
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     fileInputs.forEach(function(input) {
         // Only enhance inputs that don't have data-no-filepond attribute
-        if (input.hasAttribute('data-no-filepond')) {
+        if (input.hasAttribute('data-no-local-filepond')) {
             return;
         }
         

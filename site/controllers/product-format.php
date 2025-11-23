@@ -145,9 +145,10 @@ return function (Kirby $kirby, Site $site, Page $page) {
                     'content' => array_merge($data, [
                         'title' => $orderId,
                         'timestamp' => date('c'),
-                        'format' => $page->uuid(),
+                        'format' => '- ' . $page->uuid(),
                         'orderStatus' => 'pending',
-                        'client' => $user->uuid(),
+                        'client' => '- ' . $user->uuid(),
+                        'material' => !empty($data['material']) ? '- ' . $data['material'] : ''
                     ]),
                 ]);
                 $order->changeStatus('listed');

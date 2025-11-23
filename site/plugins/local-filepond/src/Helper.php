@@ -14,7 +14,7 @@ class Helper
      */
     public static function getTempDir(): string
     {
-        $tempDir = kirby()->root() . '/' . option('a110.filepond.tempDir', 'tmp/uploads');
+        $tempDir = kirby()->root() . '/' . option('a110.local-filepond.tempDir', 'tmp/uploads');
         
         if (!is_dir($tempDir)) {
             mkdir($tempDir, 0755, true);
@@ -89,7 +89,7 @@ class Helper
      */
     public static function cleanupTempFiles(int $maxAge = null): void
     {
-        $maxAge = $maxAge ?? option('a110.filepond.cleanupInterval', 3600);
+        $maxAge = $maxAge ?? option('a110.local-filepond.cleanupInterval', 3600);
         $tempDir = self::getTempDir();
         
         if (!is_dir($tempDir)) {
@@ -112,8 +112,8 @@ class Helper
     public static function validateFile(array $file): array
     {
         $errors = [];
-        $maxSize = self::parseSize(option('a110.filepond.maxFileSize', '150MB'));
-        $acceptedTypes = option('a110.filepond.acceptedFileTypes', ['application/pdf']);
+        $maxSize = self::parseSize(option('a110.local-filepond.maxFileSize', '150MB'));
+        $acceptedTypes = option('a110.local-filepond.acceptedFileTypes', ['application/pdf']);
         
         // Check file size
         if ($file['size'] > $maxSize) {
@@ -172,39 +172,39 @@ class Helper
     {
         return [
             'server' => [
-                'process' => '/filepond/upload',
-                'revert' => '/filepond/upload',
-                'patch' => option('a110.filepond.chunkUploads', true) ? '/filepond/chunk/' : null
+                'process' => '/local-filepond/upload',
+                'revert' => '/local-filepond/upload',
+                'patch' => option('a110.local-filepond.chunkUploads', true) ? '/local-filepond/chunk/' : null
             ],
-            'acceptedFileTypes' => option('a110.filepond.acceptedFileTypes', ['application/pdf']),
-            'maxFileSize' => option('a110.filepond.maxFileSize', '150MB'),
-            'maxFiles' => option('a110.filepond.maxFiles', 10),
+            'acceptedFileTypes' => option('a110.local-filepond.acceptedFileTypes', ['application/pdf']),
+            'maxFileSize' => option('a110.local-filepond.maxFileSize', '150MB'),
+            'maxFiles' => option('a110.local-filepond.maxFiles', 10),
             'allowMultiple' => true,
             'required' => false,
             'checkValidity' => true,
             'credits' => false,
-            'chunkUploads' => option('a110.filepond.chunkUploads', true),
-            'chunkSize' => option('a110.filepond.chunkSize', 1024 * 1024 * 5), // 5MB
-            'labelIdle' => option('a110.filepond.labels.idle'),
-            'labelInvalidField' => option('a110.filepond.labels.invalidField'),
-            'labelFileWaitingForSize' => option('a110.filepond.labels.fileWaitingForSize'),
-            'labelFileSizeNotAvailable' => option('a110.filepond.labels.fileSizeNotAvailable'),
-            'labelFileLoading' => option('a110.filepond.labels.fileLoading'),
-            'labelFileLoadError' => option('a110.filepond.labels.fileLoadError'),
-            'labelFileProcessing' => option('a110.filepond.labels.fileProcessing'),
-            'labelFileProcessingComplete' => option('a110.filepond.labels.fileProcessingComplete'),
-            'labelFileProcessingAborted' => option('a110.filepond.labels.fileProcessingAborted'),
-            'labelFileProcessingError' => option('a110.filepond.labels.fileProcessingError'),
-            'labelTapToCancel' => option('a110.filepond.labels.tapToCancel'),
-            'labelTapToRetry' => option('a110.filepond.labels.tapToRetry'),
-            'labelTapToUndo' => option('a110.filepond.labels.tapToUndo'),
-            'labelButtonRemoveItem' => option('a110.filepond.labels.buttonRemoveItem'),
-            'labelButtonAbortItemLoad' => option('a110.filepond.labels.buttonAbortItemLoad'),
-            'labelButtonRetryItemLoad' => option('a110.filepond.labels.buttonRetryItemLoad'),
-            'labelButtonAbortItemProcessing' => option('a110.filepond.labels.buttonAbortItemProcessing'),
-            'labelButtonUndoItemProcessing' => option('a110.filepond.labels.buttonUndoItemProcessing'),
-            'labelButtonRetryItemProcessing' => option('a110.filepond.labels.buttonRetryItemProcessing'),
-            'labelButtonProcessItem' => option('a110.filepond.labels.buttonProcessItem')
+            'chunkUploads' => option('a110.local-filepond.chunkUploads', true),
+            'chunkSize' => option('a110.local-filepond.chunkSize', 1024 * 1024 * 5), // 5MB
+            'labelIdle' => option('a110.local-filepond.labels.idle'),
+            'labelInvalidField' => option('a110.local-filepond.labels.invalidField'),
+            'labelFileWaitingForSize' => option('a110.local-filepond.labels.fileWaitingForSize'),
+            'labelFileSizeNotAvailable' => option('a110.local-filepond.labels.fileSizeNotAvailable'),
+            'labelFileLoading' => option('a110.local-filepond.labels.fileLoading'),
+            'labelFileLoadError' => option('a110.local-filepond.labels.fileLoadError'),
+            'labelFileProcessing' => option('a110.local-filepond.labels.fileProcessing'),
+            'labelFileProcessingComplete' => option('a110.local-filepond.labels.fileProcessingComplete'),
+            'labelFileProcessingAborted' => option('a110.local-filepond.labels.fileProcessingAborted'),
+            'labelFileProcessingError' => option('a110.local-filepond.labels.fileProcessingError'),
+            'labelTapToCancel' => option('a110.local-filepond.labels.tapToCancel'),
+            'labelTapToRetry' => option('a110.local-filepond.labels.tapToRetry'),
+            'labelTapToUndo' => option('a110.local-filepond.labels.tapToUndo'),
+            'labelButtonRemoveItem' => option('a110.local-filepond.labels.buttonRemoveItem'),
+            'labelButtonAbortItemLoad' => option('a110.local-filepond.labels.buttonAbortItemLoad'),
+            'labelButtonRetryItemLoad' => option('a110.local-filepond.labels.buttonRetryItemLoad'),
+            'labelButtonAbortItemProcessing' => option('a110.local-filepond.labels.buttonAbortItemProcessing'),
+            'labelButtonUndoItemProcessing' => option('a110.local-filepond.labels.buttonUndoItemProcessing'),
+            'labelButtonRetryItemProcessing' => option('a110.local-filepond.labels.buttonRetryItemProcessing'),
+            'labelButtonProcessItem' => option('a110.local-filepond.labels.buttonProcessItem')
         ];
     }
 }

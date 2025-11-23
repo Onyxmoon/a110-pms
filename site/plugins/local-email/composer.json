@@ -9,18 +9,14 @@
 			"email": "philipp.borucki@stud.hs-flensburg.de"
 		}
 	],
-	"require": {
-		"php": ">=8.1.0 <8.4.0",
-		"getkirby/cms": "^4.0",
-		"getkirby/composer-installer": "^1.1"
-	},
-	"config": {
-		"allow-plugins": {
-			"getkirby/composer-installer": true
-		}
-	},
-	"extra": {
-		"installer-name": "local",
-		"kirby-cms-path": false
-	}
+  "require": {
+    "php": ">=8.1",
+    "getkirby/composer-installer": "^1.2.1"
+  },
+  "config": {
+    "allow-plugins": {
+      "getkirby/composer-installer": true
+    },
+    "optimize-autoloader": true
+  }
 }
