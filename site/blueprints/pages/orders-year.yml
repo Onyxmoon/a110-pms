@@ -1,0 +1,97 @@
+title:
+  en: Orders Year
+  de: Auftragsjahr
+
+icon: calendar
+
+options:
+  create: false
+  changeSlug: false
+  changeTitle: false
+  changeStatus: false
+  move: false
+  duplicate: false
+  delete: false
+
+num: '{{ page.slug }}'
+
+status:
+  draft:
+    label:
+      de: Verborgen
+      en: Hidden
+  listed:
+    label:
+      de: Aktiv
+      en: Active
+
+buttons:
+  open: false
+  settings: false
+
+tabs:
+  orders:
+    label:
+      de: Aufträge
+      en: Orders
+    icon: import
+    columns:
+      - sections:
+          pendingSection:
+            extends: sections/orders
+            status: listed
+            search: true
+            parent: page
+            query: page.children.filterBy("orderStatus", "pending")
+            label:
+              de: Offene Aufträge
+              en: Pending orders
+      - sections:
+          inProgressSection:
+            extends: sections/orders
+            status: listed
+            search: true
+            parent: page
+            query: page.children.filterBy("orderStatus", "inProgress")
+            label:
+              de: Aufträge in Produktion
+              en: Orders in production
+      - sections:
+          readySection:
+            extends: sections/orders
+            status: listed
+            search: true
+            parent: page
+            query: page.children.filterBy("orderStatus", "ready")
+            label:
+              de: Abholbereite Aufträge
+              en: Ready for pickup
+            sortBy: timestamp desc title asc
+      - sections:
+          spacer:
+            type: fields
+            fields:
+              lineOrderOverview:
+                type: line
+      - sections:
+          collectedSection:
+            extends: sections/orders
+            status: listed
+            search: true
+            parent: page
+            query: page.children.filterBy("orderStatus", "collected")
+            label:
+              de: Abgeschlossene Aufträge
+              en: Picked up and completed orders
+            sortBy: timestamp desc title asc
+      - sections:
+          cancelledSection:
+            extends: sections/orders
+            status: listed
+            search: true
+            parent: page
+            query: page.children.filterBy("orderStatus", "cancelled")
+            label:
+              de: Stornierte Aufträge
+              en: Cancelled orders
+            sortBy: timestamp desc title asc

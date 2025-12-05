@@ -21,10 +21,52 @@
     "forum": "https://forum.getkirby.com",
     "source": "https://github.com/getkirby/starterkit"
   },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "./site/plugins/local-email"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-filepond"
+    },
+    {
+      "type": "path",
+      "url": "site/plugins/local-label-generator"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-methods"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-order-auto-fields"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-order-history"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-panel"
+    }
+  ],
   "require": {
-    "php": "~8.1.0 || ~8.2.0 || ~8.3.0",
-    "getkirby/cms": "^4.0",
-    "lukasbestle/kirby-versions": "^2.0"
+    "php": "~8.4.0",
+    "getkirby/cms": "^5.1.3",
+    "ext-curl": "*",
+    "getkirby/cli": "^1.8.0",
+    "bnomei/kirby3-janitor": "^5.4.3",
+    "ext-zip": "*",
+    "ext-fileinfo": "*",
+    "nerdcel/kirby-impersonate": "^0.0.1",
+    "a110/local-email": "@dev",
+    "a110/local-filepond": "@dev",
+    "a110/local-label-generator": "@dev",
+    "a110/local-methods": "@dev",
+    "a110/local-order-auto-fields": "@dev",
+    "a110/local-order-history": "@dev",
+    "a110/local-panel": "@dev"
   },
   "config": {
     "allow-plugins": {

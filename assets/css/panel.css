@@ -1,0 +1,6 @@
+@import url("../fonts/cargan/cargan.css");
+
+body {
+  font-family: "Cargan", sans-serif;
+  font-variant-numeric: proportional-nums;
+}

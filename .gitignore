@@ -13,7 +13,7 @@ Icon
 # Lock files
 # ---------------
 
-.lock
+*.lock
 
 # Editors
 # (sensitive workspace files)
@@ -53,3 +53,22 @@ Icon
 # ---------------
 /kirby
 /vendor
+/site/plugins/*
+!/site/plugins/local
+!/site/plugins/local-email
+!/site/plugins/local-filepond
+!/site/plugins/local-label-generator
+!/site/plugins/local-methods
+!/site/plugins/local-order-auto-fields
+!/site/plugins/local-order-history
+!/site/plugins/local-panel
+
+/content/*
+!/content/products
+!/content/materials
+!/content/orders
+!/content/emails
+/content/products/*/**
+/content/materials/*/**
+/content/orders/*/**
+/content/emails/*/**

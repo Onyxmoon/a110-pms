@@ -19,13 +19,57 @@ create:
     label:
       de: Bezeichnung
       en: Designation
-  fields:
-    - description
   status: listed
+  slug: "{{ page.title.slug }}"
 
-fields:
-  description:
-    label:
-      de: Beschreibung
-      en: Description
-    type: text
+
+columns:
+  - width: 1/3
+    sections:
+      image:
+        type: fields
+        fields:
+          image:
+            label:
+              de: Bild
+              en: Image
+            type: files
+            empty:
+              de: Kein Produktkategorie-Referenzbild gewählt
+              en: No product category reference images selected
+            layout: cards
+            image:
+              cover: true
+            size: full
+            search: false
+            multiple: false
+            accept:
+              mime: image/*
+              type: image
+            translate: false
+  - width: 2/3
+    sections:
+      content:
+        type: fields
+        fields:
+          headline:
+            label:
+              de: Metadaten
+              en: Meta data
+            type: headline
+          description:
+            label:
+              de: Beschreibung
+              en: Description
+            type: textarea
+  - sections:
+      formats:
+        label:
+          de: Zugehörige Produkte
+          en: Associated Products
+        empty:
+          de: Bisher keine Produkte für diese Kategorie spezifiziert
+          en: No products specified for this category yet
+        type: pages
+        status: all
+        template: product

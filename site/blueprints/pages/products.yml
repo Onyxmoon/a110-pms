@@ -1,0 +1,15 @@
+title:
+  de: Produkte
+  en: Products
+
+options:
+  create: false
+  delete: false
+  duplicate: false
+  changeSlug: false
+  changeTitle: false
+  changeStatus: false
+  move: false
+
+tabs:
+  products: tabs/products

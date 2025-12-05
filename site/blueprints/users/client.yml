@@ -1,0 +1,102 @@
+title:
+  de: Klientel
+  en: Clientele
+
+description:
+  de: Internes Klientel an der Hochschule Flensburg
+  en: Internal clientele at Flensburg University of Applied Sciences
+
+permissions:
+  access:
+    panel: false
+
+columns:
+  - sections:
+      fields-left-1:
+        type: fields
+        fields:
+          headline-orders:
+            type: headline
+            label:
+              de: Aufträge
+              en: Orders
+      pendingSection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "pending")
+        label:
+          de: Offene Aufträge
+          en: Pending orders
+      inProgressSection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "inProgress")
+        label:
+          de: Aufträge in Produktion
+          en: Orders in production
+      readySection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "ready")
+        label:
+          de: Abholbereite Aufträge
+          en: Ready for pickup
+        sortBy: timestamp desc title asc
+      collectedSection:
+        extends: sections/orders
+        create: false
+        query: site.ordersByCurrentUser.filterBy("orderStatus", "collected")
+        label:
+          de: Abgeschlossene Aufträge
+          en: Picked up and completed orders
+        sortBy: timestamp desc title asc
+      fields-left-2:
+        type: fields
+        fields:
+          headlineContactInformation:
+            type: headline
+            label:
+              de: Gespeicherte Kontaktinformationen
+              en: Saved Contact Information
+          saveable:
+            extends: fields/saveable-contact-information
+            fields:
+              organizationalType:
+                width: 1/2
+                disabled: true
+              organizationalUnit:
+                width: 1/2
+                disabled: true
+              phone:
+                width: 1/2
+                disabled: true
+    width: 2/3
+  - fields:
+      headline-right:
+        type: headline
+        label:
+          de: Informationen
+          en: Information
+      hsfl-info:
+        type: info
+        text: '{{ user.hsfl }}'
+        label:
+          de: Hochschul-Account
+          en: University account
+      hsfl:
+        type: hidden
+      lastLogin:
+        label:
+          de: Letzter Login
+          en: Last login
+        type: date
+        display:
+          de: DD.MM.YYYY
+          en: MM/DD/YYYY
+        time:
+          step:
+            unit: second
+            size: 1
+          display: HH:mm:ss
+        disabled: true
+    width: 1/3

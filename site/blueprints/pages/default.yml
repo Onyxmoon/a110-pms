@@ -1,4 +1,6 @@
-title: Default Page
+title:
+  de: Einfache Seite
+  en: Default Page
 
 columns:
   main:
@@ -18,4 +20,3 @@ columns:
         template: default
       files:
         type: files
-

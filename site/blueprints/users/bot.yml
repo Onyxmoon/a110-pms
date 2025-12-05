@@ -1,0 +1,11 @@
+title:
+  de: Bot
+  en: Bot
+
+description:
+  de: Systemaccount für automatische Aufgaben ohne Panel-Zugang
+  en: System account for automatic tasks without panel access
+
+permissions:
+  access:
+    panel: false

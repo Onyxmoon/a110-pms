@@ -1,0 +1,59 @@
+label:
+  de: Aufträge
+  en: Orders
+icon: import
+columns:
+  - sections:
+      pendingSection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.grandChildren.filterBy("orderStatus", "pending")
+        label:
+          de: Offene Aufträge
+          en: Pending orders
+  - sections:
+      inProgressSection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.grandChildren.filterBy("orderStatus", "inProgress")
+        label:
+          de: Aufträge in Produktion
+          en: Orders in production
+  - sections:
+      readySection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.grandChildren.filterBy("orderStatus", "ready")
+        label:
+          de: Abholbereite Aufträge
+          en: Ready for pickup
+        sortBy: timestamp desc title asc
+  - sections:
+      spacer:
+        type: fields
+        fields:
+          lineOrderOverview:
+            type: line
+  - sections:
+      collectedSection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.grandChildren.filterBy("orderStatus", "collected")
+        label:
+          de: Abgeschlossene Aufträge
+          en: Picked up and completed orders
+        sortBy: timestamp desc title asc
+  - sections:
+      cancelledSection:
+        extends: sections/orders
+        status: listed
+        search: true
+        query: page.grandChildren.filterBy("orderStatus", "cancelled")
+        label:
+          de: Stornierte Aufträge
+          en: Cancelled orders
+        sortBy: timestamp desc title asc

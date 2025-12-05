@@ -1,0 +1,20 @@
+fields:
+  hsfl:
+    label:
+      de: HSFL-ID
+      en: HSFL-ID
+    type: text
+  lastLogin:
+    label:
+      de: Letzter Login
+      en: Last login
+    type: date
+    display:
+      de: DD.MM.YYYY
+      en: MM/DD/YYYY
+    time:
+      step:
+        unit: second
+        size: 1
+      display: HH:mm:ss
+    disabled: true

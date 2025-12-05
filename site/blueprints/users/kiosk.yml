@@ -1,0 +1,21 @@
+title:
+  de: Kiosk
+  en: Kiosk
+
+description:
+  de: Kiosk-Terminal für Abholscanner (kein Panel-Zugang)
+  en: Kiosk terminal for pickup scanner (no panel access)
+
+permissions:
+  access:
+    panel: false
+
+columns:
+  - fields:
+      info:
+        type: info
+        theme: info
+        text:
+          de: Dieser Account ist ausschließlich für Kiosk-Terminals vorgesehen und hat keinen Zugang zum Verwaltungsbereich.
+          en: This account is exclusively for kiosk terminals and has no access to the administration area.
+    width: 1/1

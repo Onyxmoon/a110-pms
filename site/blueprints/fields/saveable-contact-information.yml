@@ -1,0 +1,65 @@
+type: group
+fields:
+  organizationalType:
+    label:
+      en: Order context
+      de: Bestellkontext
+    type: tags
+    layout: list
+    options:
+      type: query
+      query: site.orderContexts.toStructure.pluck("context")
+    max: 1
+    accept: all
+  organizationalUnit:
+    type: tags
+    layout: list
+    label:
+      de: Bereich
+      en: Area
+    max: 1
+    separator: ";"
+    accept: all
+  generateLabelDepartment:
+    width: 1/2
+    type: janitor
+    label:
+      en: Label with department
+      de: Etikett mit Bereich erstellen
+    icon: users
+    command: local-label-generator:generate-department
+    intab: true
+    cooldown: 3000
+    progress:
+      en: Generating label…
+      de: Etikett wird erstellt…
+    success:
+      en: Label generated!
+      de: Etikett erstellt!
+    error:
+      en: Error generating label
+      de: Fehler beim Erstellen des Etiketts
+  generateLabelQRDepartment:
+    width: 1/2
+    type: janitor
+    label:
+      en: QR Label with department
+      de: QR-Etikett mit Bereich erstellen
+    icon: users
+    command: local-label-generator:generate-qr-department
+    intab: true
+    cooldown: 3000
+    progress:
+      en: Generating label…
+      de: Etikett wird erstellt…
+    success:
+      en: Label generated!
+      de: Etikett erstellt!
+    error:
+      en: Error generating label
+      de: Fehler beim Erstellen des Etiketts
+  phone:
+    label:
+      en: Phone
+      de: Telefon
+    type: tel

@@ -1,67 +1,174 @@
 title: Site
 
+buttons:
+  site.open: true
+  site.preview: true
+  user.theme: true
+
 tabs:
+  orders: tabs/orders
+  products: tabs/products
+  materials: tabs/materials
+  emails: tabs/email-config
+  options:
+    label:
+      de: Optionen
+      en: Options
+    icon: cog
+    fields:
+      headlineGeneralOptions:
+        width: 1/1
+        type: headline
+        label:
+          de: Allgemeine Optionen
+          en: General options
+      globalAlert:
+        width: 2/3
+        label:
+          de: Globale Benachrichtigung
+          en: Global Alert
+        type: textarea
+        help:
+          de: Die globale Benachrichtigung wird angezeigt, sofern dieses Feld mit Inhalt gefüllt ist.
+          en: The global alert will be shown, if this field is not empty.
+        size: small
+      globalAlertBackgroundColor:
+        width: 1/3
+        label:
+          de: Farbauswahl
+          en: Color Picker
+        help:
+          de: Hintergrundfarbe der globalen Benachrichtigung
+        type: color
+        mode: options
+        options:
+          "#000000": "Black"
+          "#2c2f88": "Navy"
+          "#6b3e91": "Violet"
+          "#a35494": "Purple"
+          "#d35378": "Raspberry"
+          "#ec6707": "Orange"
+          "#e30613": "Red"
+          "#aaddf9": "Cyan"
+      optionsLineA:
+        width: 1/1
+        type: line
+      headlineOrderOptions:
+        width: 1/1
+        type: headline
+        label:
+          de: Bestelloptionen
+          en: Order options
+      disableOrders:
+        label:
+          de: Bestellungen deaktivieren
+          en: Disable Orders
+        type: toggle
+        help:
+          de: Wenn aktiviert, können keine Bestellungen aufgegeben werden
+          en: When enabled, no orders can be placed
+      orderContexts:
+        type: structure
+        label:
+          de: Bestellkontexte verwalten
+          en: Manage Order Contexts
+        empty:
+          de: Noch keine Bestellkontexte definiert
+          en: No order contexts defined yet
+        help:
+          de: Definiere die verfügbaren Bestellkontexte und deren Bereiche für Bestellungen
+          en: Define available contexts and their areas for orders
+        fields:
+          context:
+            type: text
+            label:
+              de: Kontext
+              en: Context
+            placeholder:
+              de: z.B. Studium, Fachbereich/Institut, Studierendengruppe
+              en: e.g. Studies, Department/Institute, Student Group
+            required: true
+            help:
+              de: Kontext der Bestellung
+              en: Main category for the order
+          area:
+            type: entries
+            label:
+              de: Verfügbare Bereiche
+              en: Available Areas
+            help:
+              de: Spezifische Bereiche innerhalb dieses Kontexts
+              en: Specific areas within this context
+            min: 0
+            field:
+              type: text
+              label:
+                de: Bereich
+                en: Area
+              placeholder:
+                de: z.B. Lehrveranstaltung/Modul, FB 1 (Technik), AStA
+                en: e.g. Course/Module, Dept. 1 (Engineering), Student Council
+              required: true
+          allowOther:
+            type: toggle
+            label:
+              de: »Andere/Freitext« erlauben
+              en: Allow "Other/Free text"
+            help:
+              de: Ermöglicht es Benutzern, eigene Bereiche für diesen Kontext einzugeben
+              en: Allows users to enter custom areas for this context
+            default: false
   content:
-    label: Content
+    label:
+      de: Inhalt
+      en: Content
     icon: text
     columns:
       - sections:
+          fields:
+            type: fields
+            fields:
+              claimSeparator:
+                width: 1/6
+                label:
+                  de: Trennzeichen für Claim
+                  en: Claim Separator
+                type: text
+                required: true
+              claim:
+                width: 5/6
+                label:
+                  de: Claim
+                  en: Claim
+                type: text
+                required: true
           pages:
             type: pages
-  material:
-    label:
-      de: Materialien
-      en: Materials
-    icon: search
-    columns:
-      - sections:
-          materials:
-            label:
-              de: Übersicht der Materialien
-              en: Overview of materials
-            type: pages
-            status: all
-            layout: table
-            template: material
-            empty:
-              de: Bisher wurde keine Materialien definiert
-              en: No materials have been defined yet
-            sortable: true
-            search: true
-            sortBy: designation asc type asc format asc grammages desc
-            columns:
-              designation:
+            template:
+              - default
+              - home
+              - error
+          kirbySponsor:
+            type: fields
+            fields:
+              kirbySponsorHeadline:
+                type: headline
                 label:
-                  de: Bezeichnung
-                  en: Designation
-                type: text
-                width: 1/4
-              manufacturer:
+                  de: Kirby-Sponsoring
+                  en: Kirby Sponsorship
+              kirbySponsorText:
+                width: 1/2
                 label:
-                  de: Hersteller
-                  en: Manufacturer
-                type: text
-                width: 1/10
-              type:
+                  de: Text
+                  en: Text
+                type: textarea
+                size: tiny
+                required: true
+              kirbySponsorLogo:
+                width: 1/2
                 label:
-                  de: Typ
-                  en: Type
-                type: text
-                width: 1/8
-              format:
-                label:
-                  de: Format
-                  en: Format
-                type: text
-                width: 1/10
-              grammage:
-                label:
-                  de: Grammatur
-                  en: Grammage
-                width: 1/10
-                value: "{{ page.grammageValue }} {{ page.grammageUnit }}"
-              tags:
-                label:
-                  de: Tags
-                  en: Tags
-                width: 1/10
+                  de: Logo
+                  en: Logo
+                type: files
+                multiple: false
+                required: true

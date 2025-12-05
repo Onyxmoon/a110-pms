@@ -1,0 +1,41 @@
+label:
+  de: Übersicht der Aufträge
+  en: Overview of orders
+type: pages
+layout: table
+template: order
+empty:
+  de: Es existieren keine Aufträge mit diesem Status
+  en: There are no orders with this status
+search: true
+parent: site.find('page://SQgD6luczt9LmMwI')
+sortBy: timestamp asc title asc
+columns:
+  title:
+    label:
+      de: Auftrags-ID
+      en: Order ID
+    width: 1/4
+  timestamp:
+    label:
+      de: Zeitstempel
+      en: Timestamp
+    width: 1/4
+    value: "{{ page.formattedTimestamp }}"
+  format:
+    label:
+      de: Format
+      en: Format
+    width: 1/4
+    value: "{{ page.format.toPage.fullName  }}"
+  material:
+    label:
+      de: Material
+      en: Material
+    width: 1/4
+    value: "{{ page.material.toPage.fullName }}"
+  client:
+    label:
+      de: Auftragsperson
+      en: Client
+    width: 1/7

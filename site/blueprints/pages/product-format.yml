@@ -11,3 +11,188 @@ status:
     label:
       de: Verfügbar
       en: Available
+
+create:
+  title:
+    label:
+      de: Bezeichnung
+      en: Designation
+  status: listed
+  slug: "{{ page.title.slug }}"
+
+columns:
+  - width: 1/3
+    sections:
+      image:
+        type: fields
+        fields:
+          image:
+            label:
+              de: Bild
+              en: Image
+            type: files
+            empty:
+              de: Kein Format-Referenzbild gewählt
+              en: No format reference images selected
+            layout: cards
+            image:
+              cover: true
+            size: full
+            search: false
+            multiple: false
+            accept:
+              mime: image/*
+              type: image
+            translate: false
+  - width: 2/3
+    sections:
+      content:
+        type: fields
+        fields:
+          info:
+            icon: info
+            label:
+              de: Weitere Informationen
+              en: Additional information
+            type: textarea
+  - width: 1/1
+    sections:
+      sectionConfiguratorHeadline:
+        type: fields
+        fields:
+          headlineConfigurator:
+            label:
+              de: Konfiguratoroptionen
+              en: Configurator options
+            type: headline
+            help:
+              de: Verfügbare Optionen für den Produktkonfigurator anpassen
+              en: Customize available options for the product configurator
+  - width: 1/2
+    sections:
+      sectionConfiguratorDimensioning:
+        type: fields
+        fields:
+          dimensioningEnabled:
+            type: toggle
+            label:
+              de: Bemaßung erforderlich
+              en: Dimensioning required
+            text:
+              - de: Deaktiviert
+                en: Disabled
+              - de: Aktiviert
+                en: Enabled
+            help:
+              de: Das Auftragsformular erhält Optionen für die Bemaßung
+              en: The order form contains options for dimensioning
+          dimensioningX:
+            type: number
+            width: 1/3
+            label:
+              de: Breite
+              en: Width
+            help:
+              de: Vorbesetzer Wert
+              en: Preset value
+            when:
+              dimensioningEnabled: true
+          dimensioningY:
+            type: number
+            width: 1/3
+            label:
+              de: Höhe
+              en: Height
+            help:
+              de: Vorbesetzer Wert
+              en: Preset value
+            when:
+              dimensioningEnabled: true
+          dimensioningUnit:
+            type: tags
+            max: 1
+            required: true
+            width: 1/3
+            label:
+              de: Einheit
+              en: Unit
+            icon: blank
+            translate: false
+            layout: list
+            query: site.index.filterBy("intendedTemplate", "product-format").pluck("dimensioningUnit", ",", true)
+            when:
+              dimensioningEnabled: true
+          dimensioningFixed:
+            type: toggle
+            label:
+              de: Vorbesetzte Werte fixiert
+              en: Pre-populated values fixed
+            text:
+              - de: Deaktiviert
+                en: Disabled
+              - de: Aktiviert
+                en: Enabled
+            help:
+              de: Vorbesetzer Werte können nicht geändert werden, zum Beispiel bei einer festen Breite mit variabler Höhe
+              en: Pre-populated values cannot be changed, for example in the case of a fixed width with variable height
+            when:
+              dimensioningEnabled: true
+  - width: 1/2
+    sections:
+      - type: fields
+        fields:
+          materials:
+            label:
+              de: Verfügbare Materialien
+              en: Available materials
+            help:
+              de: Konfiguration der verfügbaren Materialien für das aktuelle Produktformat.
+              en: Configuration of the available materials for the current product format.
+            type: pages
+            query: site.index(true).filterBy('intendedTemplate', 'material')
+            text: "{{ page.title }} – {{ page.designation }} {{ page.format }} ({{ page.grammageValue }} {{ page.grammageUnit }})"
+            info: "{{ page.publicDesignation }}"
+            multiple: true
+          printDataInstructions:
+            label:
+              de: Anweisungen für Druckdaten
+              en: Print data instructions
+            type: textarea
+            size: small
+            help:
+              de: Dieser Text wird direkt beim Dateiupload angezeigt.
+              en: This text is displayed directly above the file input.
+
+#  format-materials:
+#    sections:
+#      - type: fields
+#        fields:
+#          materials:
+#            label:
+#              de: Verfügbare Materialien
+#              en: Available materials
+#            help:
+#              de: Konfiguration der verfügbaren Materialien und ihrer Bezeichnungen für das aktuelle Produktformat. Wenn keine spezielle Bezeichnung angegeben wird, wird die Materialbezeichnung verwendet.
+#              en: Configuration of the available materials and their designations for the current product format. If no special designation is specified, the material designation is used.
+#            type: structure
+#            columns:
+#              override:
+#                width: 3/5
+#              material:
+#                width: 2/5
+#            fields:
+#              override:
+#                label:
+#                  de: Bezeichnung (optional)
+#                  en: Designation (optional)
+#                type: text
+#              material:
+#                label:
+#                  de: Verknüpftes Material
+#                  en: Linked material
+#                type: pages
+#                query: site.index(true).filterBy('intendedTemplate', 'material')
+#                text: "{{ page.title }} – {{ page.designation }} {{ page.format }} ({{ page.grammageValue }} {{ page.grammageUnit }})"
+#                multiple: false
+#                required: true
+#

@@ -87,6 +87,14 @@ columns:
             options:
               type: query
               query: page.siblings.pluck("designation", ",", true)
+          publicDesignation:
+            label:
+              de: Öffentliche Bezeichnung (optional)
+              en: Public designation (optional)
+            help:
+              de: Bezeichnung des Materials in Formularen bzw. Druckaufträgen
+              en: Designation of the material for being selected in print jobs
+            type: text
           manufacturer:
             label:
               de: Hersteller
@@ -168,6 +176,32 @@ columns:
             options:
               type: query
               query: page.siblings.pluck("tags", ",", true)
+          alternativeIds:
+            label:
+              de: Alternative Bezeichner
+              en: Alternative identifiers
+            help:
+              de: Einige Hersteller weisen für das gleiche Material verschiedene Bezeichner aus. Diese können hier erfasst werden.
+              en: Some manufacturers have different article identifiers for the same material. These can be entered here.
+            type: structure
+            columns:
+              articleId:
+                width: 2/5
+              note:
+                width: 3/5
+            fields:
+              articleId:
+                label:
+                  de: Bezeichner
+                  en: Identifier
+                type: text
+                required: true
+              note:
+                label:
+                  de: Notiz
+                  en: Note
+                type: text
+                required: true
   - sections:
       content:
         type: fields
@@ -177,6 +211,14 @@ columns:
               de: Beschreibung
               en: Description
             type: textarea
+  - sections:
+      files:
+        label:
+          de: Dateien
+          en: Files
+        help:
+          de: Dateien welche mit diesem Material verknüpft sind
+          en: Files which are linked to this material
 
 
 

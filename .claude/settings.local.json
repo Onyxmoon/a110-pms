@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:unpkg.com)",
+      "WebFetch(domain:getkirby.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

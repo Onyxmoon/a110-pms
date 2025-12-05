@@ -1,0 +1,15 @@
+title: Upload
+
+accept:
+  mime:
+    - application/pdf
+  extension:
+    - pdf
+  maxsize: 150000000 # 150 MB
+
+fields:
+  originalName:
+    type: text
+    label:
+      de: Originalname
+      en: Original Name
