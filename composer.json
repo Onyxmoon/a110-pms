@@ -24,7 +24,31 @@
   "repositories": [
     {
       "type": "path",
-      "url": "./site/plugins/label-generator"
+      "url": "./site/plugins/local-email"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-filepond"
+    },
+    {
+      "type": "path",
+      "url": "site/plugins/local-label-generator"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-methods"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-order-auto-fields"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-order-history"
+    },
+    {
+      "type": "path",
+      "url": "./site/plugins/local-panel"
     }
   ],
   "require": {
@@ -36,7 +60,13 @@
     "ext-zip": "*",
     "ext-fileinfo": "*",
     "nerdcel/kirby-impersonate": "^0.0.1",
-    "a110/label-generator": "@dev"
+    "a110/local-email": "@dev",
+    "a110/local-filepond": "@dev",
+    "a110/local-label-generator": "@dev",
+    "a110/local-methods": "@dev",
+    "a110/local-order-auto-fields": "@dev",
+    "a110/local-order-history": "@dev",
+    "a110/local-panel": "@dev"
   },
   "config": {
     "allow-plugins": {

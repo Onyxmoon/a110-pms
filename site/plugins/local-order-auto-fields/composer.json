@@ -1,6 +1,6 @@
 {
-  "name": "a110/label-generator",
-  "description": "PDF Label Generator Plugin für A110 PMS",
+  "name": "a110/local-order-auto-fields",
+  "description": "Auto-Fill Order Fields Plugin für A110 PMS",
   "type": "kirby-plugin",
   "version": "1.0.0",
   "authors": [
@@ -11,10 +11,12 @@
   ],
   "require": {
     "php": ">=8.1",
-    "getkirby/composer-installer": "^1.2.1",
-    "mpdf/mpdf": "^v8.2.6",
-    "mpdf/qrcode": "^v1.2.1",
-    "jucksearm/php-barcode": "^1.0"
+    "getkirby/composer-installer": "^1.2.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "A110\\OrderAutoFields\\": "src/"
+    }
   },
   "config": {
     "allow-plugins": {

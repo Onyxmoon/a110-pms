@@ -22,12 +22,12 @@ Die Plugin-Einstellungen können in der `config.php` überschrieben werden:
 
 ```php
 return [
-    'a110.filepond.maxFileSize' => '150MB',
-    'a110.filepond.acceptedFileTypes' => ['application/pdf'],
-    'a110.filepond.maxFiles' => 10,
-    'a110.filepond.cleanupInterval' => 3600, // 1 Stunde
-    'a110.filepond.chunkUploads' => true,
-    'a110.filepond.chunkSize' => 1024 * 1024 * 5, // 5MB
+    'a110.local-filepond.maxFileSize' => '150MB',
+    'a110.local-filepond.acceptedFileTypes' => ['application/pdf'],
+    'a110.local-filepond.maxFiles' => 10,
+    'a110.local-filepond.cleanupInterval' => 3600, // 1 Stunde
+    'a110.local-filepond.chunkUploads' => true,
+    'a110.local-filepond.chunkSize' => 1024 * 1024 * 5, // 5MB
 ];
 ```
 

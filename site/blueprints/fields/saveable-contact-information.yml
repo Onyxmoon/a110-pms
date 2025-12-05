@@ -27,7 +27,7 @@ fields:
       en: Label with department
       de: Etikett mit Bereich erstellen
     icon: users
-    command: label-generator:generate-department
+    command: local-label-generator:generate-department
     intab: true
     cooldown: 3000
     progress:
@@ -46,7 +46,7 @@ fields:
       en: QR Label with department
       de: QR-Etikett mit Bereich erstellen
     icon: users
-    command: label-generator:generate-qr-department
+    command: local-label-generator:generate-qr-department
     intab: true
     cooldown: 3000
     progress:

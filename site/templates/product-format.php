@@ -152,5 +152,5 @@ snippet('layout', slots: true) ?>
     </form>
   <?php endif ?>
   
-  <?php snippet('filepond') ?>
+  <?php snippet('local-filepond') ?>
 <?php endslot() ?>

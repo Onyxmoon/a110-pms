@@ -88,7 +88,7 @@ columns:
             text:
               de: Diese Benachrichtung informiert interne Ziele oder das Klientel über den erfolgreichen Bestelleingang.
               en: This notification informs internal targets or clientele of the successful receipt of an order.
-          emailOrderIncomingToClientEnabled:
+          emailOrderIncomingToInternalEnabled:
             type: toggle
             width: 1/2
             label:
@@ -102,7 +102,7 @@ columns:
             help:
               de: Benachrichtigung über erfolgreich eingegangene Bestellung an interne Empfangsziele
               en: Notification of successfully received orders to internal receiving destinations
-          emailOrderIncomingToInternalEnabled:
+          emailOrderIncomingToClientEnabled:
             type: toggle
             width: 1/2
             label:

@@ -1,6 +1,7 @@
 <?php
 
 use Kirby\Cms\File;
+use Kirby\Cms\Find;
 use Kirby\Cms\Page;
 use Kirby\Http\Route;
 use Kirby\Toolkit\Date;
@@ -64,18 +65,6 @@ return [
                 go('/login');
             }
             #endregion
-        },
-        'page.update:after' => function (Page $newPage, Page $oldPage)   {
-            // Insert account that processes the order once the order is processed
-            if (
-                $oldPage->orderStatus()->value() === 'pending' &&
-                $newPage->orderStatus()->value() === 'inProgress' &&
-                $newPage->processedBy()->isEmpty()
-            ) {
-                $newPage->update([
-                    'processedBy' => kirby()->user()->id(),
-                ]);
-            }
         }
     ],
     'routes' => [
